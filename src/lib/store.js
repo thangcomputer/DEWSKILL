@@ -51,27 +51,27 @@ const SITE_DEFAULTS = {
   footerNote: '',
   // Section 1: Trải nghiệm (#trai-nghiem)
   showcaseTitle: 'Học tin học như chơi game, tiến bộ thấy rõ từng ngày',
-  showcaseSubtitle: 'Ảnh chụp thực tế từ hệ sinh thái học tập: Chặng học rõ ràng, bài giảng video ngắn và AI chấm điểm tức thì.',
+  showcaseSubtitle: 'Giao diện thực tế trên nền tảng: chặng học rõ ràng, bài giảng video ngắn và chấm điểm tự động.',
   showcaseTabs: DEFAULT_SHOWCASE_DATA,
   showcasePathImage: '/screenshots/lo-trinh-chang.png',
   showcaseVideoImage: '/screenshots/video-bai-giang.png',
   showcaseAiImage: '/screenshots/ai-cham-diem.png',
-  ctaBadge: '⚡ Bắt đầu không rủi ro',
+  ctaBadge: 'Học thử miễn phí',
   ctaTitle: 'Học thử miễn phí ngay hôm nay!',
-  ctaSubtitle: 'Tạo tài khoản nhanh chóng chỉ với số điện thoại để vào luyện tập các chặng mở đầu, xem video lý thuyết và tích lũy XP. Hoàn toàn không mất phí ban đầu.',
+  ctaSubtitle: 'Tạo tài khoản nhanh bằng số điện thoại để học thử các chặng đầu tiên, xem video hướng dẫn và làm bài tập thực hành miễn phí.',
   ctaMascotImage: '',
   ctaPoints: [
     'Miễn phí 100% tài khoản học thử',
     'Tự do luyện tập câu hỏi mỗi ngày',
-    'Tích XP và duy trì ngọn lửa Streak',
+    'Tích điểm XP và duy trì thói quen học mỗi ngày',
   ],
   ctaPrimaryText: 'Đăng ký học miễn phí ngay',
   ctaSecondaryText: 'Đã có tài khoản? Đăng nhập',
 
   // Section 2: Tính năng (#tinh-nang)
-  featuresBadge: 'Phương pháp giáo dục tương tác 4.0',
+  featuresBadge: 'Phương pháp tự học hiệu quả',
   featuresTitle: 'Tự học mà vẫn có động lực',
-  featuresSubtitle: 'Mỗi ngày 10 đến 15 phút là đủ để tiến bộ đều đặn với phương pháp sư phạm số thông minh.',
+  featuresSubtitle: 'Mỗi ngày 10–15 phút để nắm chắc kiến thức và thực hành đều đặn.',
   featuresCards: DEFAULT_FEATURES_DATA,
 
   // Section 3: Lộ trình (#lo-trinh)

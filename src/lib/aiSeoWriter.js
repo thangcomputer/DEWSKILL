@@ -8,12 +8,12 @@ async function getApiKey() {
     const raw = await fs.readFile(path.join(process.cwd(), 'data', 'ai-knowledge.json'), 'utf8');
     const parsed = JSON.parse(raw);
     if (parsed.apiKey) return parsed.apiKey;
-  } catch {}
+  } catch { }
   try {
     const raw = await fs.readFile(path.join(process.cwd(), 'data', 'admin-security.json'), 'utf8');
     const parsed = JSON.parse(raw);
     if (parsed.geminiApiKey) return parsed.geminiApiKey;
-  } catch {}
+  } catch { }
   return '';
 }
 
@@ -101,11 +101,11 @@ export function auditSeo({ title, summary, content, keywords = [] }) {
 }
 
 /** Trình tạo bài viết dự phòng khi không có mạng hoặc chưa nhập API Key */
-function generateFallbackArticle({ topic, category = 'Mẹo học', tone = 'Thực chiến & dễ hiểu' }) {
+function generateFallbackArticle({ topic, category = 'Mẹo học', tone = 'Rõ ràng và dễ hiểu' }) {
   const cleanTopic = String(topic || 'Kỹ năng tin học văn phòng').trim();
   const slug = toSlug(cleanTopic);
-  const title = `${cleanTopic}: Hướng Dẫn Thực Hành Chi Tiết Từ A-Z`;
-  const summary = `Khám phá hướng dẫn toàn diện về ${cleanTopic} với các mẹo thực tế, ví dụ trực quan và cách áp dụng ngay trong công việc hàng ngày. Xem chi tiết!`;
+  const title = `${cleanTopic}: Hướng dẫn thực hành chi tiết từ A đến Z`;
+  const summary = `Hướng dẫn cách dùng ${cleanTopic} với ví dụ cụ thể, lỗi thường gặp và cách áp dụng vào công việc hằng ngày.`;
   const keywords = [
     cleanTopic.toLowerCase(),
     `cách dùng ${cleanTopic.toLowerCase()}`,
@@ -117,66 +117,66 @@ function generateFallbackArticle({ topic, category = 'Mẹo học', tone = 'Th�
 
   const content = `## Giới thiệu tổng quan về ${cleanTopic}
 
-Trong môi trường học tập và làm việc văn phòng hiện đại, việc làm chủ **${cleanTopic}** là kỹ năng không thể thiếu giúp bạn tiết kiệm hàng giờ thao tác thủ công, hạn chế sai sót và gia tăng hiệu suất làm việc gấp 3 lần.
+Trong học tập và công việc văn phòng, việc nắm chắc **${cleanTopic}** giúp bạn làm việc nhanh hơn và hạn chế sai sót khi xử lý dữ liệu hoặc văn bản.
 
-Bài viết này từ đội ngũ chuyên gia **DewSkill** sẽ hướng dẫn bạn từng bước cách áp dụng kỹ thuật này một cách trực quan, dễ nhớ nhất.
+Bài viết này từ **DewSkill** hướng dẫn từng bước cách thực hiện để bạn dễ áp dụng ngay.
 
 ---
 
-## 1. Vì sao bạn cần thành thạo ${cleanTopic}?
+## 1. Vì sao cần nắm chắc ${cleanTopic}?
 
-* **Tối ưu hóa thời gian xử lý**: Tự động hóa các thao tác thủ công lặp đi lặp lại.
-* **Độ chính xác tuyệt đối**: Giảm thiểu sai sót số liệu và định dạng khi làm báo cáo.
-* **Gia tăng lợi thế cạnh tranh**: Nắm chắc kiến thức chuẩn quốc tế (chuẩn đề thi MOS/IC3).
-* **Nâng tầm chuyên nghiệp**: Bản in, bảng tính và bài thuyết trình luôn sắc nét, chuẩn form văn phòng.
+* **Tiết kiệm thời gian thao tác**: Giảm các bước làm thủ công lặp đi lặp lại.
+* **Hạn chế sai sót**: Giữ số liệu và định dạng nhất quán khi làm báo cáo.
+* **Hữu ích cho thi chứng chỉ**: Bám sát nội dung hay gặp trong bài thi MOS, IC3.
+* **Trình bày gọn đẹp**: Văn bản, bảng tính và trang chiếu dễ đọc hơn.
 
 ---
 
 ## 2. Hướng dẫn các bước thực hành chi tiết
 
 ### Bước 1: Chuẩn bị dữ liệu và giao diện
-Trước khi bắt đầu, hãy đảm bảo rằng vùng dữ liệu của bạn đã được sắp xếp gọn gàng, không có các ô trống hoặc khoảng trắng thừa.
+Trước khi bắt đầu, hãy sắp xếp vùng dữ liệu gọn gàng, không để các ô trống hoặc khoảng trắng thừa.
 
-### Bước 2: Thiết lập cấu trúc thao tác
+### Bước 2: Thực hiện thao tác
 1. Mở tài liệu hoặc bảng tính cần xử lý.
 2. Chọn vùng dữ liệu tương ứng.
-3. Áp dụng quy tắc hoặc công thức phù hợp theo chuẩn logic.
-4. Nhấn **Enter** hoặc bấm lưu để xem kết quả.
+3. Áp dụng công thức hoặc tính năng theo đúng thứ tự.
+4. Nhấn **Enter** hoặc lưu lại để kiểm tra kết quả.
 
-> **💡 Mẹo Pro từ DewSkill**: Hãy sử dụng phím tắt thay vì dùng chuột để tăng tốc độ gõ phím lên 200%!
+> **Lưu ý:** Dùng phím tắt quen tay sẽ giúp bạn thao tác nhanh hơn đáng kể so với chỉ dùng chuột.
 
 ---
 
 ## 3. Các lỗi thường gặp và cách xử lý nhanh
 
-| Lỗi thường gặp | Nguyên nhân chính | Cách khắc phục trong 30 giây |
+| Lỗi thường gặp | Nguyên nhân chính | Cách khắc phục |
 |---|---|---|
 | Lỗi cú pháp / #VALUE! | Nhập sai định dạng ô hoặc sai tham số | Kiểm tra dấu chấm phẩy hoặc khoảng trắng |
-| Không nhảy dữ liệu | Vùng chọn bị lệch hoặc chưa cố định ($) | Nhấn phím F4 để khóa tuyệt đối dòng/cột |
-| Sai font hoặc bể chữ | Font chữ tài liệu không tương thích | Chuyển toàn bộ về font Unicode (Calibri, Arial) |
+| Không nhảy dữ liệu | Vùng chọn bị lệch hoặc chưa cố định ($) | Nhấn phím F4 để khóa dòng/cột |
+| Sai font hoặc lỗi chữ | Font chữ tài liệu không tương thích | Chuyển về bộ font Unicode (Calibri, Arial) |
 
 ---
 
 ## 4. Những câu hỏi thường gặp (FAQ)
 
-### Có thể tự học ${cleanTopic} tại nhà mà không cần đến trung tâm không?
-Hoàn toàn được! Bạn có thể tự học hiệu quả qua phương pháp chia nhỏ bài học 3-5 phút (Micro-learning) kết hợp làm bài tập thực hành trực tiếp có máy chấm điểm như trên nền tảng **DewSkill**.
+### Có thể tự học ${cleanTopic} tại nhà được không?
+Có. Bạn có thể tự học qua các bài giảng ngắn 3–5 phút kết hợp làm bài tập thực hành có chấm điểm trên nền tảng **DewSkill**.
 
-### Người mới bắt đầu mất bao lâu để làm chủ kỹ năng này?
-Chỉ cần dành ra 15-20 phút mỗi ngày trong vòng 3 đến 5 ngày, bạn sẽ tự tin ứng dụng thành thạo vào công việc thực tế.
+### Người mới bắt đầu mất bao lâu để làm quen?
+Chỉ cần dành 15–20 phút mỗi ngày trong khoảng 3–5 ngày, bạn có thể áp dụng thành thạo vào bài tập và công việc.
 
 ---
 
-## 🚀 Luyện tập thực hành tương tác ngay trên DewSkill
+## Luyện tập thực hành ngay trên DewSkill
 
-Đọc lý thuyết chỉ giúp bạn nhớ 20%, nhưng **thực hành trực tiếp** sẽ giúp bạn nhớ đến 90%!
+Xem lý thuyết cần đi đôi với tự tay làm bài tập để nhớ lâu hơn.
 
-Hãy truy cập ngay **Cổng tự học DewSkill** để:
-* 🎯 Trải nghiệm bài học video ngắn 3 phút sinh động, dễ hiểu.
-* 🤖 Được trợ lý AI hỗ trợ chấm bài thực hành và sửa lỗi tức thì.
-* 🏆 Tích lũy điểm XP, đua top bảng xếp hạng cùng hàng ngàn học viên khác.
+Bạn có thể truy cập **DewSkill** để:
+* Học qua video ngắn 3–5 phút có câu hỏi dừng ngay trong bài.
+* Làm bài tập thực hành và xem chấm điểm, gợi ý sửa lỗi.
+* Tích lũy điểm XP và theo dõi tiến độ từng ngày.
 
-👉 **[Bấm vào đây để vào học thử miễn phí ngay hôm nay!](/DANGNHAPMIENPHI)**
+**[Bắt đầu học thử miễn phí trên DewSkill](/DANGNHAPMIENPHI)**
 `;
 
   const audit = auditSeo({ title, summary, content, keywords });
@@ -199,7 +199,7 @@ export async function generateSeoArticle({
   topic,
   category = 'Mẹo học',
   targetAudience = 'Dân văn phòng, sinh viên, người ôn thi MOS',
-  tone = 'Thực chiến & dễ hiểu',
+  tone = 'Rõ ràng và dễ hiểu',
   customNotes = '',
 }) {
   const cleanTopic = String(topic || '').trim();
@@ -236,7 +236,7 @@ TIÊU CHUẨN SEO BẮT BUỘC ĐỂ LÊN TOP GOOGLE:
    - Mở bài cuốn hút: Nêu rõ nỗi đau của người dùng và giải pháp trong 100 từ đầu tiên.
    - Hướng dẫn thực hành từng bước (Step-by-step) có ví dụ cụ thể, công thức hoặc phím tắt.
    - Bảng tổng hợp so sánh hoặc bảng lỗi thường gặp và cách khắc phục nhanh.
-   - Hộp lưu ý / mẹo chuyên gia (dùng blockquote > 💡).
+   - Hộp lưu ý / mẹo hay (dùng blockquote > **Lưu ý:**, không dùng emoji).
    - Phần Câu hỏi thường gặp (FAQ) 2-3 câu hỏi để kích hoạt Google Featured Snippet (vị trí Top 0 Google).
    - Lời kết và Kêu gọi hành động (Call To Action) tự nhiên, dẫn dắt độc giả trải nghiệm tự học và làm bài tập thực hành trên nền tảng DewSkill với đường dẫn /DANGNHAPMIENPHI.
 

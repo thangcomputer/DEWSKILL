@@ -331,7 +331,7 @@ ${aiData.customKnowledge || ''}
         return {
           text: llmReply,
           actionLink: isRegisterQuery ? lmsRegisterUrl : null,
-          actionLabel: isRegisterQuery ? 'Đăng ký học thử ngay ➔' : null,
+          actionLabel: isRegisterQuery ? 'Đăng ký học thử ngay' : null,
           suggestions: dynamicSuggestions,
         };
       }
@@ -349,7 +349,7 @@ ${aiData.customKnowledge || ''}
     return {
       text: matched.answer,
       actionLink: isRegisterQuery ? lmsRegisterUrl : null,
-      actionLabel: isRegisterQuery ? 'Đăng ký học thử miễn phí ➔' : null,
+      actionLabel: isRegisterQuery ? 'Đăng ký học thử miễn phí' : null,
       suggestions: dynamicSuggestions,
     };
   }
@@ -358,7 +358,7 @@ ${aiData.customKnowledge || ''}
   if (/^(chào|hello|hi|alo|chao ban|ad ơi|cho mình hỏi)/i.test(query)) {
     const dynamicSuggestions = getRelevantSuggestions(null, aiData.faqs || [], history);
     return {
-      text: `Chào bạn! Mình là Cố vấn học tập DewSkill 💧. Bạn đang quan tâm đến khóa tự học nào (Word, Excel, PowerPoint...), hay muốn biết về học phí và cách học thử miễn phí ạ?`,
+      text: `Chào bạn! Mình là Cố vấn học tập DewSkill. Bạn đang quan tâm đến khóa tự học nào (Word, Excel, PowerPoint...), hay muốn biết về học phí và cách học thử miễn phí ạ?`,
       suggestions: dynamicSuggestions.length > 0 ? dynamicSuggestions : ['Có được học thử miễn phí không?', 'Học phí các khóa học như thế nào?'],
     };
   }
@@ -368,7 +368,7 @@ ${aiData.customKnowledge || ''}
   return {
     text: `Cảm ơn bạn đã hỏi! Về "${query}", bạn có thể trải nghiệm trực tiếp qua cổng học thử miễn phí của DewSkill hoặc để lại số điện thoại ở cuối trang để chuyên viên hỗ trợ chi tiết nhé!`,
     actionLink: lmsRegisterUrl,
-    actionLabel: 'Vào học thử miễn phí ➔',
+    actionLabel: 'Vào học thử miễn phí',
     suggestions: dynamicSuggestions,
   };
 }

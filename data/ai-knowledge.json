@@ -38,7 +38,7 @@
     {
       "id": "faq-3",
       "question": "Hình thức học như thế nào?",
-      "answer": "DewSkill áp dụng mô hình tự học tương tác thông minh (Gamified Self-Learning): Bạn sẽ học theo từng chặng rõ ràng, xem video bài giảng ngắn 3-5 phút súc tích có câu hỏi dừng bài, sau đó làm bài tập thực hành. Hệ thống AI sẽ chấm điểm tức thì sau 1 giây, đưa ra gợi ý logic và cộng điểm XP thăng hạng.",
+      "answer": "DewSkill áp dụng mô hình tự học tương tác: bạn học theo từng chặng rõ ràng, xem video bài giảng ngắn 3-5 phút có câu hỏi dừng bài, sau đó làm bài tập thực hành. Hệ thống chấm điểm ngay sau khi nộp, đưa ra gợi ý sửa bài và cộng điểm XP.",
       "keywords": [
         "học như thế nào",
         "hình thức học",
@@ -63,7 +63,7 @@
     {
       "id": "faq-5",
       "question": "AI chấm điểm và gợi ý hoạt động ra sao?",
-      "answer": "AI của DewSkill tự động chấm điểm tức thì cho 6 dạng bài tập (trắc nghiệm, điền từ, sắp xếp thao tác, nối cột...). Khi bạn phân vân, bạn có thể bấm nút '💡 Gợi ý' để AI hướng dẫn cách tư duy và loại trừ phương án sai mà không làm lộ ngay đáp án.",
+      "answer": "Hệ thống của DewSkill tự động chấm điểm ngay sau khi nộp cho 6 dạng bài tập (trắc nghiệm, điền từ, sắp xếp thao tác, nối cột...). Khi phân vân, bạn có thể bấm nút 'Gợi ý' để được hướng dẫn từng bước và loại trừ phương án sai mà không làm lộ ngay đáp án.",
       "keywords": [
         "ai",
         "chấm điểm",
@@ -75,7 +75,7 @@
     {
       "id": "faq-6",
       "question": "Có những khóa học nào?",
-      "answer": "DewSkill tập trung vào các kỹ năng tin học thực chiến cốt lõi: Windows cơ bản, Microsoft Word thực hành văn phòng, Microsoft Excel từ cơ bản đến xử lý dữ liệu nâng cao, PowerPoint thuyết trình chuyên nghiệp, và luyện thi chứng chỉ tin học quốc tế (MOS, IC3).",
+      "answer": "DewSkill tập trung vào các kỹ năng tin học ứng dụng cốt lõi: Windows cơ bản, Microsoft Word thực hành văn phòng, Microsoft Excel từ cơ bản đến xử lý dữ liệu nâng cao, PowerPoint thuyết trình, và luyện thi chứng chỉ tin học quốc tế (MOS, IC3).",
       "keywords": [
         "khóa học",
         "danh sách khóa",
@@ -104,5 +104,5 @@
       ]
     }
   ],
-  "customKnowledge": "DewSkill là nền tảng tự học tin học thế hệ mới của trung tâm Thắng Tin Học. Điểm đặc biệt: Học như chơi game, có linh vật giọt nước đồng hành, tích lũy XP, chuỗi ngày streak, video ngắn không buồn ngủ, AI chấm điểm phản hồi tức thì."
+  "customKnowledge": "DewSkill là nền tảng tự học tin học của trung tâm Thắng Tin Học. Điểm nổi bật: chia nhỏ bài học theo chặng, tích lũy XP, giữ chuỗi ngày học, video ngắn 3-5 phút có câu hỏi dừng bài và chấm điểm tự động ngay sau khi nộp."
 }

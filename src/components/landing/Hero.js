@@ -1,176 +1,339 @@
-import { ArrowRight, Flame, Sparkles, Zap, Laptop, FileSpreadsheet, Bot, Terminal, Award } from 'lucide-react';
-import Mascot from './Mascot';
+'use client';
+
+import { Flame, CheckCircle2, Sparkles } from 'lucide-react';
 import { lmsLink } from '@/lib/lms';
+import { scrollToSection } from '@/lib/programsData';
+
+const LEGACY_HERO_TITLES = [
+  'Học tin học như chơi game, tự tin thành thạo cùng DewSkill',
+  'Thành thạo Tin học từ nền tảng đến chứng chỉ cùng DewSkill',
+];
+
+const LEGACY_HERO_SUBTITLES = [
+  'Lộ trình 4 chặng theo từng lớp, video ngắn dễ hiểu và bài tập chấm điểm trực tiếp trên máy tính hoặc điện thoại.',
+];
+
+function CloudCluster({ className = '' }) {
+  return (
+    <svg
+      viewBox="0 0 260 110"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        d="M36 92h188c19.9 0 36-14.6 36-32.5 0-16.4-13.5-30-31-32.2C221.4 11.4 203.8 0 183 0c-22.3 0-41.4 13.1-48.9 31.6-5.2-2.6-11.2-4.1-17.6-4.1-19.1 0-34.9 13.2-38 30.5-3.2-.9-6.6-1.4-10.1-1.4C49.4 56.6 36 69.8 36 86v6Z"
+        fill="url(#heroCloudGrad)"
+      />
+      <defs>
+        <linearGradient id="heroCloudGrad" x1="130" y1="0" x2="130" y2="92" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#FFFFFF" stopOpacity="0.95" />
+          <stop offset="1" stopColor="#F0F9FF" stopOpacity="0.55" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
+
+function OfficeCube({ letter, gradient, shadowColor, className = '' }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl border border-white/60 text-white font-display text-2xl sm:text-[26px] font-black select-none ${className}`}
+      style={{
+        background: gradient,
+        boxShadow: `0 16px 30px -8px ${shadowColor}, inset 0 2px 4px rgba(255,255,255,0.65), inset 0 -4px 8px rgba(0,0,0,0.2)`,
+      }}
+    >
+      <span className="drop-shadow-[0_2px_3px_rgba(0,0,0,0.22)]">{letter}</span>
+    </div>
+  );
+}
 
 export default function Hero({ site }) {
+  const startHref = lmsLink(site?.lmsUrl, 'start');
+  const hasCustomTitle =
+    site?.heroTitle && !LEGACY_HERO_TITLES.includes(site.heroTitle.trim());
+  const hasCustomSubtitle =
+    site?.heroSubtitle && !LEGACY_HERO_SUBTITLES.includes(site.heroSubtitle.trim());
+
+  const subtitleText = hasCustomSubtitle
+    ? site.heroSubtitle
+    : 'Học theo từng chặng ngắn 10–15 phút mỗi ngày với video tương tác, bài tập thực hành và chấm điểm trực tiếp.';
+
   return (
-    <section className="relative overflow-hidden">
-      {/* ─── Nền Công Nghệ Giáo Dục (EdTech High-Tech Canvas & Ambient Lights) ─── */}
-      <div className="pointer-events-none absolute -left-28 -top-28 h-96 w-96 rounded-full bg-dew-300/30 blur-3xl" />
-      <div className="pointer-events-none absolute -right-24 top-20 h-96 w-96 rounded-full bg-sky-300/25 blur-3xl" />
-      <div className="pointer-events-none absolute left-1/3 top-1/2 h-80 w-80 rounded-full bg-amber-200/20 blur-3xl" />
+    <section
+      id="hero"
+      className="hero-sky-bg relative -mt-[72px] sm:-mt-[82px] overflow-hidden pt-[98px] sm:pt-[116px] lg:pt-[124px] pb-16 sm:pb-20 lg:pb-24"
+    >
+      {/* Atmosphere Backdrop: Soft Clouds + Dew Bubbles */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <CloudCluster className="absolute -left-20 top-24 w-64 sm:w-80 opacity-85" />
+        <CloudCluster className="hidden sm:block absolute left-[44%] top-20 w-56 opacity-55" />
+        <CloudCluster className="absolute -right-16 top-20 w-72 sm:w-96 opacity-90" />
+        <CloudCluster className="absolute -left-10 bottom-10 w-60 opacity-70" />
 
-      {/* Đường mạch điện tử công nghệ & Nút mạng dữ liệu (Tech Circuit Lines & Nodes) */}
-      <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <linearGradient id="circuit-line-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#10b981" stopOpacity="0.35" />
-            <stop offset="50%" stopColor="#0ea5e9" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#10b981" stopOpacity="0.15" />
-          </linearGradient>
-        </defs>
-        <path d="M-80 180 L220 180 L280 240 L460 240" stroke="url(#circuit-line-grad)" strokeWidth="1.5" fill="none" strokeDasharray="6 6" />
-        <path d="M1250 140 L980 140 L910 210 L700 210" stroke="url(#circuit-line-grad)" strokeWidth="1.5" fill="none" strokeDasharray="4 4" />
-        <path d="M-40 450 L160 450 L220 390 L380 390" stroke="url(#circuit-line-grad)" strokeWidth="1.5" fill="none" />
-        <circle cx="280" cy="240" r="4.5" fill="#10b981" className="animate-pulse" />
-        <circle cx="910" cy="210" r="4.5" fill="#0ea5e9" className="animate-pulse" />
-        <circle cx="220" cy="390" r="4" fill="#10b981" />
-      </svg>
-
-      {/* Thẻ Terminal Lập Trình & Tin Học (EdTech Mini IDE Badge - Far Left Margin) */}
-      <div className="pointer-events-none absolute left-6 top-1/2 -translate-y-1/2 hidden 2xl:flex flex-col gap-1 rounded-xl border border-dew-200/60 bg-white/70 p-2.5 shadow-sm backdrop-blur-md font-mono text-[10px] text-dew-900/70" aria-hidden="true">
-        <div className="flex items-center gap-1.5 pb-1 border-b border-dew-100">
-          <span className="h-2 w-2 rounded-full bg-emerald-400" />
-          <span className="h-2 w-2 rounded-full bg-amber-400" />
-          <span className="h-2 w-2 rounded-full bg-sky-400" />
-          <span className="ml-1 text-[9px] font-bold text-dew-800">dewskill_engine.py</span>
-        </div>
-        <div>&gt; student.learn(&quot;Tin học Văn phòng&quot;)</div>
-        <div className="text-emerald-600 font-bold">&gt; status: 100% Thành thạo ✓</div>
+        {/* Crystal-clear translucent dew bubbles */}
+        <span className="hero-dew-bubble absolute left-[38%] top-[86px] h-4 w-4 sm:h-5 sm:w-5" />
+        <span className="hero-dew-bubble absolute right-[22%] top-6 h-12 w-12 sm:h-14 sm:w-14 opacity-75" />
+        <span className="hero-dew-bubble hidden sm:block absolute right-[6%] top-[44%] h-10 w-10 opacity-85" />
+        <span className="hero-dew-bubble absolute -left-4 bottom-24 h-14 w-14 sm:h-16 sm:w-16 opacity-85" />
+        <span className="hero-dew-bubble absolute left-[52%] bottom-10 h-10 w-10 sm:h-12 sm:w-12 opacity-90" />
+        <span className="hero-dew-bubble absolute right-[6%] bottom-8 h-12 w-12 sm:h-16 sm:w-16 opacity-90" />
       </div>
 
-      {/* ─── Các Thẻ Chip Phím Tắt & Tính Năng Công Nghệ (Floating EdTech Badges) ─── */}
-      {/* Chip 1: Ctrl + S (Top Left) */}
-      <div
-        className="pointer-events-none absolute left-4 lg:left-8 top-10 hidden md:flex items-center gap-2 rounded-2xl border border-white/90 bg-white/80 px-3.5 py-1.5 shadow-lg shadow-dew-900/5 backdrop-blur-md animate-float-soft"
-        style={{ animationDuration: '6s' }}
-      >
-        <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-dew-100 text-xs font-black text-dew-700">⌨</span>
-        <div className="flex flex-col">
-          <span className="text-xs font-black text-slate-800">Ctrl + S</span>
-          <span className="text-[10px] font-semibold text-slate-500">Lưu bài tức thì</span>
-        </div>
-      </div>
-
-      {/* Chip 2: fx = =SUM(XP) (Bottom Left) */}
-      <div
-        className="pointer-events-none absolute left-6 lg:left-14 bottom-14 hidden md:flex items-center gap-2 rounded-2xl border border-white/90 bg-white/80 px-3.5 py-1.5 shadow-lg shadow-dew-900/5 backdrop-blur-md animate-float-soft"
-        style={{ animationDuration: '7s', animationDelay: '1s' }}
-      >
-        <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-100 text-xs font-black text-emerald-700">fx</span>
-        <div className="flex flex-col">
-          <span className="font-mono text-xs font-black text-slate-800">=SUM(XP)</span>
-          <span className="text-[10px] font-bold text-emerald-600">+100 XP tự động</span>
-        </div>
-      </div>
-
-      {/* Chip 3: AI Mentor 24/7 (Top Right) */}
-      <div
-        className="pointer-events-none absolute right-6 lg:right-12 top-8 hidden md:flex items-center gap-2 rounded-2xl border border-white/90 bg-white/80 px-3.5 py-1.5 shadow-lg shadow-dew-900/5 backdrop-blur-md animate-float-soft"
-        style={{ animationDuration: '8s', animationDelay: '0.5s' }}
-      >
-        <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-100 text-xs text-amber-700">⚡</span>
-        <div className="flex flex-col">
-          <span className="text-xs font-black text-slate-800">AI Trợ Giảng 24/7</span>
-          <span className="text-[10px] font-bold text-amber-600">Chấm điểm & Gợi ý 1s</span>
-        </div>
-      </div>
-
-      {/* Chip 4: Word • Excel • PPT (Bottom Right) */}
-      <div
-        className="pointer-events-none absolute right-4 lg:right-10 bottom-12 hidden md:flex items-center gap-2 rounded-2xl border border-white/90 bg-white/80 px-3.5 py-1.5 shadow-lg shadow-dew-900/5 backdrop-blur-md animate-float-soft"
-        style={{ animationDuration: '6.5s', animationDelay: '1.5s' }}
-      >
-        <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-sky-100 text-xs font-black text-sky-700">DOC</span>
-        <div className="flex flex-col">
-          <span className="text-xs font-black text-slate-800">Word • Excel • PPT</span>
-          <span className="text-[10px] font-semibold text-slate-500">Chuẩn THCS & Đi làm</span>
-        </div>
-      </div>
-
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:py-16 md:py-20 lg:grid-cols-2 lg:py-24">
-        {/* Left Column: Heading & Value props */}
-        <div className="reveal-left text-center lg:text-left">
-          <span className="inline-flex items-center gap-2 rounded-full border border-dew-200 bg-white px-3.5 py-1 text-xs font-extrabold text-dew-700 shadow-xs">
-            <Sparkles size={14} className="text-amber-500" /> {site?.heroBadge || 'Tự học tin học có lộ trình'}
-          </span>
-
-          <h1 className="mt-4 text-3xl font-black leading-tight tracking-tight text-ink sm:text-4xl md:text-5xl">
-            {site?.heroTitle || `Học tin học như chơi game, tự tin thành thạo cùng ${site?.brandName || 'DewSkill'}`}
-          </h1>
-
-          {site?.heroSubtitle ? (
-            <p className="mt-4 max-w-xl text-sm font-medium leading-relaxed text-slate-600 sm:text-base mx-auto lg:mx-0">
-              {site.heroSubtitle}
-            </p>
-          ) : null}
-
-          {/* CTA Buttons */}
-          <div className="mt-6 sm:mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3">
-            <a href={lmsLink(site.lmsUrl, 'start')} className="btn-primary !px-5 sm:!px-6 !py-3 text-sm sm:text-base">
-              {site?.heroCtaPrimary || 'Vào luyện tập ngay'} <ArrowRight size={16} />
-            </a>
-            <a href="#trai-nghiem" className="btn-ghost !px-5 sm:!px-6 !py-3 text-sm sm:text-base">
-              {site?.heroCtaSecondary || 'Xem giao diện thực tế'}
-            </a>
-          </div>
-
-          {/* Gamification tags */}
-          <div className="mt-6 sm:mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-xs font-extrabold">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200/60 px-3 py-1.5 text-amber-700">
-              <Zap size={14} /> {site?.heroTag1 || 'Tích XP mỗi ngày'}
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 border border-orange-200/60 px-3 py-1.5 text-orange-700">
-              <Flame size={14} /> {site?.heroTag2 || 'Giữ chuỗi ngày học'}
-            </span>
-          </div>
-        </div>
-
-        {/* Right Column: Floating Mascot with EdTech Tech Radar Rings & XP badges */}
-        <div className="reveal-right delay-150 relative isolate mx-auto flex items-center justify-center w-full max-w-md">
-          {/* Tech Radar Rings behind Mascot */}
-          <div className="pointer-events-none absolute -inset-10 flex items-center justify-center" aria-hidden="true">
-            {/* Halo hào quang công nghệ */}
-            <div className="absolute h-80 w-80 sm:h-[400px] sm:w-[400px] rounded-full bg-gradient-to-tr from-emerald-400/20 via-sky-400/15 to-transparent blur-2xl" />
-            {/* Vòng quay radar nét đứt (vòng trong) - xoay thuận chiều kim đồng hồ */}
-            <div className="relative h-64 w-64 sm:h-[340px] sm:w-[340px] rounded-full border-2 border-dew-400/60 border-dashed animate-spin-slow flex items-center justify-between">
-              <span className="h-2 w-2 rounded-full bg-amber-400 shadow-sm shadow-amber-400 -ml-1" />
-              <span className="h-2 w-2 rounded-full bg-dew-500 shadow-sm shadow-dew-500 -mr-1" />
+      {/* Main 2-Column Content */}
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+          {/* Left Column: Value Proposition & CTAs */}
+          <div className="lg:col-span-6">
+            <div className="inline-flex items-center rounded-full border border-emerald-200/85 bg-emerald-50/90 px-4 py-1.5 text-[13px] font-semibold text-emerald-900 shadow-sm backdrop-blur-sm">
+              Nền tảng tự học tin học cho mọi lứa tuổi
             </div>
-            {/* Vòng tròn công nghệ nét đứt (vòng ngoài) - xoay NGƯỢC chiều kim đồng hồ */}
-            <div className="absolute h-80 w-80 sm:h-[430px] sm:w-[430px] rounded-full border-2 border-sky-400/50 border-dashed animate-spin-reverse-slow flex items-center justify-between">
-              <span className="h-2.5 w-2.5 rounded-full bg-sky-400 shadow-sm shadow-sky-400 -ml-1.5" />
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400 -mr-1.5" />
-            </div>
-          </div>
 
-          {/* Circular glass bubble - z-index: -2 */}
-          <div
-            className="glass relative flex h-64 w-64 items-center justify-center rounded-full sm:h-80 sm:w-80 md:h-96 md:w-96 shadow-2xl shadow-dew-900/10 border border-white/90 p-6 overflow-hidden"
-            style={{ zIndex: -2 }}
-          >
-            {site?.heroMascotImage ? (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img
-                src={site.heroMascotImage}
-                alt={site?.brandName || 'Linh vật'}
-                className="h-full w-full object-contain animate-floaty"
-              />
+            {hasCustomTitle ? (
+              <h1 className="mt-5 font-display text-[34px] font-extrabold leading-[1.12] tracking-[-0.025em] text-[#0F172A] sm:text-[46px] xl:text-[54px] heading-balance">
+                {site.heroTitle}
+              </h1>
             ) : (
-              <div className="h-48 w-48 sm:h-64 sm:w-64 md:h-72 md:w-72 flex items-center justify-center">
-                <Mascot name="doc-sach" size={240} className="animate-floaty" />
-              </div>
+              <h1 className="mt-5 font-display text-[34px] font-extrabold leading-[1.12] tracking-[-0.025em] text-[#0F172A] sm:text-[46px] xl:text-[54px] heading-balance">
+                Tự học Tin học{' '}
+                <span className="text-[#16A34A]">vững kiến thức, chắc</span>{' '}
+                <span className="relative inline-block text-[#16A34A]">
+                  chứng chỉ
+                  <svg
+                    viewBox="0 0 220 14"
+                    fill="none"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -bottom-1.5 left-0 h-3 w-full text-[#F59E0B]"
+                  >
+                    <path
+                      d="M3 10.5C64 3.5 148 2.5 217 8.5"
+                      stroke="currentColor"
+                      strokeWidth="4.5"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>
+              </h1>
             )}
+
+            <p className="mt-5 max-w-[530px] text-[15.5px] font-medium leading-[1.6] text-slate-700 sm:text-[17px]">
+              {subtitleText}
+            </p>
+
+            {/* Primary & Secondary Glossy CTAs */}
+            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <a
+                href={startHref}
+                className="hero-btn-emerald inline-flex items-center justify-center px-6 py-3.5 text-[15px]"
+              >
+                <span>Học thử miễn phí ngay</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={() => scrollToSection('lo-trinh')}
+                className="hero-btn-white inline-flex items-center justify-center px-6 py-3.5 text-[15px] cursor-pointer"
+              >
+                Xem lộ trình học
+              </button>
+            </div>
+
+            {/* Compact Trust Metrics Strip */}
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-[13.5px] sm:text-[14px]">
+              <div className="leading-tight">
+                <div className="font-extrabold text-slate-900">10.000+</div>
+                <div className="font-medium text-slate-700">học viên</div>
+              </div>
+              <span className="hidden h-1.5 w-1.5 rounded-full bg-slate-400/50 sm:block" aria-hidden="true" />
+              <div className="leading-tight">
+                <div className="font-extrabold text-slate-900">Chuẩn SGK</div>
+                <div className="font-medium text-slate-700">&amp; MOS</div>
+              </div>
+              <span className="hidden h-1.5 w-1.5 rounded-full bg-slate-400/50 sm:block" aria-hidden="true" />
+              <div className="leading-tight">
+                <div className="font-medium text-slate-700">Học trên</div>
+                <div className="font-bold text-slate-900">Web &amp; Mobile</div>
+              </div>
+            </div>
           </div>
 
-          {/* Floating Badges (safely positioned within container boundaries) */}
-          <div className="glass absolute z-20 left-2 top-4 sm:left-0 sm:top-8 rounded-drop px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-black text-dew-700 shadow-md">
-            ⚡ +15 XP
-          </div>
-          <div className="glass absolute z-20 right-2 bottom-4 sm:right-0 sm:bottom-8 rounded-drop px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-black text-orange-600 shadow-md">
-            🔥 7 ngày liên tục
+          {/* Right Column: Tilted Learning Path Tablet + Mascot + 3D App Cubes + Gamified Badges */}
+          <div className="lg:col-span-6 relative flex items-center justify-center pt-4 lg:pt-0">
+            <div className="relative mx-auto h-[370px] w-full max-w-[540px] sm:h-[430px] lg:h-[445px]">
+              {/* 3D Floating Office App Cubes */}
+              <OfficeCube
+                letter="W"
+                gradient="linear-gradient(145deg, #60A5FA 0%, #2563EB 58%, #1D4ED8 100%)"
+                shadowColor="rgba(37, 99, 235, 0.36)"
+                className="absolute left-[18%] sm:left-[21%] top-[68px] sm:top-[76px] z-10 -rotate-12"
+              />
+              <OfficeCube
+                letter="X"
+                gradient="linear-gradient(145deg, #4ADE80 0%, #16A34A 58%, #15803D 100%)"
+                shadowColor="rgba(22, 163, 74, 0.36)"
+                className="absolute left-[43%] sm:left-[44%] top-1 z-10 -rotate-6"
+              />
+              <OfficeCube
+                letter="P"
+                gradient="linear-gradient(145deg, #FDBA74 0%, #F97316 58%, #EA580C 100%)"
+                shadowColor="rgba(234, 88, 12, 0.36)"
+                className="hidden sm:flex absolute right-[2%] top-[44%] z-20 rotate-12"
+              />
+
+              {/* Tilted Tablet Learning Path Card */}
+              <button
+                type="button"
+                onClick={() => scrollToSection('trai-nghiem')}
+                aria-label="Khám phá lộ trình 4 chặng tương tác trên DewSkill"
+                className="group absolute right-[5%] sm:right-[14%] top-[64px] sm:top-[68px] z-10 w-[235px] sm:w-[275px] rotate-[6deg] rounded-[28px] bg-gradient-to-br from-slate-600 via-slate-700 to-slate-800 p-[7px] text-left shadow-[0_28px_56px_-14px_rgba(15,23,42,0.34)] transition-transform duration-300 hover:rotate-[4deg] hover:-translate-y-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+              >
+                <div className="relative overflow-hidden rounded-[22px] bg-gradient-to-b from-[#FFFFFF] via-[#F8FBFF] to-[#EEF5FF] px-4 py-4 sm:px-5 sm:py-5">
+                  {/* Mockup Top Dots */}
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-1.5">
+                      <span className="h-2 w-2 rounded-full bg-rose-400" />
+                      <span className="h-2 w-2 rounded-full bg-amber-400" />
+                      <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                    </div>
+                    <span className="h-1.5 w-16 rounded-full bg-slate-200/80" />
+                  </div>
+
+                  {/* 4-Step Interactive Path */}
+                  <div className="relative mt-4 space-y-3.5 sm:space-y-4">
+                    {/* Path connector line */}
+                    <svg
+                      viewBox="0 0 200 190"
+                      fill="none"
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 h-full w-full"
+                    >
+                      <path
+                        d="M34 22 H136 C152 22 152 54 136 54 H72 C56 54 56 88 72 88 H134 C150 88 150 124 134 124 H58 C42 124 42 158 58 158 H114"
+                        stroke="#CBD5E1"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+
+                    {/* Step 1: Green */}
+                    <div className="relative flex items-center gap-2.5">
+                      <span className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 text-sm font-black text-white shadow-md shadow-emerald-600/25">
+                        1
+                      </span>
+                      <div className="space-y-1.5">
+                        <div className="h-2 w-12 rounded-full bg-slate-300/80" />
+                        <div className="h-2 w-8 rounded-full bg-emerald-200/90" />
+                      </div>
+                      <CheckCircle2 size={14} className="ml-auto text-emerald-500" />
+                    </div>
+
+                    {/* Step 2: Blue (Right aligned) */}
+                    <div className="relative flex items-center justify-end gap-2.5 pr-1">
+                      <div className="space-y-1.5 text-right">
+                        <div className="ml-auto h-2 w-12 rounded-full bg-slate-300/80" />
+                        <div className="ml-auto h-2 w-9 rounded-full bg-sky-200/90" />
+                      </div>
+                      <span className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 text-sm font-black text-white shadow-md shadow-blue-600/25">
+                        2
+                      </span>
+                    </div>
+
+                    {/* Step 3: Amber */}
+                    <div className="relative flex items-center gap-2.5 pl-4">
+                      <span className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-sm font-black text-white shadow-md shadow-amber-500/25">
+                        3
+                      </span>
+                      <div className="space-y-1.5">
+                        <div className="h-2 w-14 rounded-full bg-slate-300/80" />
+                        <div className="h-2 w-10 rounded-full bg-amber-200/90" />
+                      </div>
+                    </div>
+
+                    {/* Step 4: Orange Coral (Right aligned) */}
+                    <div className="relative flex items-center justify-end gap-2.5 pr-4">
+                      <Sparkles size={14} className="text-orange-400" />
+                      <div className="space-y-1.5">
+                        <div className="h-2 w-10 rounded-full bg-slate-300/80" />
+                        <div className="h-2 w-14 rounded-full bg-orange-200/90" />
+                      </div>
+                      <span className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-400 to-rose-500 text-sm font-black text-white shadow-md shadow-orange-500/25">
+                        4
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </button>
+
+              {/* Cheerful Dewdrop Mascot Overlapping Bottom-Left of Tablet */}
+              <div className="pointer-events-none absolute -left-2 sm:left-2 bottom-2 sm:bottom-0 z-20 w-[160px] sm:w-[215px]">
+                <img
+                  src="/mascot/cam-xuc-vui.gif"
+                  alt="Mascot DewSkill vui vẻ đồng hành học tin học"
+                  width={240}
+                  height={240}
+                  className="h-auto w-full object-contain drop-shadow-[0_18px_28px_rgba(21,128,61,0.24)]"
+                />
+              </div>
+
+              {/* Floating Achievement Badge: Top-Right */}
+              <div className="absolute right-[2%] sm:right-[4%] top-[24px] sm:top-[22px] z-20 -rotate-3 rounded-2xl border border-white/95 bg-white/90 px-3.5 py-2 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.16)] backdrop-blur-md">
+                <div className="flex items-center gap-1.5 text-[13px] sm:text-[14px] font-bold text-slate-800 whitespace-nowrap">
+                  <span>Chuỗi 14 ngày</span>
+                  <Flame size={16} className="text-orange-500 fill-orange-400 shrink-0" />
+                </div>
+              </div>
+
+              {/* Floating XP Badge: Bottom-Right */}
+              <div className="absolute right-[1%] sm:right-[4%] bottom-4 sm:bottom-6 z-20 rotate-2 rounded-2xl border border-white/95 bg-white/90 px-4 py-2.5 text-center shadow-[0_16px_32px_-8px_rgba(15,23,42,0.18)] backdrop-blur-md">
+                <div className="font-display text-[17px] sm:text-[20px] font-extrabold leading-none text-slate-900">
+                  +120 XP
+                </div>
+                <div className="mt-1 text-[12px] sm:text-[13px] font-semibold text-slate-600">
+                  hôm nay
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
+
+      {/* 3-Layer Rolling Green Meadow Hills along Bottom Edge */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 overflow-hidden leading-none"
+      >
+        <svg
+          viewBox="0 0 1440 130"
+          fill="none"
+          preserveAspectRatio="none"
+          className="block h-[62px] w-full sm:h-[92px] lg:h-[115px]"
+        >
+          {/* Back pastel meadow */}
+          <path
+            d="M0 78 C210 26, 450 32, 690 72 C920 110, 1180 28, 1440 58 L1440 130 L0 130 Z"
+            fill="#B7EEAE"
+            fillOpacity="0.85"
+          />
+          {/* Mid vibrant meadow */}
+          <path
+            d="M0 95 C260 44, 520 64, 790 86 C1040 106, 1240 42, 1440 72 L1440 130 L0 130 Z"
+            fill="#8BDD7A"
+          />
+          {/* Foreground lush green hill */}
+          <path
+            d="M0 108 C220 74, 430 112, 700 84 C980 56, 1220 96, 1440 82 L1440 130 L0 130 Z"
+            fill="url(#heroMeadowFront)"
+          />
+          <defs>
+            <linearGradient id="heroMeadowFront" x1="720" y1="60" x2="720" y2="130" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#6ECE5E" />
+              <stop offset="1" stopColor="#56B949" />
+            </linearGradient>
+          </defs>
+        </svg>
       </div>
     </section>
   );

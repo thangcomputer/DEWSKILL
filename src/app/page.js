@@ -1,8 +1,11 @@
 import Header from '@/components/landing/Header';
 import Hero from '@/components/landing/Hero';
-import Features from '@/components/landing/Features';
+import AudienceSplit from '@/components/landing/AudienceSplit';
+import K12Catalog from '@/components/landing/K12Catalog';
+import MosHub from '@/components/landing/MosHub';
+import CertHub from '@/components/landing/CertHub';
 import Showcase from '@/components/landing/Showcase';
-import Journey from '@/components/landing/Journey';
+import TestimonialsSection from '@/components/landing/TestimonialsSection';
 import Posters from '@/components/landing/Posters';
 import LeadForm from '@/components/landing/LeadForm';
 import Footer from '@/components/landing/Footer';
@@ -23,9 +26,12 @@ export default async function HomePage() {
       <Header site={site} />
       <main>
         <Hero site={site} />
+        <AudienceSplit lmsUrl={site.lmsUrl} />
+        <K12Catalog lmsUrl={site.lmsUrl} />
+        <MosHub lmsUrl={site.lmsUrl} />
+        <CertHub lmsUrl={site.lmsUrl} />
         <Showcase site={site} lmsUrl={site.lmsUrl} />
-        <Features site={site} />
-        <Journey site={site} />
+        <TestimonialsSection />
         <Posters site={site} posters={posters} lmsUrl={site.lmsUrl} />
         <LeadForm site={site} hotline={site.hotline} />
       </main>
@@ -34,4 +40,3 @@ export default async function HomePage() {
     </>
   );
 }
-

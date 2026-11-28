@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Bot, ChevronDown, MessageSquare, Send, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Bot, ChevronDown, MessageSquare, Send, Sparkles, X } from 'lucide-react';
 import Mascot from './Mascot';
 
 const DEFAULT_SUGGESTIONS = [
@@ -16,7 +16,7 @@ const CLOSE_SESSION_TIMEOUT_MS = 1 * 60 * 1000; // 1 phút sau khi hỏi nếu v
 const INITIAL_MESSAGE = {
   id: 'init-1',
   sender: 'bot',
-  text: 'Chào bạn! Mình là Cố vấn học tập DewSkill 💧. Bạn đang muốn tìm hiểu về học phí, cách học thử miễn phí hay lộ trình khóa học nào ạ?',
+  text: 'Chào bạn! Mình là Cố vấn học tập DewSkill. Bạn đang muốn tìm hiểu về học phí, cách học thử miễn phí hay lộ trình khóa học nào ạ?',
   actionLink: null,
   actionLabel: null,
 };
@@ -66,7 +66,7 @@ export default function AiChatWidget({ lmsUrl }) {
       {
         id: `bot-checkin-${Date.now()}`,
         sender: 'bot',
-        text: 'Bạn còn đó không? Nếu bạn cần thêm thông tin gì về khóa học hay học phí, cứ nhắn cho mình nhé! 💧',
+        text: 'Bạn còn đó không? Nếu bạn cần thêm thông tin gì về khóa học hay học phí, cứ nhắn cho mình nhé!',
       },
     ]);
 
@@ -187,33 +187,30 @@ export default function AiChatWidget({ lmsUrl }) {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="group relative flex items-center gap-2 sm:gap-2.5 rounded-full bg-gradient-to-r from-dew-500 to-dew-700 p-1.5 pl-2 sm:p-1.5 sm:pl-2.5 text-white shadow-xl shadow-dew-800/30 ring-2 ring-white/90 transition-all hover:scale-105 active:scale-95"
+          className="dew-btn-primary group relative flex items-center gap-2 sm:gap-2.5 !p-1.5 !pl-2 sm:!p-1.5 sm:!pl-2.5 text-white ring-2 ring-white/95 transition-all duration-200 active:scale-95"
           aria-label="Mở cửa sổ Cố vấn học tập AI"
         >
           {/* Mascot icon */}
-          <div className="relative flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white shadow-xs shrink-0">
+          <div className="relative flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white shadow-sm shrink-0">
             <Mascot name="y-tuong" size={28} />
             {/* Green active dot */}
             <span className="absolute bottom-0 right-0 h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full border-2 border-white bg-emerald-500" />
           </div>
 
           <div className="pr-2 sm:pr-2.5 text-left leading-tight">
-            <p className="flex items-center gap-1 text-[9.5px] sm:text-[10px] font-black uppercase tracking-wider text-dew-200">
-              <Sparkles size={9} className="text-amber-300" /> Cố vấn học tập
+            <p className="flex items-center gap-1 text-[10px] font-semibold text-emerald-100">
+              <Sparkles size={9} className="text-amber-200" /> Cố vấn học tập
             </p>
-            <p className="text-[11px] sm:text-xs font-black text-white">Tư vấn khóa học & học thử</p>
+            <p className="text-[11px] sm:text-xs font-bold text-white">Tư vấn khóa học &amp; học thử</p>
           </div>
-
-          {/* Pulsing glow ring */}
-          <span className="pointer-events-none absolute -inset-1 -z-10 animate-ping rounded-full bg-dew-400/25 duration-1000" />
         </button>
       )}
 
       {/* Expanded Chat Box */}
       {isOpen && (
-        <div className="flex h-[490px] sm:h-[530px] w-[330px] sm:w-[360px] max-w-[calc(100vw-2rem)] max-h-[85vh] flex-col overflow-hidden rounded-[1.75rem] sm:rounded-[2rem] border border-dew-100 bg-white shadow-2xl shadow-dew-950/20 ring-1 ring-black/5 animate-in fade-in slide-in-from-bottom-5 duration-200">
+        <div className="flex h-[490px] sm:h-[530px] w-[330px] sm:w-[360px] max-w-[calc(100vw-2rem)] max-h-[85vh] flex-col overflow-hidden rounded-[28px] border border-white/90 bg-white/95 backdrop-blur-2xl shadow-[0_24px_56px_-10px_rgba(4,120,87,0.24),0_8px_22px_-6px_rgba(14,165,233,0.14),inset_0_2px_0_rgba(255,255,255,0.95)] animate-in fade-in slide-in-from-bottom-5 duration-200">
           {/* Chat Header */}
-          <div className="flex items-center justify-between bg-gradient-to-r from-dew-600 via-dew-700 to-dew-800 px-4 py-3.5 text-white">
+          <div className="flex items-center justify-between bg-gradient-to-b from-[#10B981] to-[#059669] px-4 py-3.5 text-white shadow-[inset_0_1.5px_0_rgba(255,255,255,0.45)]">
             <div className="flex items-center gap-2.5">
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow">
                 <Mascot name="cam-xuc-hoc-bai" size={32} />
@@ -260,7 +257,7 @@ export default function AiChatWidget({ lmsUrl }) {
                       href={msg.actionLink}
                       className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-amber-400 px-3 py-1 text-xs font-black text-amber-950 shadow hover:bg-amber-300"
                     >
-                      {msg.actionLabel || 'Xem ngay ➔'}
+                      <span>{msg.actionLabel ? msg.actionLabel.replace(/[➔→]/g, '').trim() : 'Xem ngay'}</span>
                     </a>
                   )}
                 </div>
@@ -280,17 +277,15 @@ export default function AiChatWidget({ lmsUrl }) {
                       key={idx}
                       type="button"
                       onClick={() => void handleSend(sug)}
-                      className="group flex items-center justify-between gap-2 rounded-xl border border-dew-200 bg-white px-3 py-2 text-left text-xs font-bold text-slate-700 shadow-2xs transition-all hover:border-dew-500 hover:bg-dew-50/80 hover:text-dew-900 active:scale-98 cursor-pointer"
+                      className="group flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-xs font-semibold text-[#0F172A] shadow-sm transition-colors hover:border-[#86EFAC] hover:bg-[#F0FDF4] hover:text-[#15803D] active:scale-[0.98] cursor-pointer"
                     >
                       <span className="flex items-center gap-2">
-                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-dew-100 text-[11px]">
-                          💬
+                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-dew-100 text-dew-600">
+                          <MessageSquare size={11} />
                         </span>
                         <span>{sug}</span>
                       </span>
-                      <span className="text-dew-400 group-hover:text-dew-700 group-hover:translate-x-0.5 transition-transform text-xs">
-                        ➔
-                      </span>
+                      <ArrowRight size={12} className="shrink-0 text-dew-400 group-hover:text-dew-700 group-hover:translate-x-0.5 transition-transform" />
                     </button>
                   ))}
                 </div>

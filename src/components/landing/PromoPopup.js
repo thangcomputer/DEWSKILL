@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { X, ArrowRight, ExternalLink, Sparkles } from 'lucide-react';
+import { X, ExternalLink, Sparkles } from 'lucide-react';
 
 const SESSION_KEY = 'dewskill_promo_popup_seen';
 
@@ -148,7 +148,7 @@ export default function PromoPopup({ popup, lmsUrl }) {
       <div
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
-        className="relative w-full max-w-lg max-h-[90vh] flex flex-col rounded-3xl bg-white shadow-2xl shadow-slate-950/40 border border-emerald-100 overflow-hidden transition-all duration-300 transform scale-100 animate-scaleUp"
+        className="relative w-full max-w-lg max-h-[90vh] flex flex-col rounded-[28px] bg-white/95 backdrop-blur-xl shadow-[0_24px_60px_-10px_rgba(4,120,87,0.28),inset_0_2px_0_rgba(255,255,255,0.95)] border border-white/90 overflow-hidden transition-all duration-300 transform scale-100 animate-scaleUp"
       >
         {/* Nút đóng X nổi bật */}
         <button
@@ -193,7 +193,7 @@ export default function PromoPopup({ popup, lmsUrl }) {
                     className="w-full h-auto max-h-[55vh] object-contain sm:object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors pointer-events-none flex items-end justify-end p-2 opacity-0 group-hover:opacity-100">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold text-slate-800 shadow-sm backdrop-blur-xs">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-slate-800 shadow-sm">
                       Xem chi tiết <ExternalLink size={12} />
                     </span>
                   </div>
@@ -238,7 +238,6 @@ export default function PromoPopup({ popup, lmsUrl }) {
                     className="btn-primary !w-full !py-3.5 !text-base shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 group"
                   >
                     <span>{popup.buttonText || 'Đăng ký ngay'}</span>
-                    <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
                   </a>
 
                   {totalTime > 0 && (

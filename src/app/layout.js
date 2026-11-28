@@ -1,11 +1,25 @@
-import { Be_Vietnam_Pro } from 'next/font/google';
+import { Be_Vietnam_Pro, Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { getSite } from '@/lib/store';
 
-const font = Be_Vietnam_Pro({
+const fontDisplay = Be_Vietnam_Pro({
   subsets: ['vietnamese', 'latin'],
-  weight: ['400', '500', '600', '700', '800', '900'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const fontSans = Inter({
+  subsets: ['vietnamese', 'latin'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-sans',
+  display: 'swap',
+});
+
+const fontMono = JetBrains_Mono({
+  subsets: ['vietnamese', 'latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-mono',
   display: 'swap',
 });
 
@@ -14,11 +28,13 @@ export async function generateMetadata() {
   const favicon = site.faviconUrl || '/brand/favicon.png';
   const v = site.updatedAt || '1';
   const faviconWithVersion = `${favicon}?v=${v}`;
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://dewskill.com').replace(/\/+$/, '');
   return {
-    title: `${site.brandName || 'DewSkill'} | Tự học tin học như chơi game`,
+    metadataBase: new URL(siteUrl),
+    title: `${site.brandName || 'DewSkill'} | Học & Luyện thi Tin học cho Học sinh, Người đi làm & Học Online`,
     description:
       site.heroSubtitle ||
-      'Tự học tin học với lộ trình từng chặng, luyện tập hằng ngày tích XP, video ngắn có câu hỏi ngay trong bài và chấm điểm tức thì.',
+      'Nền tảng học và luyện thi Tin học trực tuyến: Lớp 1–12 chuẩn SGK Kết nối tri thức, Tin học văn phòng cho Người đi làm, luyện thi MOS, IC3 và chứng chỉ Quốc tế.',
     icons: {
       icon: [
         { url: faviconWithVersion },
@@ -38,14 +54,18 @@ export default async function RootLayout({ children }) {
   const faviconWithVersion = `${favicon}?v=${v}`;
 
   return (
-    <html lang="vi" className={font.variable}>
+    <html
+      lang="vi"
+      className={`${fontSans.variable} ${fontDisplay.variable} ${fontMono.variable}`}
+    >
       <head>
         <link rel="icon" href={faviconWithVersion} />
         <link rel="shortcut icon" href={faviconWithVersion} />
         <link rel="apple-touch-icon" href={faviconWithVersion} />
       </head>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="bg-white text-[#0A0F1C] font-sans antialiased selection:bg-emerald-100 selection:text-emerald-950">
+        {children}
+      </body>
     </html>
   );
 }
-

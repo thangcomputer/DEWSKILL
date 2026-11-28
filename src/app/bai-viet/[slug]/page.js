@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Calendar, Clock, Share2, Sparkles, Tag } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calendar, Clock, Share2, Sparkles, Tag } from 'lucide-react';
 import { getPoster, getSite, listPosters } from '@/lib/store';
 import { lmsLink } from '@/lib/lms';
 import MarkdownView from '@/components/common/MarkdownView';
@@ -18,14 +18,19 @@ export async function generateMetadata({ params }) {
   const title = `${poster.title} | ${site.brandName || 'DewSkill'}`;
   const description = poster.summary || `Bài viết hướng dẫn chuẩn SEO: ${poster.title}`;
   const image = poster.image || site.logoUrl || '/brand/logo.webp';
+  const canonicalPath = `/bai-viet/${poster.slug || poster.id}`;
 
   return {
     title,
     description,
     keywords: Array.isArray(poster.keywords) ? poster.keywords.join(', ') : '',
+    alternates: {
+      canonical: canonicalPath,
+    },
     openGraph: {
       title,
       description,
+      url: canonicalPath,
       images: [{ url: image }],
       type: 'article',
       publishedTime: poster.createdAt,
@@ -49,7 +54,13 @@ export default async function ArticlePage({ params }) {
   }
 
   const allPosters = await listPosters({ onlyPublished: true });
-  const related = allPosters.filter((p) => p.id !== poster.id).slice(0, 3);
+  const sameCategory = allPosters.filter(
+    (p) => p.id !== poster.id && p.category === poster.category && (p.content || p.slug),
+  );
+  const otherPosts = allPosters.filter(
+    (p) => p.id !== poster.id && p.category !== poster.category && (p.content || p.slug),
+  );
+  const related = [...sameCategory, ...otherPosts].slice(0, 6);
   const lmsUrl = site.lmsUrl || 'http://localhost:5173';
   const registerUrl = lmsLink(lmsUrl, 'start');
 
@@ -67,7 +78,7 @@ export default async function ArticlePage({ params }) {
     dateModified: poster.updatedAt || poster.createdAt,
     author: {
       '@type': 'Organization',
-      name: `${site.brandName || 'DewSkill'} - Nền Tảng Tự Học Tin Học`,
+      name: `${site.brandName || 'DewSkill'} - Nền tảng tự học tin học`,
     },
     publisher: {
       '@type': 'Organization',
@@ -88,11 +99,16 @@ export default async function ArticlePage({ params }) {
       />
 
       {/* Header điều hướng */}
-      <header className="sticky top-0 z-40 border-b border-dew-100 bg-white/80 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-white/80 bg-white/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-dew-700">
-            <ArrowLeft size={16} /> Quay lại trang chủ
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-600 hover:text-[#15803D]">
+              <ArrowLeft size={16} /> Trang chủ
+            </Link>
+            <Link href="/bai-viet" className="hidden sm:inline-flex items-center text-sm font-semibold text-[#15803D] hover:underline">
+              Thư viện bài viết
+            </Link>
+          </div>
           <div className="flex items-center gap-3">
             <Link href="/" className="flex items-center gap-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -111,12 +127,16 @@ export default async function ArticlePage({ params }) {
       {/* Thân bài viết */}
       <main className="mx-auto max-w-4xl px-4 py-10">
         {/* Breadcrumb */}
-        <nav className="mb-6 flex items-center gap-2 text-xs font-semibold text-slate-500">
-          <Link href="/" className="hover:text-dew-600">Trang chủ</Link>
+        <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
+          <Link href="/" className="hover:text-[#15803D]">Trang chủ</Link>
           <span>/</span>
-          <span className="text-dew-700">{poster.category || 'Mẹo học'}</span>
+          <Link href="/bai-viet" className="hover:text-[#15803D]">Bài viết</Link>
           <span>/</span>
-          <span className="truncate max-w-[200px] text-slate-400">{poster.title}</span>
+          <Link href={`/bai-viet?nhom=${encodeURIComponent(poster.category || '')}`} className="text-[#15803D] hover:underline">
+            {poster.category || 'Hướng dẫn'}
+          </Link>
+          <span>/</span>
+          <span className="truncate max-w-[240px] text-slate-400">{poster.title}</span>
         </nav>
 
         {/* Tiêu đề & Thông tin Meta */}
@@ -185,20 +205,20 @@ export default async function ArticlePage({ params }) {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-2 text-center md:text-left">
               <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-3 py-1 text-xs font-bold text-dew-100">
-                <Sparkles size={12} /> Tự học thực hành 1-kèm-1 cùng AI
+                <Sparkles size={12} /> Tự học thực hành mỗi ngày cùng DewSkill
               </span>
               <h3 className="text-xl font-black sm:text-2xl">
-                Luyện tin học mỗi ngày, nâng trình vượt bậc!
+                Luyện tin học mỗi ngày để làm việc nhanh hơn
               </h3>
               <p className="text-sm font-medium text-dew-100 max-w-xl">
-                Chỉ 5-10 phút mỗi ngày với phương pháp chia nhỏ bài học (Micro-learning) và AI chấm điểm tức thì 1 giây. Học thử 100% miễn phí ngay hôm nay!
+                Chỉ 10–15 phút mỗi ngày với bài giảng ngắn, bài tập thực hành và chấm điểm trực tiếp. Học thử miễn phí ngay hôm nay.
               </p>
             </div>
             <a
               href={registerUrl}
               className="shrink-0 inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-sm font-black text-slate-900 shadow-lg hover:bg-amber-300 hover:scale-105 transition"
             >
-              Học thử miễn phí ngay ➔
+              <span>Học thử miễn phí ngay</span>
             </a>
           </div>
         </section>
@@ -206,16 +226,22 @@ export default async function ArticlePage({ params }) {
         {/* Bài viết liên quan */}
         {related.length > 0 ? (
           <section className="mt-12">
-            <h2 className="mb-6 text-xl font-black text-ink">Bài viết & mẹo học khác</h2>
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-xl font-bold text-[#0F172A]">Bài viết và hướng dẫn liên quan</h2>
+              <Link href="/bai-viet" className="inline-flex items-center gap-1 text-sm font-semibold text-[#15803D] hover:underline">
+                <span>Xem tất cả bài viết</span>
+                <ArrowRight size={14} />
+              </Link>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((item) => (
                 <Link
                   key={item.id}
                   href={`/bai-viet/${item.slug || item.id}`}
-                  className="glass group flex flex-col overflow-hidden rounded-2xl p-4 transition hover:-translate-y-1 hover:border-dew-300"
+                  className="dew-card group flex flex-col overflow-hidden !rounded-2xl p-5"
                 >
-                  <span className="mb-2 text-[11px] font-bold text-dew-700">{item.category}</span>
-                  <h4 className="line-clamp-2 text-sm font-black text-ink group-hover:text-dew-600">
+                  <span className="mb-2 text-[11.5px] font-semibold text-[#15803D]">{item.category}</span>
+                  <h4 className="line-clamp-2 text-[15px] font-bold leading-snug text-[#0F172A] group-hover:text-[#15803D]">
                     {item.title}
                   </h4>
                   {item.summary ? (

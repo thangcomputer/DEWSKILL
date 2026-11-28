@@ -1,11 +1,38 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
-import { Menu, X, PlayCircle, Sparkles, Map, Newspaper, MessageSquare, ExternalLink, ArrowRight, Phone } from 'lucide-react';
+import {
+  Menu,
+  X,
+  ChevronDown,
+  ChevronRight,
+  PlayCircle,
+  Sparkles,
+  Map,
+  Newspaper,
+  MessageSquare,
+  ArrowRight,
+  GraduationCap,
+  Award,
+  Briefcase,
+  ShieldCheck,
+  BookOpen,
+  Headphones,
+} from 'lucide-react';
 import { lmsLink } from '@/lib/lms';
+import {
+  MEGA_MENUS,
+  NAV_MENUS,
+  scrollToSection,
+  triggerK12Band,
+  triggerLeadNeed,
+  triggerMosSubject,
+} from '@/lib/programsData';
+import MegaMenu from './MegaMenu';
+import { CourseCardIcon } from './MegaMenuVisuals';
 
-const NAV = [
+const EXPLORE_LINKS = [
   { href: '#trai-nghiem', label: 'Trải nghiệm', icon: PlayCircle },
   { href: '#tinh-nang', label: 'Tính năng', icon: Sparkles },
   { href: '#lo-trinh', label: 'Lộ trình', icon: Map },
@@ -13,49 +40,54 @@ const NAV = [
   { href: '#tu-van', label: 'Nhận tư vấn', icon: MessageSquare },
 ];
 
+const MENU_ICONS = {
+  k12: BookOpen,
+  mos: ShieldCheck,
+  student: GraduationCap,
+  worker: Briefcase,
+  cert: Award,
+};
+
 export function BrandMark({ name = 'DewSkill', logoUrl }) {
   const logo = logoUrl || '/brand/logo.webp';
   return (
-    <span className="relative inline-flex flex-col items-center justify-center pt-0.5 pb-2">
-      {/* Ảnh Logo thương hiệu với độ nổi 3D cao cấp */}
+    <span className="inline-flex items-center py-0.5">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={logo}
         alt={name}
-        className="relative z-10 h-8 sm:h-9 md:h-10 w-auto max-h-10 object-contain transition-transform duration-300 group-hover:scale-105"
-        style={{
-          filter: 'drop-shadow(0 3px 5px rgba(5, 150, 105, 0.3)) drop-shadow(0 1px 2px rgba(15, 23, 42, 0.12))',
-        }}
+        className="h-8 sm:h-9 md:h-10 w-auto max-h-10 object-contain transition-transform duration-200 group-hover:scale-[1.02]"
       />
-      {/* ─── Bóng đổ sàn 3D chân thực đa tầng (Multi-layer 3D Ground Shadow) ─── */}
-      <span className="pointer-events-none absolute -bottom-0.5 inset-x-0 flex items-center justify-center" aria-hidden="true">
-        {/* Lớp 1: Bóng tiếp xúc mặt sàn (Contact Shadow) - Rõ nét & ôm sát đáy chữ */}
-        <span
-          className="h-1.5 w-[85%] rounded-full blur-[2px] opacity-75 transition-all duration-300 group-hover:w-[92%] group-hover:opacity-90"
-          style={{
-            background: 'radial-gradient(ellipse at center, rgba(15, 23, 42, 0.35) 0%, rgba(4, 120, 87, 0.45) 35%, transparent 75%)',
-          }}
-        />
-        {/* Lớp 2: Bóng khuếch tán ánh sáng xanh ngọc (Ambient Ground Glow) - Tỏa rộng & mờ ảo tự nhiên */}
-        <span
-          className="absolute -bottom-1 h-3.5 w-[110%] rounded-full blur-[6px] opacity-70 transition-all duration-300 group-hover:w-[120%] group-hover:opacity-90"
-          style={{
-            background: 'radial-gradient(ellipse at center, rgba(16, 185, 129, 0.5) 0%, rgba(5, 150, 105, 0.2) 55%, transparent 80%)',
-          }}
-        />
-      </span>
     </span>
   );
 }
 
 export default function Header({ site }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [activeNav, setActiveNav] = useState('');
-  const isClickingRef = useRef(false);
-  const clickTimeoutRef = useRef(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [openMega, setOpenMega] = useState(null);
+  const [pointerLeftPx, setPointerLeftPx] = useState(null);
+  const [mobileAccordion, setMobileAccordion] = useState('k12');
+  const [mobileSubBand, setMobileSubBand] = useState('primary');
+  const [activeSection, setActiveSection] = useState('');
 
-  // Lock body scroll when drawer is open
+  const headerRef = useRef(null);
+  const navBtnRefs = useRef({});
+  const closeHoverTimerRef = useRef(null);
+
+  const updatePointerPosition = useCallback((key) => {
+    if (typeof window === 'undefined' || !key) return;
+    const btnEl = navBtnRefs.current[key];
+    const megaMaxWidth = Math.min(window.innerWidth - 32, 1152);
+    const megaLeftEdge = (window.innerWidth - megaMaxWidth) / 2;
+    if (btnEl) {
+      const rect = btnEl.getBoundingClientRect();
+      const center = rect.left + rect.width / 2 - megaLeftEdge;
+      setPointerLeftPx(Math.max(36, Math.min(megaMaxWidth - 36, center)));
+    }
+  }, []);
+
   useEffect(() => {
-    if (isOpen) {
+    if (drawerOpen) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
@@ -63,309 +95,517 @@ export default function Header({ site }) {
     return () => {
       document.body.style.overflow = '';
     };
-  }, [isOpen]);
+  }, [drawerOpen]);
 
-  // Close drawer on escape key
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setIsOpen(false);
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        if (openMega && navBtnRefs.current[openMega]) {
+          navBtnRefs.current[openMega].focus();
+        }
+        setDrawerOpen(false);
+        setOpenMega(null);
+      }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+    const onClickOutside = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setOpenMega(null);
+      }
+    };
+    const onResize = () => {
+      if (openMega) updatePointerPosition(openMega);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    document.addEventListener('mousedown', onClickOutside);
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('mousedown', onClickOutside);
+      window.removeEventListener('resize', onResize);
+      if (closeHoverTimerRef.current) clearTimeout(closeHoverTimerRef.current);
+    };
+  }, [openMega, updatePointerPosition]);
 
-  // Scrollspy: Tự động highlight mục menu khi cuộn trang
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    // Khởi tạo active theo hash ban đầu nếu có
-    if (window.location.hash && NAV.some((item) => item.href === window.location.hash)) {
-      setActiveNav(window.location.hash);
-    }
-
-    const sectionIds = NAV.map((item) => item.href.replace('#', ''));
+    if (typeof window === 'undefined') return undefined;
+    const sectionOrder = NAV_MENUS.map((m) => m.sectionId);
     let ticking = false;
 
     const handleScroll = () => {
-      // Nếu người dùng vừa bấm menu, giữ trạng thái active đó cho tới khi animation cuộn kết thúc
-      if (isClickingRef.current) return;
       if (ticking) return;
       ticking = true;
-
       window.requestAnimationFrame(() => {
-        const scrollY = window.scrollY;
-
-        // Nếu ở khu vực đầu trang (Hero), không active mục nào
-        if (scrollY < 180) {
-          setActiveNav('');
+        if (window.scrollY < 220) {
+          setActiveSection('');
           ticking = false;
           return;
         }
-
-        // Nếu cuộn gần hết trang (phần cuối: Nhận tư vấn)
-        if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 120) {
-          setActiveNav('#tu-van');
-          ticking = false;
-          return;
-        }
-
-        // Xác định section đang nằm trong tầm mắt người đọc (focal line = 200px)
-        let currentSection = '';
-        const focalLine = 200;
-
-        for (const id of sectionIds) {
+        let found = '';
+        for (const id of sectionOrder) {
           const el = document.getElementById(id);
-          if (el) {
-            const rect = el.getBoundingClientRect();
-            if (rect.top <= focalLine && rect.bottom > focalLine) {
-              currentSection = `#${id}`;
-              break;
-            }
+          if (!el) continue;
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 220 && rect.bottom > 220) {
+            found = id;
+            break;
           }
         }
-
-        if (currentSection) {
-          setActiveNav(currentSection);
-        }
+        setActiveSection(found);
         ticking = false;
       });
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
-    };
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const cancelHoverClose = useCallback(() => {
+    if (closeHoverTimerRef.current) {
+      clearTimeout(closeHoverTimerRef.current);
+      closeHoverTimerRef.current = null;
+    }
+  }, []);
+
+  const scheduleHoverClose = useCallback(() => {
+    cancelHoverClose();
+    closeHoverTimerRef.current = setTimeout(() => {
+      setOpenMega(null);
+    }, 220);
+  }, [cancelHoverClose]);
+
+  const openMenuWithPointer = useCallback(
+    (key) => {
+      cancelHoverClose();
+      setOpenMega(key);
+      updatePointerPosition(key);
+    },
+    [cancelHoverClose, updatePointerPosition],
+  );
 
   const handleLogoClick = (e) => {
     if (typeof window !== 'undefined' && window.location.pathname === '/') {
       e.preventDefault();
-      setActiveNav('');
-      setIsOpen(false);
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth',
-      });
+      setOpenMega(null);
+      setDrawerOpen(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       if (window.location.hash) {
         window.history.pushState(null, '', '/');
       }
     }
   };
 
-  const handleNavClick = (e, href) => {
-    e.preventDefault();
-    setActiveNav(href);
-    setIsOpen(false);
-
-    // Khóa scrollspy trong 900ms để giữ active mục vừa click trong suốt quá trình smooth scroll
-    isClickingRef.current = true;
-    if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
-    clickTimeoutRef.current = setTimeout(() => {
-      isClickingRef.current = false;
-    }, 900);
-
-    const targetId = href.replace('#', '');
-    const el = document.getElementById(targetId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-      if (typeof window !== 'undefined' && window.history.pushState) {
-        window.history.pushState(null, '', href);
+  const executeItemAction = useCallback(
+    (action) => {
+      setOpenMega(null);
+      setDrawerOpen(false);
+      if (!action) return;
+      if (action.type === 'k12') {
+        triggerK12Band(action.band, action.gradeId || '');
+        return;
       }
-    }
-  };
+      if (action.type === 'mos') {
+        triggerMosSubject(action.subject);
+        return;
+      }
+      if (action.type === 'lead') {
+        triggerLeadNeed(action.need, action.note || '');
+        return;
+      }
+      if (action.type === 'lms') {
+        window.location.href = lmsLink(site?.lmsUrl, action.key || 'start', action.params || null);
+        return;
+      }
+      if (action.type === 'section' && action.sectionId) {
+        scrollToSection(action.sectionId);
+      }
+    },
+    [site?.lmsUrl],
+  );
+
+  const handlePrimaryCta = useCallback(
+    (sectionId, colId) => {
+      setOpenMega(null);
+      setDrawerOpen(false);
+      if (openMega === 'k12' && (colId === 'primary' || colId === 'middle' || colId === 'high')) {
+        triggerK12Band(colId);
+        return;
+      }
+      scrollToSection(sectionId);
+    },
+    [openMega],
+  );
+
+  const handleConsultCta = useCallback((leadNeed) => {
+    setOpenMega(null);
+    setDrawerOpen(false);
+    triggerLeadNeed(leadNeed);
+  }, []);
+
+  const handleExploreAll = useCallback((sectionId) => {
+    setOpenMega(null);
+    setDrawerOpen(false);
+    scrollToSection(sectionId);
+  }, []);
+
+  const activeMegaData = openMega ? MEGA_MENUS[openMega] : null;
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-white/70 bg-white/80 backdrop-blur-md transition-all duration-200">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-3 py-1.5 sm:px-4 sm:py-2">
-          {/* Left area: Hamburger button (mobile & tablet) + Logo */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            {/* Hamburger Button: Opens side navigation from left to right */}
+      <header
+        ref={headerRef}
+        onMouseLeave={scheduleHoverClose}
+        onMouseEnter={cancelHoverClose}
+        className="sticky top-0 z-50 pointer-events-none px-4 lg:px-6 pt-2.5 sm:pt-3.5 transition-all duration-200"
+      >
+        <div className="pointer-events-auto mx-auto flex max-w-7xl items-center justify-between gap-2 lg:gap-3 rounded-full border border-white/95 bg-white/90 px-4 lg:px-6 py-1.5 sm:py-2 shadow-[0_12px_32px_-8px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-md">
+          {/* Left: Hamburger + Brand Logo */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               type="button"
-              onClick={() => setIsOpen(true)}
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-dew-200/80 bg-white text-slate-700 shadow-xs transition hover:bg-dew-50 hover:text-dew-700 active:scale-95 lg:hidden"
+              onClick={() => {
+                setOpenMega(null);
+                setDrawerOpen(true);
+              }}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/80 bg-white text-slate-700 shadow-sm transition hover:bg-emerald-50 hover:text-[#15803D] active:scale-95 lg:hidden cursor-pointer"
               aria-label="Mở menu điều hướng"
               title="Mở menu"
             >
-              <Menu size={22} />
+              <Menu size={19} />
             </button>
 
-            {/* Logo Link */}
             <Link
               href="/"
               onClick={handleLogoClick}
-              aria-label={site.brandName}
+              aria-label={site?.brandName || 'DewSkill'}
               title="Về đầu trang DewSkill"
-              className="group inline-flex items-center transition-transform duration-200 active:scale-95 cursor-pointer"
+              className="group inline-flex items-center pl-0.5 sm:pl-1 transition-transform duration-200 active:scale-95 cursor-pointer"
             >
-              <BrandMark name={site.brandName} logoUrl={site.logoUrl} />
+              <BrandMark name={site?.brandName || 'DewSkill'} logoUrl={site?.logoUrl} />
             </Link>
           </div>
 
-          {/* Desktop Navigation (Laptop & Large screens: lg:flex) */}
-          <nav className="hidden items-center gap-1 sm:gap-1.5 text-sm font-bold lg:flex">
-            {NAV.map((item) => {
-              const isActive = activeNav === item.href;
+          {/* Center Desktop Navigation matching floating pill header reference */}
+          <nav className="hidden min-w-0 items-center gap-0.5 lg:flex xl:gap-1.5" aria-label="Menu chương trình đào tạo DewSkill">
+            {NAV_MENUS.map((item) => {
+              const isOpen = openMega === item.key;
+              const isCurrent = activeSection === item.sectionId;
               return (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={(e) => handleNavClick(e, item.href)}
-                  className={`relative px-3.5 py-1.5 rounded-full text-sm font-bold transition-all duration-200 cursor-pointer ${
-                    isActive
-                      ? 'bg-dew-600 text-white shadow-sm shadow-dew-600/30'
-                      : 'text-slate-600 hover:text-dew-700 hover:bg-dew-50'
+                <button
+                  key={item.key}
+                  ref={(el) => {
+                    navBtnRefs.current[item.key] = el;
+                  }}
+                  type="button"
+                  aria-haspopup="true"
+                  aria-expanded={isOpen}
+                  aria-controls={isOpen ? 'dewskill-mega-menu' : undefined}
+                  onMouseEnter={() => openMenuWithPointer(item.key)}
+                  onClick={() => {
+                    if (isOpen) {
+                      setOpenMega(null);
+                    } else {
+                      openMenuWithPointer(item.key);
+                    }
+                  }}
+                  className={`inline-flex items-center rounded-full px-2.5 xl:px-3.5 py-2 text-[13px] xl:text-[14px] font-semibold transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] cursor-pointer ${
+                    isOpen
+                      ? 'bg-emerald-50 text-[#15803D]'
+                      : isCurrent
+                        ? 'bg-emerald-50/80 text-[#15803D]'
+                        : 'text-slate-800 hover:bg-slate-100/70 hover:text-[#15803D]'
                   }`}
                 >
-                  {item.label}
-                </a>
+                  <span>{item.label}</span>
+                </button>
               );
             })}
           </nav>
 
-          {/* Right Action Buttons */}
-          <div className="flex items-center gap-2">
+          {/* Right Auth Action Buttons -> Straight to LMS FreePortalPage */}
+          <div className="flex items-center gap-2 shrink-0">
             <a
-              href={lmsLink(site.lmsUrl, 'login')}
-              className="btn-ghost hidden sm:inline-flex !px-3.5 !py-2 text-xs md:text-sm"
+              href={lmsLink(site?.lmsUrl, 'login')}
+              className="hero-btn-white hidden sm:inline-flex items-center justify-center px-3.5 xl:px-4 py-2 text-[13px] whitespace-nowrap"
             >
               Đăng nhập
             </a>
             <a
-              href={lmsLink(site.lmsUrl, 'start')}
-              className="btn-primary !px-3.5 sm:!px-4 !py-2 text-xs md:text-sm font-extrabold"
+              href={lmsLink(site?.lmsUrl, 'start')}
+              className="hero-btn-emerald inline-flex items-center justify-center px-3.5 sm:px-4 xl:px-5 py-2 text-[13px] whitespace-nowrap"
             >
-              <span className="hidden xs:inline">Đăng ký </span>học thử
+              <span className="hidden sm:inline">Đăng ký học thử</span>
+              <span className="sm:hidden">Học thử</span>
             </a>
           </div>
         </div>
+
+        {/* Backdrop & Floating Centered Mega Menu */}
+        {activeMegaData ? (
+          <div className="pointer-events-auto">
+            <div
+              aria-hidden="true"
+              onClick={() => setOpenMega(null)}
+              onMouseEnter={scheduleHoverClose}
+              className="hidden lg:block absolute inset-x-0 top-full h-screen z-40 bg-slate-900/20 backdrop-blur-[1px]"
+            />
+            <MegaMenu
+              menuKey={openMega}
+              data={activeMegaData}
+              pointerLeftPx={pointerLeftPx}
+              onSelectItem={executeItemAction}
+              onPrimaryCta={handlePrimaryCta}
+              onConsultCta={handleConsultCta}
+              onExploreAll={handleExploreAll}
+              onCloseMega={() => setOpenMega(null)}
+              onMouseEnter={cancelHoverClose}
+              onMouseLeave={scheduleHoverClose}
+            />
+          </div>
+        ) : null}
       </header>
 
-      {/* OFF-CANVAS SIDE DRAWER NAVIGATION (Xuất hiện từ trái sang phải) */}
-      {/* Backdrop */}
+      {/* OFF-CANVAS MOBILE / TABLET PORTRAIT DRAWER (< 1024px) */}
       <div
-        className={`fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs transition-opacity duration-300 ${
-          isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        className={`fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
+          drawerOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
-        onClick={() => setIsOpen(false)}
+        onClick={() => setDrawerOpen(false)}
         aria-hidden="true"
       />
 
-      {/* Side Drawer Panel */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-72 sm:w-80 max-w-[85vw] flex-col bg-white shadow-2xl transition-transform duration-300 ease-out ${
-          isOpen ? 'translate-x-0' : '-translate-x-full'
+        className={`fixed inset-y-0 left-0 z-50 flex w-[340px] max-w-[90vw] flex-col bg-white shadow-2xl transition-transform duration-300 ease-out lg:hidden ${
+          drawerOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
         aria-label="Menu điều hướng di động"
       >
-        {/* Drawer Header: Logo + Close Button */}
-        <div className="flex items-center justify-between border-b border-dew-100 p-4">
+        <div className="flex items-center justify-between border-b border-dew-100 px-4 py-3">
           <Link href="/" onClick={handleLogoClick} className="flex items-center">
-            <BrandMark name={site.brandName} logoUrl={site.logoUrl} />
+            <BrandMark name={site?.brandName || 'DewSkill'} logoUrl={site?.logoUrl} />
           </Link>
           <button
             type="button"
-            onClick={() => setIsOpen(false)}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-500 hover:bg-rose-50 hover:border-rose-200 hover:text-rose-600 transition active:scale-95"
+            onClick={() => setDrawerOpen(false)}
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 active:scale-95 cursor-pointer"
             aria-label="Đóng menu"
           >
             <X size={19} />
           </button>
         </div>
 
-        {/* Mascot Greeting Badge */}
-        <div className="mx-4 mt-3 flex items-center gap-3 rounded-2xl bg-gradient-to-r from-dew-50 to-emerald-50 p-3 border border-dew-200/80">
-          <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-white p-1 shadow-xs border border-dew-200">
-            <img
-              src="/brand/favicon.png"
-              alt="Linh vật giọt nước"
-              className="h-full w-full object-contain"
-            />
+        <div className="flex-1 overflow-y-auto overflow-x-hidden px-3.5 py-3.5 space-y-4">
+          <div className="space-y-2">
+            <p className="px-1 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400">
+              Chương trình đào tạo &amp; Luyện thi
+            </p>
+            {NAV_MENUS.map((nav) => {
+              const Icon = MENU_ICONS[nav.key] || BookOpen;
+              const isExpanded = mobileAccordion === nav.key;
+              const mega = MEGA_MENUS[nav.key];
+              return (
+                <div key={nav.key} className="rounded-2xl border border-slate-200/85 bg-slate-50/60 overflow-hidden">
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    onClick={() => {
+                      const nextKey = mobileAccordion === nav.key ? '' : nav.key;
+                      setMobileAccordion(nextKey);
+                      if (nextKey && MEGA_MENUS[nextKey]?.columns?.[0]?.id) {
+                        setMobileSubBand(MEGA_MENUS[nextKey].columns[0].id);
+                      }
+                    }}
+                    className={`flex min-h-[48px] w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-[13.5px] font-extrabold transition-colors cursor-pointer ${
+                      isExpanded ? 'bg-[#EAF8F1] text-[#066E44]' : 'text-slate-800'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
+                          isExpanded ? 'bg-[#088754] text-white' : 'bg-dew-100 text-dew-700'
+                        }`}
+                      >
+                        <Icon size={16} />
+                      </span>
+                      <span className="truncate">{nav.shortLabel}</span>
+                    </span>
+                    <ChevronDown
+                      size={16}
+                      className={`shrink-0 transition-transform duration-200 ${
+                        isExpanded ? 'rotate-180 text-[#088754]' : 'text-slate-400'
+                      }`}
+                    />
+                  </button>
+
+                  {isExpanded && mega ? (
+                    <div className="border-t border-slate-200/70 bg-white p-2.5 space-y-2">
+                      {/* Sub-accordion theo từng cấp học (Tiểu học / THCS / THPT...) */}
+                      {mega.columns.map((col) => {
+                        const subId = col.id || col.title;
+                        const isSubOpen = mobileSubBand === subId;
+                        return (
+                          <div key={subId} className="rounded-xl border border-slate-200/80 overflow-hidden">
+                            <button
+                              type="button"
+                              aria-expanded={isSubOpen}
+                              onClick={() => setMobileSubBand((prev) => (prev === subId ? '' : subId))}
+                              className={`flex min-h-[46px] w-full items-center justify-between gap-2 px-3 py-2 text-left transition-colors cursor-pointer ${
+                                isSubOpen ? 'bg-[#F2FBF6] text-[#066E44]' : 'bg-slate-50/70 text-slate-800'
+                              }`}
+                            >
+                              <div className="min-w-0">
+                                <span className="text-[13px] font-extrabold">{col.name || col.title}</span>
+                                {col.range ? (
+                                  <span className="ml-1 text-[11.5px] font-semibold text-slate-500">{col.range}</span>
+                                ) : null}
+                                {col.shortDesc ? (
+                                  <p className="text-[11px] font-medium text-slate-500 truncate">{col.shortDesc}</p>
+                                ) : null}
+                              </div>
+                              <ChevronDown
+                                size={15}
+                                className={`shrink-0 transition-transform duration-150 ${
+                                  isSubOpen ? 'rotate-180 text-[#088754]' : 'text-slate-400'
+                                }`}
+                              />
+                            </button>
+
+                            {isSubOpen ? (
+                              <div className="divide-y divide-slate-100 bg-white px-2 py-1">
+                                {col.items.map((entry) => (
+                                  <div
+                                    key={entry.label}
+                                    className="flex min-h-[52px] w-full items-center gap-2 rounded-lg px-2 py-2 transition-colors hover:bg-[#F5FBF8]"
+                                  >
+                                    <button
+                                      type="button"
+                                      onClick={() => executeItemAction(entry.action)}
+                                      className="flex min-w-0 flex-1 items-center gap-2.5 text-left cursor-pointer"
+                                    >
+                                      <CourseCardIcon iconKey={entry.iconKey} className="h-9 w-9 shrink-0" />
+                                      <div className="min-w-0 flex-1">
+                                        <p className="text-[13px] font-bold text-slate-900 leading-tight">
+                                          {entry.grade || entry.label}
+                                        </p>
+                                        {entry.program ? (
+                                          <p className="mt-0.5 text-[11.5px] font-medium text-slate-500 truncate">
+                                            {entry.program}
+                                          </p>
+                                        ) : null}
+                                      </div>
+                                    </button>
+                                    {entry.guideSlug ? (
+                                      <Link
+                                        href={`/bai-viet/${entry.guideSlug}`}
+                                        onClick={() => setDrawerOpen(false)}
+                                        className="shrink-0 rounded-full border border-emerald-200 bg-[#F0FDF4] px-2.5 py-1 text-[11px] font-semibold text-[#15803D]"
+                                      >
+                                        Hướng dẫn
+                                      </Link>
+                                    ) : (
+                                      <ChevronRight size={15} className="shrink-0 text-slate-400" />
+                                    )}
+                                  </div>
+                                ))}
+                              </div>
+                            ) : null}
+                          </div>
+                        );
+                      })}
+
+                      {/* Mobile CTA của nhóm chương trình */}
+                      <div className="grid grid-cols-2 gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => handlePrimaryCta(mega.ctaSection, mobileSubBand)}
+                          className="flex min-h-[40px] items-center justify-center gap-1 rounded-xl bg-[#088754] px-2.5 py-2 text-[11.5px] font-bold text-white cursor-pointer"
+                        >
+                          <span className="truncate">{mega.ctaLabel}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleConsultCta(mega.leadNeed)}
+                          className="flex min-h-[40px] items-center justify-center gap-1 rounded-xl border border-[#BFE7D3] bg-[#ECF8F2] px-2.5 py-2 text-[11.5px] font-bold text-[#066E44] cursor-pointer"
+                        >
+                          <Headphones size={12} className="shrink-0" />
+                          <span className="truncate">Nhận tư vấn</span>
+                        </button>
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
           </div>
-          <div className="min-w-0">
-            <p className="text-xs font-black text-dew-900 truncate">Học tin học vui nhộn</p>
-            <p className="text-[11px] font-semibold text-dew-700">Tích XP cùng Giọt Nước AI</p>
+
+          <div className="space-y-1">
+            <p className="px-1 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400">
+              Khám phá nền tảng
+            </p>
+            {EXPLORE_LINKS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.href}
+                  type="button"
+                  onClick={() => {
+                    setDrawerOpen(false);
+                    scrollToSection(item.href);
+                  }}
+                  className="flex min-h-[44px] w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-bold text-slate-700 transition hover:bg-dew-50 hover:text-dew-800 cursor-pointer"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Icon size={15} className="text-dew-600" />
+                    <span>{item.label}</span>
+                  </span>
+                  <ArrowRight size={13} className="text-slate-300" />
+                </button>
+              );
+            })}
+            <Link
+              href="/bai-viet"
+              onClick={() => setDrawerOpen(false)}
+              className="flex min-h-[44px] w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-bold text-[#15803D] transition hover:bg-[#F0FDF4]"
+            >
+              <span className="flex items-center gap-2.5">
+                <BookOpen size={15} className="text-[#15803D]" />
+                <span>Thư viện bài viết &amp; hướng dẫn</span>
+              </span>
+              <ArrowRight size={13} className="text-[#15803D]" />
+            </Link>
           </div>
         </div>
 
-        {/* Navigation Items */}
-        <nav className="flex-1 overflow-y-auto px-4 py-4 space-y-1.5">
-          <p className="px-2 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-            Danh mục khám phá
-          </p>
-          {NAV.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeNav === item.href;
-            return (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={(e) => handleNavClick(e, item.href)}
-                className={`group flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-bold transition-all duration-200 cursor-pointer ${
-                  isActive
-                    ? 'bg-dew-600 text-white shadow-sm shadow-dew-600/25'
-                    : 'text-slate-700 hover:bg-dew-50 hover:text-dew-700'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <span
-                    className={`flex h-8 w-8 items-center justify-center rounded-lg transition ${
-                      isActive
-                        ? 'bg-white/20 text-white'
-                        : 'bg-slate-100 text-slate-600 group-hover:bg-dew-100 group-hover:text-dew-700'
-                    }`}
-                  >
-                    <Icon size={16} />
-                  </span>
-                  <span>{item.label}</span>
-                </div>
-                <ArrowRight
-                  size={14}
-                  className={`transition-transform duration-200 ${
-                    isActive
-                      ? 'text-white translate-x-1'
-                      : 'text-slate-300 group-hover:text-dew-600 group-hover:translate-x-1'
-                  }`}
-                />
-              </a>
-            );
-          })}
-        </nav>
-
-        {/* Bottom Drawer Actions */}
-        <div className="border-t border-dew-100 p-4 space-y-2.5 bg-dew-50/30">
+        <div className="border-t border-dew-100 p-4 space-y-2 bg-dew-50/30">
           <a
-            href={lmsLink(site.lmsUrl, 'start')}
-            onClick={() => setIsOpen(false)}
+            href={lmsLink(site?.lmsUrl, 'start')}
+            onClick={() => setDrawerOpen(false)}
             className="btn-primary w-full !py-2.5 text-sm text-center justify-center shadow-md"
           >
             Đăng ký học thử 0đ
           </a>
           <a
-            href={lmsLink(site.lmsUrl, 'login')}
-            onClick={() => setIsOpen(false)}
+            href={lmsLink(site?.lmsUrl, 'login')}
+            onClick={() => setDrawerOpen(false)}
             className="btn-ghost w-full !py-2.5 text-sm text-center justify-center"
           >
             Đăng nhập tự học DewSkill
           </a>
           <a
-            href={lmsLink(site.lmsUrl, 'courseLogin')}
-            onClick={() => setIsOpen(false)}
-            className="w-full py-1.5 text-xs text-center justify-center text-slate-500 hover:text-dew-700 font-semibold block transition"
+            href={lmsLink(site?.lmsUrl, 'courseLogin')}
+            onClick={() => setDrawerOpen(false)}
+            className="w-full py-1 text-xs text-center text-slate-500 hover:text-dew-700 font-semibold inline-flex items-center justify-center gap-1 transition"
           >
-            Học viên theo khóa? Đăng nhập LMS →
+            <span>Học viên theo khóa? Đăng nhập LMS</span>
+            <ArrowRight size={13} className="shrink-0" />
           </a>
 
-          {/* Hotline & Zalo contact */}
           <div className="pt-2 border-t border-dew-100/80 flex flex-col gap-1 text-center text-xs text-slate-500">
-            {site.hotline ? (
+            {site?.hotline ? (
               <p className="font-semibold">
                 Hotline: <strong className="text-slate-800">{site.hotline}</strong>
               </p>
             ) : null}
-            {site.zaloUrl ? (
+            {site?.zaloUrl ? (
               <a
                 href={site.zaloUrl}
                 target="_blank"
