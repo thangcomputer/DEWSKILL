@@ -1,5 +1,24 @@
 'use client';
 
+import { DewIcon } from '@/components/dewskill/DewIcon';
+
+function TabVisualIcon({ tabId, active }) {
+  if (tabId === 'path') {
+    return <DewIcon icon="fluent-emoji:direct-hit" size={20} />;
+  }
+  if (tabId === 'video') {
+    return (
+      <DewIcon
+        name="PlayCircle"
+        weight="duotone"
+        size={20}
+        color={active ? '#FFFFFF' : 'var(--dew-primary-600)'}
+      />
+    );
+  }
+  return <DewIcon icon="fluent-emoji:video-game" size={20} />;
+}
+
 /**
  * Thanh chuyển 3 chế độ xem trải nghiệm dạng Segmented Pill Bar (Dewdrop Glossy 3D).
  */
@@ -22,10 +41,11 @@ export default function ExperienceTabs({ tabs, activeTab, onChange }) {
             onClick={() => onChange(tab.id)}
             className={
               active
-                ? 'dew-btn-primary px-5 py-2.5 text-[13.5px] sm:text-[14px] font-bold text-white whitespace-nowrap cursor-pointer'
-                : 'rounded-full px-5 py-2.5 text-[13.5px] sm:text-[14px] font-semibold text-slate-700 transition-all duration-200 hover:bg-white/85 hover:text-slate-950 whitespace-nowrap cursor-pointer'
+                ? 'dew-btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-[13.5px] sm:text-[14px] font-bold text-white whitespace-nowrap cursor-pointer'
+                : 'inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[13.5px] sm:text-[14px] font-semibold text-slate-700 transition-all duration-200 hover:bg-white/85 hover:text-slate-950 whitespace-nowrap cursor-pointer'
             }
           >
+            <TabVisualIcon tabId={tab.id} active={active} />
             <span>{tab.shortTitle}</span>
           </button>
         );

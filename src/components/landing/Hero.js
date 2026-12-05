@@ -1,6 +1,6 @@
 'use client';
 
-import { Flame, CheckCircle2, Sparkles } from 'lucide-react';
+import { DewIcon } from '@/components/dewskill/DewIcon';
 import { lmsLink } from '@/lib/lms';
 import { scrollToSection } from '@/lib/programsData';
 
@@ -127,15 +127,16 @@ export default function Hero({ site }) {
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <a
                 href={startHref}
-                className="hero-btn-emerald inline-flex items-center justify-center px-6 py-3.5 text-[15px]"
+                className="hero-btn-emerald inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[15px] whitespace-nowrap"
               >
                 <span>Học thử miễn phí ngay</span>
+                <DewIcon name="ArrowRight" weight="bold" size={16} />
               </a>
 
               <button
                 type="button"
                 onClick={() => scrollToSection('lo-trinh')}
-                className="hero-btn-white inline-flex items-center justify-center px-6 py-3.5 text-[15px] cursor-pointer"
+                className="hero-btn-white inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[15px] whitespace-nowrap cursor-pointer"
               >
                 Xem lộ trình học
               </button>
@@ -143,19 +144,28 @@ export default function Hero({ site }) {
 
             {/* Compact Trust Metrics Strip */}
             <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-[13.5px] sm:text-[14px]">
-              <div className="leading-tight">
-                <div className="font-extrabold text-slate-900">10.000+</div>
-                <div className="font-medium text-slate-700">học viên</div>
+              <div className="inline-flex items-center gap-2 leading-tight">
+                <DewIcon name="UsersThree" weight="duotone" size={20} color="var(--dew-primary-600)" />
+                <div>
+                  <div className="font-extrabold text-slate-900">10.000+</div>
+                  <div className="font-medium text-slate-700">học viên</div>
+                </div>
               </div>
               <span className="hidden h-1.5 w-1.5 rounded-full bg-slate-400/50 sm:block" aria-hidden="true" />
-              <div className="leading-tight">
-                <div className="font-extrabold text-slate-900">Chuẩn SGK</div>
-                <div className="font-medium text-slate-700">&amp; MOS</div>
+              <div className="inline-flex items-center gap-2 leading-tight">
+                <DewIcon name="SealCheck" weight="duotone" size={20} color="var(--dew-primary-600)" />
+                <div>
+                  <div className="font-extrabold text-slate-900">Chuẩn SGK</div>
+                  <div className="font-medium text-slate-700">&amp; MOS</div>
+                </div>
               </div>
               <span className="hidden h-1.5 w-1.5 rounded-full bg-slate-400/50 sm:block" aria-hidden="true" />
-              <div className="leading-tight">
-                <div className="font-medium text-slate-700">Học trên</div>
-                <div className="font-bold text-slate-900">Web &amp; Mobile</div>
+              <div className="inline-flex items-center gap-2 leading-tight">
+                <DewIcon name="Laptop" weight="duotone" size={20} color="var(--dew-primary-600)" />
+                <div>
+                  <div className="font-medium text-slate-700">Học trên</div>
+                  <div className="font-bold text-slate-900">Web &amp; Mobile</div>
+                </div>
               </div>
             </div>
           </div>
@@ -227,7 +237,7 @@ export default function Hero({ site }) {
                         <div className="h-2 w-12 rounded-full bg-slate-300/80" />
                         <div className="h-2 w-8 rounded-full bg-emerald-200/90" />
                       </div>
-                      <CheckCircle2 size={14} className="ml-auto text-emerald-500" />
+                      <DewIcon name="CheckCircle" weight="fill" size={16} className="ml-auto text-emerald-500 shrink-0" />
                     </div>
 
                     {/* Step 2: Blue (Right aligned) */}
@@ -254,7 +264,7 @@ export default function Hero({ site }) {
 
                     {/* Step 4: Orange Coral (Right aligned) */}
                     <div className="relative flex items-center justify-end gap-2.5 pr-4">
-                      <Sparkles size={14} className="text-orange-400" />
+                      <DewIcon name="Sparkle" weight="duotone" size={16} color="#F59E0B" />
                       <div className="space-y-1.5">
                         <div className="h-2 w-10 rounded-full bg-slate-300/80" />
                         <div className="h-2 w-14 rounded-full bg-orange-200/90" />
@@ -280,16 +290,17 @@ export default function Hero({ site }) {
 
               {/* Floating Achievement Badge: Top-Right */}
               <div className="absolute right-[2%] sm:right-[4%] top-[24px] sm:top-[22px] z-20 -rotate-3 rounded-2xl border border-white/95 bg-white/90 px-3.5 py-2 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.16)] backdrop-blur-md">
-                <div className="flex items-center gap-1.5 text-[13px] sm:text-[14px] font-bold text-slate-800 whitespace-nowrap">
+                <div className="inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-bold text-slate-800 whitespace-nowrap">
                   <span>Chuỗi 14 ngày</span>
-                  <Flame size={16} className="text-orange-500 fill-orange-400 shrink-0" />
+                  <DewIcon icon="fluent-emoji:fire" size={20} />
                 </div>
               </div>
 
               {/* Floating XP Badge: Bottom-Right */}
               <div className="absolute right-[1%] sm:right-[4%] bottom-4 sm:bottom-6 z-20 rotate-2 rounded-2xl border border-white/95 bg-white/90 px-4 py-2.5 text-center shadow-[0_16px_32px_-8px_rgba(15,23,42,0.18)] backdrop-blur-md">
-                <div className="font-display text-[17px] sm:text-[20px] font-extrabold leading-none text-slate-900">
-                  +120 XP
+                <div className="inline-flex items-center justify-center gap-1.5 font-display text-[17px] sm:text-[20px] font-extrabold leading-none text-slate-900">
+                  <DewIcon icon="fluent-emoji:trophy" size={18} />
+                  <span>+120 XP</span>
                 </div>
                 <div className="mt-1 text-[12px] sm:text-[13px] font-semibold text-slate-600">
                   hôm nay

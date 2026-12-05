@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Check } from 'lucide-react';
+import { DewIcon, DewIconBox } from '@/components/dewskill/DewIcon';
 import { lmsLink } from '@/lib/lms';
 import {
   DEFAULT_PREVIEW_TAB,
@@ -132,9 +132,25 @@ export default function PlatformExperienceSection({ lmsUrl }) {
           >
             {/* Cột Trái */}
             <div key={current.id} className="roadmap-stage-enter lg:col-span-5">
-              <span className="inline-flex items-center rounded-full border border-emerald-200/80 bg-emerald-50/90 px-3.5 py-1 text-[12.5px] font-bold text-emerald-800">
-                {current.badge}
-              </span>
+              <div className="flex items-center gap-3">
+                <DewIconBox size="md">
+                  {current.id === 'path' ? (
+                    <DewIcon icon="fluent-emoji:direct-hit" size={28} />
+                  ) : current.id === 'video' ? (
+                    <DewIcon
+                      name="PlayCircle"
+                      weight="duotone"
+                      size={24}
+                      color="var(--dew-primary-600)"
+                    />
+                  ) : (
+                    <DewIcon icon="fluent-emoji:video-game" size={28} />
+                  )}
+                </DewIconBox>
+                <span className="inline-flex items-center rounded-full border border-emerald-200/80 bg-emerald-50/90 px-3.5 py-1 text-[12.5px] font-bold text-emerald-800">
+                  {current.badge}
+                </span>
+              </div>
 
               <h3 className="mt-4 font-display text-[24px] font-extrabold leading-[1.25] tracking-tight text-slate-900 sm:text-[26px]">
                 {current.title}
@@ -148,11 +164,14 @@ export default function PlatformExperienceSection({ lmsUrl }) {
                 {current.points.map((pt) => (
                   <li
                     key={pt}
-                    className="flex items-start gap-2.5 text-[14px] font-medium leading-snug text-slate-800"
+                    className="flex items-start gap-2 text-[14px] font-medium leading-snug text-slate-800"
                   >
-                    <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[#16A34A]">
-                      <Check size={11} strokeWidth={2.75} />
-                    </span>
+                    <DewIcon
+                      name="CheckCircle"
+                      weight="fill"
+                      size={18}
+                      className="text-emerald-500 shrink-0 mt-0.5"
+                    />
                     <span>{pt}</span>
                   </li>
                 ))}
@@ -161,9 +180,10 @@ export default function PlatformExperienceSection({ lmsUrl }) {
               <div className="mt-7 flex flex-col items-start gap-2.5">
                 <a
                   href={lmsLink(lmsUrl, 'start', { track: `exp-${current.id}` })}
-                  className="dew-btn-primary group inline-flex min-h-[46px] items-center justify-center gap-2 px-6 py-3 text-[14.5px] font-bold text-white"
+                  className="dew-btn-primary group inline-flex min-h-[46px] items-center justify-center gap-2 px-6 py-3 text-[14.5px] font-bold text-white whitespace-nowrap"
                 >
                   <span>Trải nghiệm miễn phí ngay</span>
+                  <DewIcon name="ArrowRight" weight="bold" size={16} />
                 </a>
 
                 <p className="text-[13px] font-medium text-slate-600">

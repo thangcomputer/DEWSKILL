@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Calendar, Clock, Search, Tag } from 'lucide-react';
+import { DewIcon } from '@/components/dewskill/DewIcon';
 import DewCardTopAccent from '@/components/landing/DewCardTopAccent';
 import Mascot from '@/components/landing/Mascot';
 import { resolvePosterTheme } from '@/lib/journeyAndNewsData';
@@ -65,10 +65,12 @@ export default function ArticlesCatalogClient({ articles = [], initialCategory =
       <div className="dew-card-static mb-8 p-5 sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative flex-1 lg:max-w-md">
-            <Search
-              size={16}
-              aria-hidden="true"
-              className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-slate-400"
+            <DewIcon
+              name="MagnifyingGlass"
+              weight="duotone"
+              size={18}
+              color="var(--dew-primary-600)"
+              className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2"
             />
             <input
               type="search"
@@ -144,14 +146,14 @@ export default function ArticlesCatalogClient({ articles = [], initialCategory =
                   <div className="flex flex-1 flex-col p-6">
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] font-semibold ${theme.accentClass}`}
+                        className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[12px] font-semibold ${theme.accentClass}`}
                       >
-                        <BookOpen size={12} />
+                        <DewIcon name="BookOpen" weight="duotone" size={14} color="var(--dew-primary-600)" />
                         <span>{item.category || 'Hướng dẫn'}</span>
                       </span>
 
-                      <span className="inline-flex items-center gap-1 text-[12px] font-medium tabular-nums text-[#64748B]">
-                        <Clock size={12} />
+                      <span className="inline-flex items-center gap-1.5 text-[12px] font-medium tabular-nums text-[#64748B]">
+                        <DewIcon name="Clock" weight="duotone" size={14} color="var(--dew-primary-600)" />
                         <span>{readMins} phút</span>
                       </span>
                     </div>
@@ -173,7 +175,7 @@ export default function ArticlesCatalogClient({ articles = [], initialCategory =
                             key={kw}
                             className="inline-flex items-center gap-1 rounded-full bg-slate-100/80 px-2.5 py-0.5 text-[11px] font-medium text-[#475569]"
                           >
-                            <Tag size={10} />
+                            <DewIcon name="Tag" weight="duotone" size={12} color="var(--dew-primary-600)" />
                             <span>{kw}</span>
                           </span>
                         ))}
@@ -182,14 +184,16 @@ export default function ArticlesCatalogClient({ articles = [], initialCategory =
 
                     <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4 text-[13px]">
                       <span className="inline-flex items-center gap-1.5 text-[#64748B] tabular-nums">
-                        <Calendar size={12} />
+                        <DewIcon name="CalendarBlank" weight="duotone" size={14} color="var(--dew-primary-600)" />
                         <span>{new Date(item.createdAt).toLocaleDateString('vi-VN')}</span>
                       </span>
 
-                      <span className="inline-flex items-center gap-1 font-semibold text-[#15803D]">
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-[#15803D]">
                         <span>Đọc hướng dẫn</span>
-                        <ArrowRight
-                          size={14}
+                        <DewIcon
+                          name="ArrowRight"
+                          weight="bold"
+                          size={15}
                           className="transition-transform duration-200 group-hover:translate-x-0.5"
                         />
                       </span>

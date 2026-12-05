@@ -2,24 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
-import {
-  Menu,
-  X,
-  ChevronDown,
-  ChevronRight,
-  PlayCircle,
-  Sparkles,
-  Map,
-  Newspaper,
-  MessageSquare,
-  ArrowRight,
-  GraduationCap,
-  Award,
-  Briefcase,
-  ShieldCheck,
-  BookOpen,
-  Headphones,
-} from 'lucide-react';
+import { DewIcon, DewIconBox } from '@/components/dewskill/DewIcon';
 import { lmsLink } from '@/lib/lms';
 import {
   MEGA_MENUS,
@@ -33,19 +16,19 @@ import MegaMenu from './MegaMenu';
 import { CourseCardIcon } from './MegaMenuVisuals';
 
 const EXPLORE_LINKS = [
-  { href: '#trai-nghiem', label: 'Trải nghiệm', icon: PlayCircle },
-  { href: '#tinh-nang', label: 'Tính năng', icon: Sparkles },
-  { href: '#lo-trinh', label: 'Lộ trình', icon: Map },
-  { href: '#poster', label: 'Poster & Tin', icon: Newspaper },
-  { href: '#tu-van', label: 'Nhận tư vấn', icon: MessageSquare },
+  { href: '#trai-nghiem', label: 'Trải nghiệm', icon: 'PlayCircle' },
+  { href: '#tinh-nang', label: 'Tính năng', icon: 'Sparkle' },
+  { href: '#lo-trinh', label: 'Lộ trình', icon: 'Target' },
+  { href: '#poster', label: 'Poster & Tin', icon: 'BookOpen' },
+  { href: '#tu-van', label: 'Nhận tư vấn', icon: 'ChatCircleDots' },
 ];
 
 const MENU_ICONS = {
-  k12: BookOpen,
-  mos: ShieldCheck,
-  student: GraduationCap,
-  worker: Briefcase,
-  cert: Award,
+  k12: 'GraduationCap',
+  mos: 'Certificate',
+  student: 'Student',
+  worker: 'Briefcase',
+  cert: 'Exam',
 };
 
 export function BrandMark({ name = 'DewSkill', logoUrl }) {
@@ -270,7 +253,7 @@ export default function Header({ site }) {
               aria-label="Mở menu điều hướng"
               title="Mở menu"
             >
-              <Menu size={19} />
+              <DewIcon name="List" weight="bold" size={20} />
             </button>
 
             <Link
@@ -285,10 +268,11 @@ export default function Header({ site }) {
           </div>
 
           {/* Center Desktop Navigation matching floating pill header reference */}
-          <nav className="hidden min-w-0 items-center gap-0.5 lg:flex xl:gap-1.5" aria-label="Menu chương trình đào tạo DewSkill">
+          <nav className="hidden min-w-0 items-center gap-0.5 lg:flex xl:gap-1" aria-label="Menu chương trình đào tạo DewSkill">
             {NAV_MENUS.map((item) => {
               const isOpen = openMega === item.key;
               const isCurrent = activeSection === item.sectionId;
+              const iconName = MENU_ICONS[item.key] || 'GraduationCap';
               return (
                 <button
                   key={item.key}
@@ -307,7 +291,7 @@ export default function Header({ site }) {
                       openMenuWithPointer(item.key);
                     }
                   }}
-                  className={`inline-flex items-center rounded-full px-2.5 xl:px-3.5 py-2 text-[13px] xl:text-[14px] font-semibold transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2 xl:px-3 py-2 text-[13px] xl:text-[13.5px] font-semibold transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] cursor-pointer ${
                     isOpen
                       ? 'bg-emerald-50 text-[#15803D]'
                       : isCurrent
@@ -315,7 +299,21 @@ export default function Header({ site }) {
                         : 'text-slate-800 hover:bg-slate-100/70 hover:text-[#15803D]'
                   }`}
                 >
+                  <DewIcon
+                    name={iconName}
+                    weight="duotone"
+                    size={20}
+                    color="var(--dew-primary-600)"
+                  />
                   <span>{item.label}</span>
+                  <DewIcon
+                    name="CaretDown"
+                    weight="bold"
+                    size={16}
+                    className={`transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 text-[#059669]' : 'text-slate-400'
+                    }`}
+                  />
                 </button>
               );
             })}
@@ -389,7 +387,7 @@ export default function Header({ site }) {
             className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 active:scale-95 cursor-pointer"
             aria-label="Đóng menu"
           >
-            <X size={19} />
+            <DewIcon name="X" weight="bold" size={20} />
           </button>
         </div>
 
@@ -399,7 +397,7 @@ export default function Header({ site }) {
               Chương trình đào tạo &amp; Luyện thi
             </p>
             {NAV_MENUS.map((nav) => {
-              const Icon = MENU_ICONS[nav.key] || BookOpen;
+              const iconName = MENU_ICONS[nav.key] || 'GraduationCap';
               const isExpanded = mobileAccordion === nav.key;
               const mega = MEGA_MENUS[nav.key];
               return (
@@ -419,19 +417,22 @@ export default function Header({ site }) {
                     }`}
                   >
                     <span className="flex items-center gap-2.5 min-w-0">
-                      <span
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
-                          isExpanded ? 'bg-[#088754] text-white' : 'bg-dew-100 text-dew-700'
-                        }`}
-                      >
-                        <Icon size={16} />
-                      </span>
+                      <DewIconBox size="sm" className={isExpanded ? 'border-emerald-300' : ''}>
+                        <DewIcon
+                          name={iconName}
+                          weight="duotone"
+                          size={20}
+                          color="var(--dew-primary-600)"
+                        />
+                      </DewIconBox>
                       <span className="truncate">{nav.shortLabel}</span>
                     </span>
-                    <ChevronDown
+                    <DewIcon
+                      name="CaretDown"
+                      weight="bold"
                       size={16}
-                      className={`shrink-0 transition-transform duration-200 ${
-                        isExpanded ? 'rotate-180 text-[#088754]' : 'text-slate-400'
+                      className={`transition-transform duration-200 ${
+                        isExpanded ? 'rotate-180 text-[#059669]' : 'text-slate-400'
                       }`}
                     />
                   </button>
@@ -461,10 +462,12 @@ export default function Header({ site }) {
                                   <p className="text-[11px] font-medium text-slate-500 truncate">{col.shortDesc}</p>
                                 ) : null}
                               </div>
-                              <ChevronDown
-                                size={15}
-                                className={`shrink-0 transition-transform duration-150 ${
-                                  isSubOpen ? 'rotate-180 text-[#088754]' : 'text-slate-400'
+                              <DewIcon
+                                name="CaretDown"
+                                weight="bold"
+                                size={16}
+                                className={`transition-transform duration-150 ${
+                                  isSubOpen ? 'rotate-180 text-[#059669]' : 'text-slate-400'
                                 }`}
                               />
                             </button>
@@ -481,7 +484,7 @@ export default function Header({ site }) {
                                       onClick={() => executeItemAction(entry.action)}
                                       className="flex min-w-0 flex-1 items-center gap-2.5 text-left cursor-pointer"
                                     >
-                                      <CourseCardIcon iconKey={entry.iconKey} className="h-9 w-9 shrink-0" />
+                                      <CourseCardIcon iconKey={entry.iconKey} />
                                       <div className="min-w-0 flex-1">
                                         <p className="text-[13px] font-bold text-slate-900 leading-tight">
                                           {entry.grade || entry.label}
@@ -497,12 +500,12 @@ export default function Header({ site }) {
                                       <Link
                                         href={`/bai-viet/${entry.guideSlug}`}
                                         onClick={() => setDrawerOpen(false)}
-                                        className="shrink-0 rounded-full border border-emerald-200 bg-[#F0FDF4] px-2.5 py-1 text-[11px] font-semibold text-[#15803D]"
+                                        className="shrink-0 whitespace-nowrap rounded-full border border-emerald-200 bg-[#F0FDF4] px-2.5 py-1 text-[11px] font-semibold text-[#15803D]"
                                       >
                                         Hướng dẫn
                                       </Link>
                                     ) : (
-                                      <ChevronRight size={15} className="shrink-0 text-slate-400" />
+                                      <DewIcon name="ArrowRight" weight="bold" size={16} className="text-slate-400" />
                                     )}
                                   </div>
                                 ))}
@@ -517,16 +520,17 @@ export default function Header({ site }) {
                         <button
                           type="button"
                           onClick={() => handlePrimaryCta(mega.ctaSection, mobileSubBand)}
-                          className="flex min-h-[40px] items-center justify-center gap-1 rounded-xl bg-[#088754] px-2.5 py-2 text-[11.5px] font-bold text-white cursor-pointer"
+                          className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-[#088754] px-2.5 py-2 text-[11.5px] font-bold text-white whitespace-nowrap cursor-pointer"
                         >
                           <span className="truncate">{mega.ctaLabel}</span>
+                          <DewIcon name="ArrowRight" weight="bold" size={14} />
                         </button>
                         <button
                           type="button"
                           onClick={() => handleConsultCta(mega.leadNeed)}
-                          className="flex min-h-[40px] items-center justify-center gap-1 rounded-xl border border-[#BFE7D3] bg-[#ECF8F2] px-2.5 py-2 text-[11.5px] font-bold text-[#066E44] cursor-pointer"
+                          className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#BFE7D3] bg-[#ECF8F2] px-2.5 py-2 text-[11.5px] font-bold text-[#066E44] whitespace-nowrap cursor-pointer"
                         >
-                          <Headphones size={12} className="shrink-0" />
+                          <DewIcon name="ChatCircleDots" weight="duotone" size={18} color="var(--dew-primary-600)" />
                           <span className="truncate">Nhận tư vấn</span>
                         </button>
                       </div>
@@ -541,36 +545,33 @@ export default function Header({ site }) {
             <p className="px-1 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400">
               Khám phá nền tảng
             </p>
-            {EXPLORE_LINKS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <button
-                  key={item.href}
-                  type="button"
-                  onClick={() => {
-                    setDrawerOpen(false);
-                    scrollToSection(item.href);
-                  }}
-                  className="flex min-h-[44px] w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-bold text-slate-700 transition hover:bg-dew-50 hover:text-dew-800 cursor-pointer"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Icon size={15} className="text-dew-600" />
-                    <span>{item.label}</span>
-                  </span>
-                  <ArrowRight size={13} className="text-slate-300" />
-                </button>
-              );
-            })}
+            {EXPLORE_LINKS.map((item) => (
+              <button
+                key={item.href}
+                type="button"
+                onClick={() => {
+                  setDrawerOpen(false);
+                  scrollToSection(item.href);
+                }}
+                className="flex min-h-[44px] w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-bold text-slate-700 transition hover:bg-dew-50 hover:text-dew-800 cursor-pointer"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <DewIcon name={item.icon} weight="duotone" size={18} color="var(--dew-primary-600)" />
+                  <span>{item.label}</span>
+                </span>
+                <DewIcon name="ArrowRight" weight="bold" size={16} className="text-slate-300" />
+              </button>
+            ))}
             <Link
               href="/bai-viet"
               onClick={() => setDrawerOpen(false)}
               className="flex min-h-[44px] w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-bold text-[#15803D] transition hover:bg-[#F0FDF4]"
             >
-              <span className="flex items-center gap-2.5">
-                <BookOpen size={15} className="text-[#15803D]" />
+              <span className="inline-flex items-center gap-2">
+                <DewIcon name="BookOpen" weight="duotone" size={18} color="var(--dew-primary-600)" />
                 <span>Thư viện bài viết &amp; hướng dẫn</span>
               </span>
-              <ArrowRight size={13} className="text-[#15803D]" />
+              <DewIcon name="ArrowRight" weight="bold" size={16} color="var(--dew-primary-600)" />
             </Link>
           </div>
         </div>
@@ -579,30 +580,34 @@ export default function Header({ site }) {
           <a
             href={lmsLink(site?.lmsUrl, 'start')}
             onClick={() => setDrawerOpen(false)}
-            className="btn-primary w-full !py-2.5 text-sm text-center justify-center shadow-md"
+            className="btn-primary w-full !py-2.5 text-sm text-center inline-flex items-center justify-center gap-2 shadow-md whitespace-nowrap"
           >
-            Đăng ký học thử 0đ
+            <span>Đăng ký học thử 0đ</span>
+            <DewIcon name="ArrowRight" weight="bold" size={16} />
           </a>
           <a
             href={lmsLink(site?.lmsUrl, 'login')}
             onClick={() => setDrawerOpen(false)}
-            className="btn-ghost w-full !py-2.5 text-sm text-center justify-center"
+            className="btn-ghost w-full !py-2.5 text-sm text-center inline-flex items-center justify-center gap-2 whitespace-nowrap"
           >
             Đăng nhập tự học DewSkill
           </a>
           <a
             href={lmsLink(site?.lmsUrl, 'courseLogin')}
             onClick={() => setDrawerOpen(false)}
-            className="w-full py-1 text-xs text-center text-slate-500 hover:text-dew-700 font-semibold inline-flex items-center justify-center gap-1 transition"
+            className="w-full py-1 text-xs text-center text-slate-500 hover:text-dew-700 font-semibold inline-flex items-center justify-center gap-2 transition"
           >
             <span>Học viên theo khóa? Đăng nhập LMS</span>
-            <ArrowRight size={13} className="shrink-0" />
+            <DewIcon name="ArrowRight" weight="bold" size={16} />
           </a>
 
-          <div className="pt-2 border-t border-dew-100/80 flex flex-col gap-1 text-center text-xs text-slate-500">
+          <div className="pt-2 border-t border-dew-100/80 flex flex-col gap-1.5 text-center text-xs text-slate-500">
             {site?.hotline ? (
-              <p className="font-semibold">
-                Hotline: <strong className="text-slate-800">{site.hotline}</strong>
+              <p className="inline-flex items-center justify-center gap-2 font-semibold">
+                <DewIcon name="PhoneCall" weight="duotone" size={18} color="var(--dew-primary-600)" />
+                <span>
+                  Hotline: <strong className="text-slate-800">{site.hotline}</strong>
+                </span>
               </p>
             ) : null}
             {site?.zaloUrl ? (
@@ -610,9 +615,10 @@ export default function Header({ site }) {
                 href={site.zaloUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-bold text-dew-700 hover:underline"
+                className="inline-flex items-center justify-center gap-2 font-bold text-dew-700 hover:underline"
               >
-                Chat Zalo hỗ trợ 24/7
+                <DewIcon name="ChatCircleDots" weight="duotone" size={18} color="var(--dew-primary-600)" />
+                <span>Chat Zalo hỗ trợ 24/7</span>
               </a>
             ) : null}
           </div>

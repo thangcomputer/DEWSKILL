@@ -1,20 +1,13 @@
 'use client';
 
-import {
-  CalendarClock,
-  ClipboardCheck,
-  Clock,
-  Globe,
-  ShieldCheck,
-  Trophy,
-} from 'lucide-react';
+import { DewIcon, DewIconBox } from '@/components/dewskill/DewIcon';
 import { lmsLink } from '@/lib/lms';
 
-const CERT_ICONS = {
-  trophy: Trophy,
-  globe: Globe,
-  shield: ShieldCheck,
-  'exam-paper': ClipboardCheck,
+const CERT_EMOJIS = {
+  trophy: 'fluent-emoji:trophy',
+  globe: 'fluent-emoji:sports-medal',
+  shield: 'fluent-emoji:sports-medal',
+  'exam-paper': 'fluent-emoji:direct-hit',
 };
 
 /**
@@ -26,11 +19,11 @@ export default function CertCard({
   onStartPractice,
   onRequestConsult,
 }) {
-  const Icon = CERT_ICONS[cert.iconKey] || Trophy;
+  const emojiIcon = CERT_EMOJIS[cert.iconKey] || 'fluent-emoji:trophy';
   const primaryBtnClass =
     cert.ctaVariant === 'sky'
-      ? 'cert-btn-sky inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-[13.5px] font-bold text-white cursor-pointer'
-      : 'dew-btn-primary inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 px-4 py-2.5 text-[13.5px] font-bold text-white cursor-pointer';
+      ? 'cert-btn-sky dew-btn-blue inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-[13.5px] font-bold text-white whitespace-nowrap cursor-pointer'
+      : 'dew-btn-primary inline-flex min-h-[42px] w-full items-center justify-center gap-2 px-4 py-2.5 text-[13.5px] font-bold text-white whitespace-nowrap cursor-pointer';
 
   return (
     <article className="dew-card group relative flex h-full flex-col overflow-hidden">
@@ -42,18 +35,14 @@ export default function CertCard({
       />
 
       <div className="flex flex-1 flex-col p-6">
-        {/* Hàng trên: Icon 3D bóng (không lặp) + pill phân loại */}
+        {/* Hàng trên: Hộp icon .dew-icon-box (w-14 h-14) + pill phân loại */}
         <div className="flex items-center justify-between gap-2">
-          <div
-            aria-hidden="true"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/65 text-white transition-transform duration-200 group-hover:scale-[1.04]"
-            style={{
-              background: cert.iconGradient,
-              boxShadow: `0 12px 22px -6px ${cert.iconShadow}, inset 0 2px 3px rgba(255, 255, 255, 0.65), inset 0 -3px 6px rgba(0, 0, 0, 0.16)`,
-            }}
+          <DewIconBox
+            size="lg"
+            className="transition-transform duration-200 group-hover:scale-[1.04]"
           >
-            <Icon size={20} strokeWidth={2.2} />
-          </div>
+            <DewIcon icon={emojiIcon} size={32} />
+          </DewIconBox>
 
           <span
             className={`rounded-full border px-2.5 py-1 text-[11px] font-bold whitespace-nowrap ${cert.pillClass}`}
@@ -67,8 +56,14 @@ export default function CertCard({
           {cert.title}
         </h3>
 
-        <div className="mt-2 flex items-start gap-1.5 text-[12.5px] font-semibold leading-snug text-slate-600 tabular-nums">
-          <Clock size={13} className="mt-0.5 shrink-0 text-slate-500" />
+        <div className="mt-2 inline-flex items-start gap-2 text-[12.5px] font-semibold leading-snug text-slate-600 tabular-nums">
+          <DewIcon
+            name="Clock"
+            weight="duotone"
+            size={16}
+            color="var(--dew-primary-600)"
+            className="mt-0.5"
+          />
           <span>{cert.meta}</span>
         </div>
 
@@ -86,6 +81,7 @@ export default function CertCard({
               className={primaryBtnClass}
             >
               <span>{cert.ctaLabel}</span>
+              <DewIcon name="ArrowRight" weight="bold" size={16} />
             </button>
           ) : (
             <a
@@ -93,15 +89,16 @@ export default function CertCard({
               className={primaryBtnClass}
             >
               <span>{cert.ctaLabel}</span>
+              <DewIcon name="ArrowRight" weight="bold" size={16} />
             </a>
           )}
 
           <button
             type="button"
             onClick={() => onRequestConsult(cert.id, cert)}
-            className="dew-btn-white inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 px-3.5 py-2 text-[12.5px] font-semibold text-slate-700 cursor-pointer"
+            className="dew-btn-white inline-flex min-h-[38px] w-full items-center justify-center gap-2 px-3.5 py-2 text-[12.5px] font-semibold text-slate-700 whitespace-nowrap cursor-pointer"
           >
-            <CalendarClock size={13} className="shrink-0 text-slate-500" />
+            <DewIcon name="PhoneCall" weight="duotone" size={16} color="var(--dew-primary-600)" />
             <span>Tư vấn lịch &amp; lệ phí thi</span>
           </button>
         </div>

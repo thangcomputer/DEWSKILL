@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Bot, ChevronDown, MessageSquare, Send, Sparkles, X } from 'lucide-react';
+import { DewIcon } from '@/components/dewskill/DewIcon';
 import Mascot from './Mascot';
 
 const DEFAULT_SUGGESTIONS = [
@@ -198,8 +198,9 @@ export default function AiChatWidget({ lmsUrl }) {
           </div>
 
           <div className="pr-2 sm:pr-2.5 text-left leading-tight">
-            <p className="flex items-center gap-1 text-[10px] font-semibold text-emerald-100">
-              <Sparkles size={9} className="text-amber-200" /> Cố vấn học tập
+            <p className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-100">
+              <DewIcon name="Sparkle" weight="fill" size={11} className="text-amber-200" />
+              <span>Cố vấn học tập</span>
             </p>
             <p className="text-[11px] sm:text-xs font-bold text-white">Tư vấn khóa học &amp; học thử</p>
           </div>
@@ -229,7 +230,7 @@ export default function AiChatWidget({ lmsUrl }) {
               className="rounded-full p-1.5 text-dew-200 hover:bg-white/10 hover:text-white"
               aria-label="Đóng khung chat"
             >
-              <X size={18} />
+              <DewIcon name="X" weight="bold" size={18} />
             </button>
           </div>
 
@@ -267,8 +268,8 @@ export default function AiChatWidget({ lmsUrl }) {
             {/* Quick Suggestion Chips inside the chat flow */}
             {!loading && suggestions && suggestions.length > 0 && (
               <div className="pt-2 flex flex-col gap-2 animate-in fade-in duration-200">
-                <div className="flex items-center gap-1.5 px-0.5 text-[11px] font-bold text-slate-500">
-                  <Sparkles size={12} className="text-amber-500" />
+                <div className="inline-flex items-center gap-1.5 px-0.5 text-[11px] font-bold text-slate-500">
+                  <DewIcon name="Sparkle" weight="duotone" size={14} color="#F59E0B" />
                   <span>Gợi ý câu hỏi bạn có thể quan tâm:</span>
                 </div>
                 <div className="flex flex-col gap-1.5">
@@ -279,13 +280,18 @@ export default function AiChatWidget({ lmsUrl }) {
                       onClick={() => void handleSend(sug)}
                       className="group flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-xs font-semibold text-[#0F172A] shadow-sm transition-colors hover:border-[#86EFAC] hover:bg-[#F0FDF4] hover:text-[#15803D] active:scale-[0.98] cursor-pointer"
                     >
-                      <span className="flex items-center gap-2">
-                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-dew-100 text-dew-600">
-                          <MessageSquare size={11} />
+                      <span className="inline-flex items-center gap-2">
+                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-dew-100">
+                          <DewIcon name="ChatCircleDots" weight="duotone" size={13} color="var(--dew-primary-600)" />
                         </span>
                         <span>{sug}</span>
                       </span>
-                      <ArrowRight size={12} className="shrink-0 text-dew-400 group-hover:text-dew-700 group-hover:translate-x-0.5 transition-transform" />
+                      <DewIcon
+                        name="ArrowRight"
+                        weight="bold"
+                        size={14}
+                        className="text-dew-400 group-hover:text-dew-700 group-hover:translate-x-0.5 transition-transform"
+                      />
                     </button>
                   ))}
                 </div>
@@ -330,7 +336,7 @@ export default function AiChatWidget({ lmsUrl }) {
                 className="flex h-8 w-8 items-center justify-center rounded-xl bg-dew-600 text-white transition hover:bg-dew-700 disabled:opacity-40"
                 aria-label="Gửi tin nhắn"
               >
-                <Send size={14} />
+                <DewIcon name="PaperPlaneTilt" weight="duotone" size={16} color="#FFFFFF" />
               </button>
             </div>
           </div>

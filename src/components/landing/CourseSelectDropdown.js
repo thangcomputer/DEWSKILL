@@ -1,24 +1,15 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import {
-  Award,
-  Briefcase,
-  Check,
-  ChevronDown,
-  GraduationCap,
-  Laptop,
-  ShieldCheck,
-  Users,
-} from 'lucide-react';
+import { DewIcon } from '@/components/dewskill/DewIcon';
 
-const OPTION_ICONS = {
-  'grad-cap': GraduationCap,
-  award: Award,
-  laptop: Laptop,
-  briefcase: Briefcase,
-  cert: ShieldCheck,
-  mentor: Users,
+const OPTION_ICON_NAMES = {
+  'grad-cap': 'GraduationCap',
+  award: 'Certificate',
+  laptop: 'Student',
+  briefcase: 'Briefcase',
+  cert: 'Exam',
+  mentor: 'UsersThree',
 };
 
 /**
@@ -54,7 +45,7 @@ export default function CourseSelectDropdown({
     options.findIndex((opt) => opt.value === value),
   );
   const selectedOption = options[selectedIndex] || options[0] || { value: '', iconKey: 'grad-cap' };
-  const SelectedIcon = OPTION_ICONS[selectedOption.iconKey] || GraduationCap;
+  const selectedIconName = OPTION_ICON_NAMES[selectedOption.iconKey] || 'GraduationCap';
 
   useEffect(() => {
     setActiveIndex(selectedIndex);
@@ -152,23 +143,24 @@ export default function CourseSelectDropdown({
             : 'bg-white/75 border border-emerald-100/90 hover:bg-white/95 hover:border-emerald-300 shadow-[inset_0_2px_5px_rgba(14,165,233,0.06),0_1px_0_rgba(255,255,255,0.9)]'
         }`}
       >
-        <span className="flex min-w-0 items-center gap-3">
-          <SelectedIcon
-            strokeWidth={1.85}
-            aria-hidden="true"
-            className={`h-4 w-4 shrink-0 transition-colors ${
-              isOpen ? 'text-[#15803D]' : 'text-slate-400'
-            }`}
+        <span className="flex min-w-0 items-center gap-2.5">
+          <DewIcon
+            name={selectedIconName}
+            weight="duotone"
+            size={18}
+            color="var(--dew-primary-600)"
           />
           <span className="truncate text-left font-medium text-[#0F172A]">
             {selectedOption.value}
           </span>
         </span>
 
-        <ChevronDown
-          strokeWidth={2.2}
-          aria-hidden="true"
-          className={`h-4 w-4 shrink-0 text-[#15803D] transition-transform duration-200 ${
+        <DewIcon
+          name="CaretDown"
+          weight="bold"
+          size={16}
+          color="var(--dew-primary-600)"
+          className={`transition-transform duration-200 ${
             isOpen ? 'rotate-180' : ''
           }`}
         />
@@ -184,7 +176,7 @@ export default function CourseSelectDropdown({
           }`}
         >
           {options.map((opt, idx) => {
-            const Icon = OPTION_ICONS[opt.iconKey] || GraduationCap;
+            const iconName = OPTION_ICON_NAMES[opt.iconKey] || 'GraduationCap';
             const isSelected = opt.value === selectedOption.value;
             const isHighlighted = idx === activeIndex && !isSelected;
             return (
@@ -203,22 +195,22 @@ export default function CourseSelectDropdown({
                       : 'text-[#475569] font-normal hover:bg-slate-50 hover:text-[#0F172A]'
                 }`}
               >
-                <span className="flex min-w-0 items-center gap-3">
-                  <Icon
-                    strokeWidth={1.85}
-                    aria-hidden="true"
-                    className={`h-4 w-4 shrink-0 ${
-                      isSelected ? 'text-[#15803D]' : 'text-slate-400'
-                    }`}
+                <span className="flex min-w-0 items-center gap-2.5">
+                  <DewIcon
+                    name={iconName}
+                    weight="duotone"
+                    size={18}
+                    color={isSelected ? 'var(--dew-primary-600)' : '#64748B'}
                   />
                   <span className="leading-snug">{opt.value}</span>
                 </span>
 
                 {isSelected ? (
-                  <Check
-                    strokeWidth={2.4}
-                    aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-[#15803D]"
+                  <DewIcon
+                    name="CheckCircle"
+                    weight="fill"
+                    size={18}
+                    className="text-emerald-500 shrink-0"
                   />
                 ) : null}
               </button>

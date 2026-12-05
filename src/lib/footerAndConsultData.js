@@ -35,21 +35,33 @@ export function resolveConsultNeed(incomingNeed) {
   return CONSULT_NEEDS[0];
 }
 
+export const DEWSKILL_CONTACT_INFO = {
+  hotline: '0984 623 486',
+  email: 'support@thangtinhoc.edu.vn',
+  supportHours: '08:00 – 21:30',
+  zaloLabel: 'Zalo tư vấn trực tuyến',
+};
+
 export const TRUST_BAR_ITEMS = [
   {
     id: 'programs',
-    icon: 'rocket',
-    text: 'Tin học Lớp 1–12 chuẩn SGK KNTT · MOS · HS-SV · Người đi làm',
+    icon: 'ShieldCheck',
+    text: 'Tin học Lớp 1–12 chuẩn SGK KNTT · MOS · HS–SV · Người đi làm',
   },
   {
-    id: 'free',
-    icon: 'sparkles',
-    text: 'Học thử miễn phí, không cần thẻ tín dụng',
+    id: 'learners',
+    icon: 'UsersThree',
+    text: '10.000+ học viên tự học và luyện thi mỗi ngày',
   },
   {
-    id: 'support',
-    icon: 'support',
-    text: 'Cố vấn học tập hỗ trợ 24/7',
+    id: 'certified',
+    icon: 'SealCheck',
+    text: 'Học thử miễn phí 100%, chuẩn đầu ra Certiport / IIG',
+  },
+  {
+    id: 'hours',
+    icon: 'Clock',
+    text: 'Hỗ trợ 08:00 – 21:30 tất cả các ngày trong tuần',
   },
 ];
 

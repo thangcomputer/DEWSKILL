@@ -1,17 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import {
-  Check,
-  Flame,
-  HelpCircle,
-  Lock,
-  Pause,
-  Play,
-  RotateCcw,
-  Sparkles,
-  Star,
-} from 'lucide-react';
+import { DewIcon } from '@/components/dewskill/DewIcon';
 
 const VIDEO_OPTIONS = [
   { id: 'trash', label: 'A. Thùng rác (Recycle Bin)' },
@@ -161,11 +151,11 @@ function VideoPlayerStage({ completed, onEarnXp }) {
           {isCorrect ? (
             <div className="flex items-center gap-3">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DCFCE7] text-[#15803D]">
-                <Check size={22} strokeWidth={2.5} />
+                <DewIcon name="CheckCircle" weight="fill" size={24} className="text-emerald-500" />
               </span>
               <div className="min-w-0 flex-1">
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#DCFCE7] px-2.5 py-0.5 text-[11px] font-bold text-[#15803D]">
-                  <Check size={11} strokeWidth={3} />
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#DCFCE7] px-2.5 py-0.5 text-[11px] font-bold text-[#15803D]">
+                  <DewIcon name="CheckCircle" weight="fill" size={14} className="text-emerald-500" />
                   <span>Chính xác (+15 XP)</span>
                 </span>
                 <p className="mt-1 text-[13px] font-bold text-[#0F172A]">
@@ -174,9 +164,9 @@ function VideoPlayerStage({ completed, onEarnXp }) {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="mt-1.5 inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#64748B] hover:text-[#15803D] cursor-pointer"
+                  className="mt-1.5 inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#64748B] hover:text-[#15803D] cursor-pointer"
                 >
-                  <RotateCcw size={11} />
+                  <DewIcon name="ArrowCounterClockwise" weight="bold" size={13} />
                   <span>Làm lại câu này</span>
                 </button>
               </div>
@@ -255,17 +245,21 @@ function VideoPlayerStage({ completed, onEarnXp }) {
               type="button"
               onClick={() => setIsPlaying((prev) => !prev)}
               aria-label={isPlaying ? 'Tạm dừng video minh họa' : 'Phát video minh họa'}
-              className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20 text-white transition hover:bg-white/30 cursor-pointer"
+              className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20 text-white transition hover:bg-white/30 cursor-pointer"
             >
-              {isPlaying ? <Pause size={12} /> : <Play size={12} className="ml-0.5" />}
+              {isPlaying ? (
+                <DewIcon name="Pause" weight="fill" size={13} />
+              ) : (
+                <DewIcon name="PlayCircle" weight="duotone" size={20} />
+              )}
             </button>
             <span className="font-mono tabular-nums text-white/90">
               {isCorrect ? '02:58 / 04:25' : '00:17 / 04:25'}
             </span>
           </div>
 
-          <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-[#15803D] px-2.5 py-0.5 text-[10.5px] font-semibold text-white">
-            <Check size={11} strokeWidth={3} className="shrink-0" />
+          <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#15803D] px-2.5 py-0.5 text-[10.5px] font-semibold text-white">
+            <DewIcon name="CheckCircle" weight="fill" size={14} className="text-emerald-200" />
             <span>{isCorrect ? 'Đã mở khóa tiếp theo' : 'Trả lời để xem tiếp'}</span>
           </span>
         </div>
@@ -294,8 +288,8 @@ function RoadmapStagePreview({ completed, onEarnXp }) {
         />
 
         <div className="relative z-10 flex flex-col items-center text-center">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#15803D] text-white ring-4 ring-white">
-            <Check size={16} strokeWidth={3} />
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 ring-4 ring-white">
+            <DewIcon name="CheckCircle" weight="fill" size={24} className="text-emerald-500" />
           </span>
           <span className="mt-1.5 text-[11.5px] font-bold text-[#0F172A]">Học bài</span>
           <span className="font-mono text-[10px] font-semibold tabular-nums text-[#15803D]">
@@ -310,9 +304,9 @@ function RoadmapStagePreview({ completed, onEarnXp }) {
             }`}
           >
             {quizDone ? (
-              <Check size={20} strokeWidth={3} className="text-[#15803D]" />
+              <DewIcon name="CheckCircle" weight="fill" size={24} className="text-emerald-500" />
             ) : (
-              <Play size={18} className="ml-0.5 fill-[#15803D] text-[#15803D]" />
+              <DewIcon name="PlayCircle" weight="duotone" size={24} color="var(--dew-primary-600)" />
             )}
           </div>
           <span className="mt-1.5 text-[11.5px] font-bold text-[#15803D]">Luyện tập</span>
@@ -324,10 +318,14 @@ function RoadmapStagePreview({ completed, onEarnXp }) {
         <div className="relative z-10 flex flex-col items-center text-center">
           <span
             className={`flex h-10 w-10 items-center justify-center rounded-full ring-4 ring-white transition-colors ${
-              quizDone ? 'bg-amber-500 text-white' : 'bg-slate-200 text-slate-500'
+              quizDone ? 'bg-amber-50' : 'bg-slate-200 text-slate-500'
             }`}
           >
-            {quizDone ? <Star size={16} className="fill-white" /> : <Lock size={15} />}
+            {quizDone ? (
+              <DewIcon icon="fluent-emoji:trophy" size={22} />
+            ) : (
+              <DewIcon name="Lock" weight="duotone" size={16} />
+            )}
           </span>
           <span className="mt-1.5 text-[11.5px] font-bold text-[#0F172A]">Thử thách</span>
           <span className="text-[10px] font-medium text-[#64748B]">
@@ -376,8 +374,8 @@ function RoadmapStagePreview({ completed, onEarnXp }) {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-[11.5px] font-semibold text-[#0F172A]">
-        <span className="inline-flex items-center gap-1.5 text-amber-700 tabular-nums">
-          <Flame size={14} className="fill-amber-500 text-amber-500" />
+        <span className="inline-flex items-center gap-2 text-amber-700 tabular-nums">
+          <DewIcon icon="fluent-emoji:fire" size={20} />
           <span>{quizDone ? 'Chuỗi 7 ngày liên tiếp' : 'Chuỗi 6 ngày liên tiếp'}</span>
         </span>
         <div className="flex items-center gap-1">
@@ -437,9 +435,9 @@ function AiTutorPreview({ completed, onEarnXp }) {
           <button
             type="button"
             onClick={() => setShowHint((prev) => !prev)}
-            className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#15803D] hover:underline cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#15803D] hover:underline cursor-pointer"
           >
-            <HelpCircle size={13} />
+            <DewIcon name="Question" weight="duotone" size={14} color="var(--dew-primary-600)" />
             <span>{showHint ? 'Ẩn gợi ý tư duy' : 'Xem gợi ý tư duy'}</span>
           </button>
         </div>
@@ -467,7 +465,9 @@ function AiTutorPreview({ completed, onEarnXp }) {
                 }`}
               >
                 <span>{opt.code}</span>
-                {active && opt.correct ? <Check size={14} strokeWidth={3} /> : null}
+                {active && opt.correct ? (
+                  <DewIcon name="CheckCircle" weight="fill" size={16} className="text-emerald-500" />
+                ) : null}
               </button>
             );
           })}
@@ -476,12 +476,13 @@ function AiTutorPreview({ completed, onEarnXp }) {
 
       <div className="flex items-start gap-3 rounded-2xl border border-[#BBF7D0] bg-white p-3.5">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-200 bg-[#F0FDF4] text-[#15803D]">
-          <Sparkles size={17} />
+          <DewIcon name="Sparkle" weight="duotone" size={18} color="var(--dew-primary-600)" />
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center justify-between gap-1.5">
-            <span className="inline-flex items-center gap-1 text-[12px] font-bold text-[#15803D]">
-              <Sparkles size={13} className="text-amber-500" /> Phản hồi từ DewSkill AI
+            <span className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#15803D]">
+              <DewIcon name="Sparkle" weight="fill" size={14} className="text-amber-400" />
+              <span>Phản hồi từ DewSkill AI</span>
             </span>
           </div>
           <p className="mt-1 text-[12px] font-medium leading-relaxed text-[#475569]">

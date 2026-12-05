@@ -1,16 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import {
-  ArrowUp,
-  Headphones,
-  Phone,
-  Rocket,
-  Sparkles,
-} from 'lucide-react';
+import { DewIcon } from '@/components/dewskill/DewIcon';
 import { lmsLink } from '@/lib/lms';
 import { scrollToSection, triggerK12Band } from '@/lib/programsData';
 import {
+  DEWSKILL_CONTACT_INFO,
   FOOTER_PLATFORM_LINKS,
   FOOTER_TRAINING_LINKS,
   TRUST_BAR_ITEMS,
@@ -35,12 +30,6 @@ function GooglePlayIcon({ className = 'h-5 w-5' }) {
   );
 }
 
-const TRUST_ICONS = {
-  rocket: Rocket,
-  sparkles: Sparkles,
-  support: Headphones,
-};
-
 export default function Footer({ site }) {
   const scrollToTop = (e) => {
     if (typeof window !== 'undefined') {
@@ -52,37 +41,37 @@ export default function Footer({ site }) {
     }
   };
 
-  const phoneDisplay = site?.hotline || '0984 623 486';
+  const phoneDisplay = site?.hotline || DEWSKILL_CONTACT_INFO.hotline;
+  const emailDisplay = site?.email || DEWSKILL_CONTACT_INFO.email;
+  const supportHours = site?.supportHours || DEWSKILL_CONTACT_INFO.supportHours;
+  const zaloHref = site?.zaloUrl || 'https://zalo.me/0984623486';
 
   return (
     <footer className="relative z-10">
       {/* ─── 2. THANH TRUST BAR ─── */}
       <div className="border-y border-emerald-100 bg-white/85 py-4 backdrop-blur-md">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 px-4 text-sm font-medium text-slate-700 sm:px-6 md:grid-cols-3 md:gap-0 md:divide-x md:divide-emerald-200/75 lg:px-8">
-          {TRUST_BAR_ITEMS.map((item) => {
-            const Icon = TRUST_ICONS[item.icon] || Sparkles;
-            return (
-              <div
-                key={item.id}
-                className="flex items-center justify-center gap-2.5 md:px-5 first:md:pl-0 last:md:pr-0 md:justify-start"
-              >
-                <Icon
-                  size={17}
-                  strokeWidth={1.8}
-                  className="shrink-0 text-[#16A34A]"
-                  aria-hidden="true"
-                />
-                <span>{item.text}</span>
-              </div>
-            );
-          })}
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 px-4 text-sm font-medium text-slate-700 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-emerald-200/75 lg:px-8">
+          {TRUST_BAR_ITEMS.map((item) => (
+            <div
+              key={item.id}
+              className="flex items-center gap-2.5 lg:px-4 first:lg:pl-0 last:lg:pr-0"
+            >
+              <DewIcon
+                name={item.icon}
+                weight="duotone"
+                size={20}
+                color="var(--dew-primary-600)"
+              />
+              <span className="leading-snug">{item.text}</span>
+            </div>
+          ))}
         </div>
       </div>
 
       {/* ─── 3. FOOTER 4 CỘT ─── */}
       <div className="bg-gradient-to-b from-white to-[#ECFDF5] py-12">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-12 lg:px-8">
-          {/* Cột 1: Logo DewSkill, mô tả & Hotline */}
+          {/* Cột 1: Logo DewSkill, mô tả & Liên hệ */}
           <div className="flex flex-col gap-3.5 lg:col-span-4">
             <Link
               href="/"
@@ -104,18 +93,43 @@ export default function Footer({ site }) {
                 'DewSkill là nền tảng tự học tin học qua bài giảng ngắn, bài tập thực hành và chấm điểm trực tiếp.'}
             </p>
 
-            <a
-              href={`tel:${phoneDisplay.replace(/\s+/g, '')}`}
-              className="inline-flex w-fit items-center gap-2 text-[14px] font-medium text-slate-700 hover:text-[#16A34A]"
-            >
-              <Phone size={15} strokeWidth={1.9} className="shrink-0 text-[#16A34A]" />
-              <span>
-                Hotline:{' '}
-                <strong className="font-bold tabular-nums text-slate-900">
-                  {phoneDisplay}
-                </strong>
-              </span>
-            </a>
+            <div className="flex flex-col gap-2">
+              <a
+                href={`tel:${phoneDisplay.replace(/\s+/g, '')}`}
+                className="inline-flex w-fit items-center gap-2 text-[14px] font-medium text-slate-700 hover:text-[#16A34A]"
+              >
+                <DewIcon name="PhoneCall" weight="duotone" size={18} color="var(--dew-primary-600)" />
+                <span>
+                  Hotline:{' '}
+                  <strong className="font-bold tabular-nums text-slate-900">
+                    {phoneDisplay}
+                  </strong>
+                </span>
+              </a>
+
+              <a
+                href={zaloHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-fit items-center gap-2 text-[14px] font-medium text-slate-700 hover:text-[#16A34A]"
+              >
+                <DewIcon name="ChatCircleDots" weight="duotone" size={18} color="var(--dew-primary-600)" />
+                <span>{DEWSKILL_CONTACT_INFO.zaloLabel}</span>
+              </a>
+
+              <a
+                href={`mailto:${emailDisplay}`}
+                className="inline-flex w-fit items-center gap-2 text-[14px] font-medium text-slate-700 hover:text-[#16A34A]"
+              >
+                <DewIcon name="EnvelopeSimple" weight="duotone" size={18} color="var(--dew-primary-600)" />
+                <span>Email: {emailDisplay}</span>
+              </a>
+
+              <div className="inline-flex w-fit items-center gap-2 text-[14px] font-medium text-slate-700">
+                <DewIcon name="Clock" weight="duotone" size={18} color="var(--dew-primary-600)" />
+                <span className="tabular-nums">Giờ hỗ trợ: {supportHours}</span>
+              </div>
+            </div>
           </div>
 
           {/* Cột 2: CHƯƠNG TRÌNH ĐÀO TẠO */}
@@ -235,10 +249,10 @@ export default function Footer({ site }) {
               type="button"
               onClick={scrollToTop}
               title="Cuộn mượt lên đầu trang"
-              className="dew-btn-white inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[12.5px] font-semibold text-slate-700 cursor-pointer"
+              className="dew-btn-white inline-flex items-center gap-2 px-3.5 py-1.5 text-[12.5px] font-semibold text-slate-700 whitespace-nowrap cursor-pointer"
             >
               <span>Lên đầu trang</span>
-              <ArrowUp size={12} strokeWidth={2.4} className="text-[#16A34A]" />
+              <DewIcon name="ArrowUp" weight="bold" size={16} color="var(--dew-primary-600)" />
             </button>
           </div>
         </div>

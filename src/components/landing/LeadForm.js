@@ -2,18 +2,13 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import {
-  CheckCircle2,
-  Loader2,
-  Phone,
-  Sparkles,
-  User,
-} from 'lucide-react';
+import { DewIcon } from '@/components/dewskill/DewIcon';
 import CourseSelectDropdown from './CourseSelectDropdown';
 import { DEWSKILL_EVENTS } from '@/lib/programsData';
 import {
   CONSULT_NEEDS,
   CONSULT_NEED_OPTIONS,
+  DEWSKILL_CONTACT_INFO,
   resolveConsultNeed,
 } from '@/lib/footerAndConsultData';
 
@@ -30,8 +25,11 @@ export default function LeadForm({ site, hotline }) {
   const [contextNote, setContextNote] = useState('');
   const [highlighted, setHighlighted] = useState(false);
 
-  const phoneDisplay = hotline || site?.hotline || '0984 623 486';
+  const phoneDisplay = hotline || site?.hotline || DEWSKILL_CONTACT_INFO.hotline;
   const phoneHref = `tel:${phoneDisplay.replace(/\s+/g, '')}`;
+  const emailDisplay = site?.email || DEWSKILL_CONTACT_INFO.email;
+  const supportHours = site?.supportHours || DEWSKILL_CONTACT_INFO.supportHours;
+  const zaloHref = site?.zaloUrl || 'https://zalo.me/0984623486';
 
   useEffect(() => {
     let highlightTimer = null;
@@ -200,18 +198,44 @@ export default function LeadForm({ site, hotline }) {
                     'Để lại số điện thoại, chúng tôi sẽ hướng dẫn bạn tạo tài khoản và bắt đầu lộ trình tự học.'}
                 </p>
 
-                <a
-                  href={phoneHref}
-                  className="dew-btn-white mt-5 inline-flex items-center gap-2 px-4 py-2.5 text-[13.5px] font-semibold text-slate-700"
-                >
-                  <Phone size={15} className="shrink-0 text-[#16A34A]" />
-                  <span>
-                    Hotline:{' '}
-                    <strong className="font-extrabold tabular-nums text-slate-900">
-                      {phoneDisplay}
-                    </strong>
-                  </span>
-                </a>
+                <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                  <a
+                    href={phoneHref}
+                    className="dew-btn-white inline-flex items-center gap-2 px-4 py-2.5 text-[13.5px] font-semibold text-slate-700 whitespace-nowrap"
+                  >
+                    <DewIcon name="PhoneCall" weight="duotone" size={18} color="var(--dew-primary-600)" />
+                    <span>
+                      Hotline:{' '}
+                      <strong className="font-extrabold tabular-nums text-slate-900">
+                        {phoneDisplay}
+                      </strong>
+                    </span>
+                  </a>
+
+                  <a
+                    href={zaloHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="dew-btn-white inline-flex items-center gap-2 px-4 py-2.5 text-[13.5px] font-semibold text-slate-700 whitespace-nowrap"
+                  >
+                    <DewIcon name="ChatCircleDots" weight="duotone" size={18} color="var(--dew-primary-600)" />
+                    <span>Chat Zalo</span>
+                  </a>
+                </div>
+
+                <div className="mt-3.5 flex flex-col gap-1.5 text-[13px] font-medium text-slate-600">
+                  <a
+                    href={`mailto:${emailDisplay}`}
+                    className="inline-flex w-fit items-center gap-2 hover:text-[#16A34A]"
+                  >
+                    <DewIcon name="EnvelopeSimple" weight="duotone" size={18} color="var(--dew-primary-600)" />
+                    <span>Email: {emailDisplay}</span>
+                  </a>
+                  <div className="inline-flex w-fit items-center gap-2 tabular-nums">
+                    <DewIcon name="Clock" weight="duotone" size={18} color="var(--dew-primary-600)" />
+                    <span>Giờ hỗ trợ: {supportHours}</span>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -220,7 +244,7 @@ export default function LeadForm({ site, hotline }) {
               {state.status === 'done' ? (
                 <div className="flex flex-col items-center gap-3 rounded-3xl border border-emerald-200 bg-emerald-50/90 px-6 py-10 text-center">
                   <span className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-[#16A34A]">
-                    <CheckCircle2 size={32} />
+                    <DewIcon name="CheckCircle" weight="fill" size={32} className="text-emerald-500" />
                   </span>
                   <p className="text-[18px] font-extrabold text-slate-900">
                     Đã nhận thông tin của bạn!
@@ -234,7 +258,7 @@ export default function LeadForm({ site, hotline }) {
                       setForm({ name: '', phone: '', need: CONSULT_NEEDS[0], website: '' });
                       setState({ status: 'idle', message: '' });
                     }}
-                    className="dew-btn-white mt-2 px-5 py-2 text-[13px] font-semibold cursor-pointer"
+                    className="dew-btn-white mt-2 px-5 py-2 text-[13px] font-semibold whitespace-nowrap cursor-pointer"
                   >
                     Gửi thêm yêu cầu khác
                   </button>
@@ -243,8 +267,8 @@ export default function LeadForm({ site, hotline }) {
                 <form onSubmit={submit} className="space-y-3.5">
                   {contextNote ? (
                     <div className="flex items-center justify-between gap-2 rounded-2xl border border-emerald-200 bg-emerald-50/90 px-4 py-2 text-[12.5px] font-semibold text-[#16A34A]">
-                      <span className="inline-flex items-center gap-1.5 truncate">
-                        <Sparkles size={13} className="shrink-0" />
+                      <span className="inline-flex items-center gap-2 truncate">
+                        <DewIcon name="Sparkle" weight="duotone" size={16} color="var(--dew-primary-600)" />
                         <span className="truncate">Quan tâm: {contextNote}</span>
                       </span>
                       <button
@@ -269,10 +293,12 @@ export default function LeadForm({ site, hotline }) {
                   />
 
                   <div className="relative">
-                    <User
-                      size={16}
-                      aria-hidden="true"
-                      className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-slate-400"
+                    <DewIcon
+                      name="User"
+                      weight="duotone"
+                      size={18}
+                      color="var(--dew-primary-600)"
+                      className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2"
                     />
                     <input
                       type="text"
@@ -285,10 +311,12 @@ export default function LeadForm({ site, hotline }) {
                   </div>
 
                   <div className="relative">
-                    <Phone
-                      size={16}
-                      aria-hidden="true"
-                      className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-slate-400"
+                    <DewIcon
+                      name="PhoneCall"
+                      weight="duotone"
+                      size={18}
+                      color="var(--dew-primary-600)"
+                      className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2"
                     />
                     <input
                       type="tel"
@@ -324,12 +352,13 @@ export default function LeadForm({ site, hotline }) {
                   <button
                     type="submit"
                     disabled={state.status === 'loading'}
-                    className="dew-btn-primary inline-flex w-full items-center justify-center gap-2 px-6 py-3.5 text-[15px] font-bold text-white disabled:opacity-60 cursor-pointer"
+                    className="dew-btn-primary inline-flex w-full items-center justify-center gap-2 px-6 py-3.5 text-[15px] font-bold text-white whitespace-nowrap disabled:opacity-60 cursor-pointer"
                   >
                     {state.status === 'loading' ? (
-                      <Loader2 size={17} className="animate-spin" />
+                      <DewIcon name="CircleNotch" weight="bold" size={18} className="animate-spin" />
                     ) : null}
                     <span>{site?.leadButtonText || 'Gửi thông tin tư vấn'}</span>
+                    <DewIcon name="ArrowRight" weight="bold" size={16} />
                   </button>
 
                   <p className="pt-0.5 text-center text-[11.5px] leading-relaxed text-slate-600">

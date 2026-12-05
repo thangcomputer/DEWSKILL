@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowLeft, BookOpen, Sparkles } from 'lucide-react';
+import { DewIcon } from '@/components/dewskill/DewIcon';
 import { getSite, listPosters } from '@/lib/store';
 import { lmsLink } from '@/lib/lms';
 import ArticlesCatalogClient from '@/components/articles/ArticlesCatalogClient';
@@ -41,9 +41,9 @@ export default async function ArticlesIndexPage({ searchParams }) {
           <div className="flex items-center gap-4">
             <Link
               href="/"
-              className="dew-btn-white inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
+              className="dew-btn-white inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold whitespace-nowrap"
             >
-              <ArrowLeft size={15} />
+              <DewIcon name="ArrowLeft" weight="bold" size={16} />
               <span>Trang chủ</span>
             </Link>
             <Link href="/" className="hidden sm:inline-flex items-center">
@@ -58,9 +58,9 @@ export default async function ArticlesIndexPage({ searchParams }) {
 
           <a
             href={registerUrl}
-            className="dew-btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-[13px]"
+            className="dew-btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-[13px] whitespace-nowrap"
           >
-            <Sparkles size={14} />
+            <DewIcon name="Sparkle" weight="duotone" size={16} color="#FFFFFF" />
             <span>Học thử miễn phí</span>
           </a>
         </div>
@@ -70,8 +70,8 @@ export default async function ArticlesIndexPage({ searchParams }) {
         {/* Hero tiêu đề thư viện */}
         <div className="mx-auto mb-10 max-w-3xl text-center">
           <span className="dew-pill inline-flex items-center gap-2 px-3.5 py-1.5 text-[12.5px] font-semibold text-[#15803D]">
-            <BookOpen size={14} />
-            <span>Thư viện hướng dẫn & lộ trình tự học DewSkill</span>
+            <DewIcon name="BookOpen" weight="duotone" size={16} color="var(--dew-primary-600)" />
+            <span>Thư viện hướng dẫn &amp; lộ trình tự học DewSkill</span>
           </span>
 
           <h1 className="mt-4 text-[30px] font-extrabold leading-[1.2] tracking-tight text-[#0F172A] sm:text-[38px]">

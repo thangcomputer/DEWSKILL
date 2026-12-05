@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { BookOpen, ChevronRight, Headphones, Star } from 'lucide-react';
+import { DewIcon } from '@/components/dewskill/DewIcon';
 import { CategoryVisual, CourseCardIcon } from './MegaMenuVisuals';
 
 const TAG_TONE_CLASSES = {
@@ -119,10 +119,8 @@ export default function MegaMenu({
                       }`}
                     />
 
-                    {/* Icon 3D 40x40px đúng chủ đề */}
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center">
-                      <CategoryVisual visualKey={col.visualKey} className="h-10 w-10" />
-                    </div>
+                    {/* Icon 20px chuẩn trong .dew-icon-box (w-10 h-10) */}
+                    <CategoryVisual visualKey={col.visualKey} />
 
                     {/* Tiêu đề 1 dòng + Mô tả tối đa 2 dòng */}
                     <div className="min-w-0 flex-1">
@@ -142,12 +140,13 @@ export default function MegaMenu({
                       ) : null}
                     </div>
 
-                    <ChevronRight
+                    <DewIcon
+                      name="ArrowRight"
+                      weight="bold"
                       size={16}
-                      aria-hidden="true"
-                      className={`shrink-0 transition-transform duration-200 ${
+                      className={`transition-transform duration-200 ${
                         isSelected
-                          ? 'translate-x-0.5 text-[#16A34A]'
+                          ? 'translate-x-0.5 text-[#059669]'
                           : 'text-slate-400 group-hover:translate-x-0.5 group-hover:text-slate-600'
                       }`}
                     />
@@ -192,10 +191,8 @@ export default function MegaMenu({
                           onClick={() => onSelectItem(item.action)}
                           className="flex w-full items-start gap-3 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] cursor-pointer"
                         >
-                          {/* Hộp icon 3D bo tròn 44x44px */}
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white bg-slate-50/90 shadow-xs transition-colors group-hover:bg-white">
-                            <CourseCardIcon iconKey={item.iconKey} className="h-9 w-9" />
-                          </div>
+                          {/* Hộp icon .dew-icon-box (w-10 h-10) */}
+                          <CourseCardIcon iconKey={item.iconKey} />
 
                           <div className="min-w-0 flex-1">
                             <p className="text-[14.5px] font-bold leading-snug text-slate-900 transition-colors group-hover:text-[#16A34A]">
@@ -265,17 +262,18 @@ export default function MegaMenu({
                   <button
                     type="button"
                     onClick={() => onConsultCta(data.leadNeed)}
-                    className="dew-btn-white inline-flex items-center gap-1.5 px-3.5 py-2 text-[12px] font-semibold text-slate-800 whitespace-nowrap cursor-pointer"
+                    className="dew-btn-white inline-flex items-center gap-2 px-3.5 py-2 text-[12px] font-semibold text-slate-800 whitespace-nowrap cursor-pointer"
                   >
-                    <Headphones size={13} className="text-[#16A34A]" />
+                    <DewIcon name="ChatCircleDots" weight="duotone" size={18} color="var(--dew-primary-600)" />
                     <span>Nhận tư vấn</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => onPrimaryCta(data.ctaSection, activeCol.id)}
-                    className="dew-btn-primary inline-flex items-center gap-1.5 whitespace-nowrap px-4 py-2 text-[12px] font-bold text-white cursor-pointer"
+                    className="dew-btn-primary inline-flex items-center gap-2 whitespace-nowrap px-4 py-2 text-[12px] font-bold text-white cursor-pointer"
                   >
                     <span>{data.ctaLabel}</span>
+                    <DewIcon name="ArrowRight" weight="bold" size={16} />
                   </button>
                 </div>
               </div>
@@ -305,17 +303,18 @@ export default function MegaMenu({
                 <button
                   type="button"
                   onClick={() => onPrimaryCta(data.ctaSection, activeCol.id)}
-                  className="dew-btn-primary inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap px-5 py-3 text-sm font-bold text-white cursor-pointer"
+                  className="dew-btn-primary inline-flex w-full items-center justify-center gap-2 whitespace-nowrap px-5 py-3 text-sm font-bold text-white cursor-pointer"
                 >
                   <span>{data.ctaLabel}</span>
+                  <DewIcon name="ArrowRight" weight="bold" size={16} />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onConsultCta(data.leadNeed)}
-                  className="inline-flex w-full items-center justify-center gap-1.5 py-1.5 text-[13px] font-semibold text-slate-700 transition-colors hover:text-[#16A34A] hover:underline cursor-pointer"
+                  className="inline-flex w-full items-center justify-center gap-2 py-1.5 text-[13px] font-semibold text-slate-700 transition-colors hover:text-[#16A34A] hover:underline whitespace-nowrap cursor-pointer"
                 >
-                  <Headphones size={14} className="shrink-0 text-[#16A34A]" />
+                  <DewIcon name="ChatCircleDots" weight="duotone" size={18} color="var(--dew-primary-600)" />
                   <span>Nhận tư vấn lộ trình</span>
                 </button>
               </div>
@@ -329,8 +328,8 @@ export default function MegaMenu({
               onClick={() => onExploreAll(data.ctaSection)}
               className="group inline-flex items-center justify-center gap-2 rounded-full px-3 py-0.5 text-sm font-bold text-slate-900 transition-colors hover:text-[#16A34A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] cursor-pointer"
             >
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#16A34A] text-white">
-                <Star size={11} className="fill-white" />
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-100">
+                <DewIcon name="Star" weight="fill" size={14} className="text-amber-400" />
               </span>
               <span>{data.bottomBarLabel || 'Khám phá tất cả chương trình'}</span>
             </button>
@@ -342,9 +341,9 @@ export default function MegaMenu({
                   : '/bai-viet'
               }
               onClick={() => onCloseMega?.()}
-              className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-white px-4 py-1.5 text-xs font-semibold text-slate-800 shadow-[0_6px_16px_-6px_rgba(15,23,42,0.12),inset_0_1px_0_#fff] transition hover:bg-white hover:text-[#16A34A]"
+              className="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-white px-4 py-1.5 text-xs font-semibold text-slate-800 shadow-[0_6px_16px_-6px_rgba(15,23,42,0.12),inset_0_1px_0_#fff] transition hover:bg-white hover:text-[#16A34A] whitespace-nowrap"
             >
-              <BookOpen size={13} className="text-[#16A34A]" />
+              <DewIcon name="BookOpen" weight="duotone" size={16} color="var(--dew-primary-600)" />
               <span>Đọc bài hướng dẫn nhóm này</span>
             </Link>
           </div>

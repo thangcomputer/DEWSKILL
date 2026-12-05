@@ -1,5 +1,14 @@
 'use client';
 
+import { DewIcon } from '@/components/dewskill/DewIcon';
+
+const SUBJECT_ICONS = {
+  word: 'fluent-emoji:page-facing-up',
+  excel: 'fluent-emoji:bar-chart',
+  ppt: 'fluent-emoji:clapper-board',
+  combo: 'fluent-emoji:trophy',
+};
+
 /**
  * Thanh chọn môn MOS dạng Segmented Pill kính mờ (Dewdrop Glossy 3D).
  */
@@ -12,6 +21,7 @@ export default function MosSubjectTabs({ subjects, activeSubject, onChange }) {
     >
       {subjects.map((sub) => {
         const active = sub.id === activeSubject;
+        const emojiIcon = SUBJECT_ICONS[sub.id] || 'fluent-emoji:page-facing-up';
         return (
           <button
             key={sub.id}
@@ -22,10 +32,11 @@ export default function MosSubjectTabs({ subjects, activeSubject, onChange }) {
             onClick={() => onChange(sub.id)}
             className={
               active
-                ? 'dew-btn-primary px-4 sm:px-5 py-2 text-[13px] sm:text-[14px] font-bold text-white whitespace-nowrap cursor-pointer'
-                : 'rounded-full px-4 sm:px-5 py-2 text-[13px] sm:text-[14px] font-semibold text-slate-700 transition-all duration-200 hover:bg-white/85 hover:text-slate-950 whitespace-nowrap cursor-pointer'
+                ? 'dew-btn-primary inline-flex items-center gap-2 px-4 sm:px-5 py-2 text-[13px] sm:text-[14px] font-bold text-white whitespace-nowrap cursor-pointer'
+                : 'inline-flex items-center gap-2 rounded-full px-4 sm:px-5 py-2 text-[13px] sm:text-[14px] font-semibold text-slate-700 transition-all duration-200 hover:bg-white/85 hover:text-slate-950 whitespace-nowrap cursor-pointer'
             }
           >
+            <DewIcon icon={emojiIcon} size={20} />
             <span>{sub.label}</span>
           </button>
         );

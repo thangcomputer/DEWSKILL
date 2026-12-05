@@ -1,42 +1,34 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Check, CheckCircle2, Compass, GraduationCap, Sparkles, Trophy } from 'lucide-react';
+import { DewIcon, DewIconBox } from '@/components/dewskill/DewIcon';
 import { MotivationCardIcon3D } from './MotivationIcons3D';
 import DewCardTopAccent from './DewCardTopAccent';
 
 const CATEGORY_ICONS = {
-  compass: Compass,
-  trophy: Trophy,
-  gradcap: GraduationCap,
-  sparkles: Sparkles,
-  check: CheckCircle2,
+  compass: 'Target',
+  trophy: 'Trophy',
+  gradcap: 'PlayCircle',
+  sparkles: 'Sparkle',
+  check: 'CheckCircle',
 };
 
 const TONE_THEMES = {
   emerald: {
     badge: 'border-[#BBF7D0] bg-[#F0FDF4]/90 text-[#15803D]',
-    checkCircle: 'bg-[#DCFCE7] text-[#15803D]',
     dot: 'bg-[#15803D]',
-    iconShadow: 'dew-icon-emerald',
   },
   orange: {
     badge: 'border-amber-200/80 bg-amber-50/90 text-amber-800',
-    checkCircle: 'bg-amber-100 text-amber-700',
     dot: 'bg-amber-500',
-    iconShadow: 'dew-icon-amber',
   },
   sky: {
     badge: 'border-sky-200/80 bg-sky-50/90 text-sky-700',
-    checkCircle: 'bg-sky-100 text-sky-700',
     dot: 'bg-sky-600',
-    iconShadow: 'dew-icon-sky',
   },
   violet: {
     badge: 'border-indigo-200/80 bg-indigo-50/90 text-indigo-700',
-    checkCircle: 'bg-indigo-100 text-indigo-700',
     dot: 'bg-indigo-600',
-    iconShadow: 'dew-icon-violet',
   },
 };
 
@@ -45,7 +37,7 @@ const TONE_THEMES = {
  */
 export default function MotivationCard({ item }) {
   const theme = TONE_THEMES[item.tone] || TONE_THEMES.emerald;
-  const BadgeIcon = CATEGORY_ICONS[item.categoryIcon] || Sparkles;
+  const badgeIconName = CATEGORY_ICONS[item.categoryIcon] || 'Sparkle';
   const articleUrl = `/bai-viet/${item.slug || 'lo-trinh-hoc-tin-hoc-theo-tung-chang'}`;
 
   return (
@@ -53,31 +45,28 @@ export default function MotivationCard({ item }) {
       <DewCardTopAccent tone={item.tone} accentBar={item.accentBar} />
 
       <div className="flex flex-1 flex-col p-6">
-        {/* Hàng đầu: Khối icon 3D + Pill badge phân loại */}
+        {/* Hàng đầu: Khối icon .dew-icon-box (w-14 h-14) + Pill badge phân loại */}
         <div className="flex items-center justify-between gap-3">
           <Link
             href={articleUrl}
             title={`Đọc bài viết: ${item.title}`}
-            className={`dew-icon-box ${theme.iconShadow} inline-flex shrink-0 rounded-2xl`}
+            className="inline-flex shrink-0 rounded-2xl transition-transform duration-200 group-hover:scale-[1.04]"
           >
             {item.iconUrl ? (
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white">
+              <DewIconBox size="lg">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={item.iconUrl} alt={item.title} className="h-8 w-8 object-contain" />
-              </div>
+              </DewIconBox>
             ) : (
-              <MotivationCardIcon3D
-                iconKey={item.iconKey}
-                className="h-12 w-12"
-              />
+              <MotivationCardIcon3D iconKey={item.iconKey} />
             )}
           </Link>
 
           <Link
             href={articleUrl}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] font-medium transition-opacity hover:opacity-85 ${theme.badge}`}
+            className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[12px] font-medium transition-opacity hover:opacity-85 ${theme.badge}`}
           >
-            <BadgeIcon size={13} className="shrink-0" />
+            <DewIcon name={badgeIconName} weight="duotone" size={16} color="var(--dew-primary-600)" />
             <span>{item.category}</span>
           </Link>
         </div>
@@ -100,13 +89,14 @@ export default function MotivationCard({ item }) {
           {item.points.map((pt) => (
             <li
               key={pt}
-              className="flex items-start gap-2.5 text-[13.5px] font-medium text-[#0F172A]"
+              className="flex items-start gap-2 text-[13.5px] font-medium text-[#0F172A]"
             >
-              <span
-                className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full ${theme.checkCircle}`}
-              >
-                <Check size={11} strokeWidth={3} />
-              </span>
+              <DewIcon
+                name="CheckCircle"
+                weight="fill"
+                size={18}
+                className="text-emerald-500 shrink-0 mt-0.5"
+              />
               <span className="leading-snug">{pt}</span>
             </li>
           ))}
@@ -123,10 +113,10 @@ export default function MotivationCard({ item }) {
             <Link
               href={articleUrl}
               title={`Đọc bài viết chi tiết về ${item.title}`}
-              className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#15803D] transition-transform duration-200 group-hover:translate-x-0.5 hover:underline"
+              className="inline-flex shrink-0 items-center gap-2 font-semibold text-[#15803D] transition-transform duration-200 group-hover:translate-x-0.5 hover:underline whitespace-nowrap"
             >
               <span>Tìm hiểu thêm</span>
-              <ArrowRight size={13} className="shrink-0" aria-hidden="true" />
+              <DewIcon name="ArrowRight" weight="bold" size={16} />
             </Link>
           </div>
         </div>

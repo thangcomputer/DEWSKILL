@@ -1,29 +1,24 @@
 'use client';
 
-import { Briefcase, GraduationCap, Star, UserRound } from 'lucide-react';
+import { DewIcon, DewIconBox } from '@/components/dewskill/DewIcon';
 import { TESTIMONIALS_DATA } from '@/lib/testimonialsData';
 
-const AVATAR_ICONS = {
-  user: UserRound,
-  'grad-cap': GraduationCap,
-  briefcase: Briefcase,
+const AVATAR_ICON_NAMES = {
+  user: 'UsersThree',
+  'grad-cap': 'Student',
+  briefcase: 'Briefcase',
 };
 
-const AVATAR_STYLES = {
-  emerald: 'bg-emerald-50/90 text-emerald-700 border-emerald-200/80',
-  sky: 'bg-sky-50/90 text-sky-700 border-sky-200/80',
-  amber: 'bg-amber-50/90 text-amber-700 border-amber-200/80',
-};
-
-function StarRow({ count = 5, size = 14 }) {
+function StarRow({ count = 5, size = 16 }) {
   return (
-    <div className="flex items-center gap-0.5" aria-label={`Đánh giá ${count} trên 5 sao`}>
+    <div className="inline-flex items-center gap-0.5 shrink-0" aria-label={`Đánh giá ${count} trên 5 sao`}>
       {Array.from({ length: count }).map((_, idx) => (
-        <Star
+        <DewIcon
           key={idx}
+          name="Star"
+          weight="fill"
           size={size}
-          className="fill-amber-400 text-amber-500 shrink-0"
-          aria-hidden="true"
+          className="text-amber-400 shrink-0"
         />
       ))}
     </div>
@@ -80,7 +75,7 @@ export default function TestimonialsSection() {
           </div>
 
           <div className="inline-flex flex-col items-start gap-1 self-start rounded-2xl border border-white/95 bg-white/90 px-4 py-2.5 backdrop-blur-md shadow-[0_10px_24px_-8px_rgba(15,23,42,0.12),inset_0_1px_0_#fff] md:items-end md:self-auto">
-            <StarRow count={5} size={15} />
+            <StarRow count={5} size={16} />
             <span className="text-[12.5px] font-semibold text-slate-600">
               Đánh giá từ học viên &amp; phụ huynh
             </span>
@@ -90,8 +85,7 @@ export default function TestimonialsSection() {
         {/* Lưới 3 thẻ phản hồi */}
         <div className="mx-auto mt-10 grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-3">
           {TESTIMONIALS_DATA.map((item) => {
-            const AvatarIcon = AVATAR_ICONS[item.avatarIcon] || UserRound;
-            const avatarToneClass = AVATAR_STYLES[item.avatarTone] || AVATAR_STYLES.emerald;
+            const avatarIconName = AVATAR_ICON_NAMES[item.avatarIcon] || 'UsersThree';
 
             return (
               <article
@@ -114,7 +108,7 @@ export default function TestimonialsSection() {
                       {item.pill}
                     </span>
 
-                    <StarRow count={item.rating || 5} size={14} />
+                    <StarRow count={item.rating || 5} size={16} />
                   </div>
 
                   {/* Trích dẫn chữ đứng dễ đọc */}
@@ -153,12 +147,14 @@ export default function TestimonialsSection() {
                         className="h-11 w-11 shrink-0 rounded-full border border-white object-cover shadow-sm"
                       />
                     ) : (
-                      <span
-                        aria-hidden="true"
-                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border shadow-[inset_0_1px_1px_#fff] backdrop-blur-sm ${avatarToneClass}`}
-                      >
-                        <AvatarIcon size={20} strokeWidth={2} />
-                      </span>
+                      <DewIconBox size="md" className="rounded-full">
+                        <DewIcon
+                          name={avatarIconName}
+                          weight="duotone"
+                          size={20}
+                          color="var(--dew-primary-600)"
+                        />
+                      </DewIconBox>
                     )}
 
                     <div className="min-w-0 flex-1">

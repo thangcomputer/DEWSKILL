@@ -1,11 +1,22 @@
 'use client';
 
-import { ArrowRight, Award, BookOpen, Check, Flame, UserPlus } from 'lucide-react';
+import { DewIcon, DewIconBox } from '@/components/dewskill/DewIcon';
 import Mascot from './Mascot';
 import { lmsLink } from '@/lib/lms';
 import { JOURNEY_DEFAULT_STEPS } from '@/lib/journeyAndNewsData';
 
-const STEP_ICONS = [UserPlus, BookOpen, Flame, Award];
+function StepVisualIcon({ idx }) {
+  if (idx === 0) {
+    return <DewIcon name="UserPlus" weight="duotone" size={22} color="var(--dew-primary-600)" />;
+  }
+  if (idx === 1) {
+    return <DewIcon icon="fluent-emoji:direct-hit" size={26} />;
+  }
+  if (idx === 2) {
+    return <DewIcon icon="fluent-emoji:fire" size={26} />;
+  }
+  return <DewIcon icon="fluent-emoji:trophy" size={26} />;
+}
 
 function renderCtaHeadline(rawTitle) {
   const defaultTitle = 'Học thử miễn phí ngay hôm nay!';
@@ -56,10 +67,8 @@ export default function FreeTrialCtaSection({ site, lmsUrl }) {
 
             <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2.5 text-[14px] font-medium text-slate-200">
               {points.map((point) => (
-                <li key={point} className="flex items-center gap-2">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-300">
-                    <Check size={12} strokeWidth={3} />
-                  </span>
+                <li key={point} className="inline-flex items-center gap-2">
+                  <DewIcon name="CheckCircle" weight="fill" size={18} className="text-emerald-400 shrink-0" />
                   <span>{point}</span>
                 </li>
               ))}
@@ -68,15 +77,20 @@ export default function FreeTrialCtaSection({ site, lmsUrl }) {
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <a
                 href={lmsLink(lmsUrl, 'start')}
-                className="dew-btn-primary group inline-flex min-h-[46px] items-center justify-center gap-2 px-7 py-3 text-[14.5px]"
+                className="dew-btn-primary group inline-flex min-h-[46px] items-center justify-center gap-2 px-7 py-3 text-[14.5px] whitespace-nowrap"
               >
                 <span>{site?.ctaPrimaryText || 'Đăng ký học miễn phí ngay'}</span>
-                <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+                <DewIcon
+                  name="ArrowRight"
+                  weight="bold"
+                  size={16}
+                  className="transition-transform duration-200 group-hover:translate-x-0.5"
+                />
               </a>
 
               <a
                 href={lmsLink(lmsUrl, 'login')}
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-slate-700 bg-slate-900/70 px-6 py-3 text-[14px] font-semibold text-white transition-colors duration-150 hover:border-slate-500 hover:bg-slate-800"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-slate-700 bg-slate-900/70 px-6 py-3 text-[14px] font-semibold text-white transition-colors duration-150 hover:border-slate-500 hover:bg-slate-800 whitespace-nowrap"
               >
                 <span>{site?.ctaSecondaryText || 'Đã có tài khoản? Đăng nhập'}</span>
               </a>
@@ -123,7 +137,6 @@ export default function FreeTrialCtaSection({ site, lmsUrl }) {
 
           <ol className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, idx) => {
-              const Icon = STEP_ICONS[idx % STEP_ICONS.length];
               const stepNum = String(step.n || idx + 1).padStart(2, '0');
               return (
                 <li
@@ -131,9 +144,9 @@ export default function FreeTrialCtaSection({ site, lmsUrl }) {
                   className="rounded-xl border border-slate-800 bg-slate-900/60 p-5"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-300">
-                      <Icon size={17} />
-                    </span>
+                    <DewIconBox size="md">
+                      <StepVisualIcon idx={idx} />
+                    </DewIconBox>
                     <span className="font-mono text-[12px] font-bold tabular-nums text-slate-400">
                       BƯỚC {stepNum}
                     </span>

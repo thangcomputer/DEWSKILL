@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Calendar, Clock, Share2, Sparkles, Tag } from 'lucide-react';
+import { DewIcon } from '@/components/dewskill/DewIcon';
 import { getPoster, getSite, listPosters } from '@/lib/store';
 import { lmsLink } from '@/lib/lms';
 import MarkdownView from '@/components/common/MarkdownView';
@@ -102,8 +102,9 @@ export default async function ArticlePage({ params }) {
       <header className="sticky top-0 z-40 border-b border-white/80 bg-white/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5">
           <div className="flex items-center gap-4">
-            <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-600 hover:text-[#15803D]">
-              <ArrowLeft size={16} /> Trang chủ
+            <Link href="/" className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-[#15803D]">
+              <DewIcon name="ArrowLeft" weight="bold" size={16} />
+              <span>Trang chủ</span>
             </Link>
             <Link href="/bai-viet" className="hidden sm:inline-flex items-center text-sm font-semibold text-[#15803D] hover:underline">
               Thư viện bài viết
@@ -116,9 +117,10 @@ export default async function ArticlePage({ params }) {
             </Link>
             <a
               href={registerUrl}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-dew-600 px-4 py-1.5 text-xs font-black text-white shadow-sm hover:bg-dew-700 transition"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-dew-600 px-4 py-1.5 text-xs font-black text-white shadow-sm hover:bg-dew-700 transition whitespace-nowrap"
             >
-              <Sparkles size={13} /> Học thử miễn phí
+              <DewIcon name="Sparkle" weight="duotone" size={14} color="#FFFFFF" />
+              <span>Học thử miễn phí</span>
             </a>
           </div>
         </div>
@@ -145,11 +147,13 @@ export default async function ArticlePage({ params }) {
             <span className="rounded-full bg-dew-100 px-3 py-1 text-xs font-extrabold text-dew-800">
               {poster.category}
             </span>
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-400">
-              <Calendar size={13} /> {new Date(poster.createdAt).toLocaleDateString('vi-VN')}
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400">
+              <DewIcon name="CalendarBlank" weight="duotone" size={14} color="var(--dew-primary-600)" />
+              <span>{new Date(poster.createdAt).toLocaleDateString('vi-VN')}</span>
             </span>
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-400">
-              <Clock size={13} /> {readTime} phút đọc
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400">
+              <DewIcon name="Clock" weight="duotone" size={14} color="var(--dew-primary-600)" />
+              <span>{readTime} phút đọc</span>
             </span>
           </div>
 
@@ -183,8 +187,9 @@ export default async function ArticlePage({ params }) {
           {/* Tags từ khóa SEO */}
           {Array.isArray(poster.keywords) && poster.keywords.length > 0 ? (
             <div className="mt-10 pt-6 border-t border-dew-100">
-              <div className="flex items-center gap-2 mb-3 text-xs font-bold text-slate-500 uppercase tracking-wider">
-                <Tag size={14} /> Từ khóa tìm kiếm liên quan (SEO LSI):
+              <div className="inline-flex items-center gap-2 mb-3 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <DewIcon name="Tag" weight="duotone" size={15} color="var(--dew-primary-600)" />
+                <span>Từ khóa tìm kiếm liên quan (SEO LSI):</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {poster.keywords.map((kw, i) => (
@@ -204,8 +209,9 @@ export default async function ArticlePage({ params }) {
         <section className="my-10 overflow-hidden rounded-drop bg-gradient-to-r from-dew-700 via-dew-600 to-cyan-600 p-8 text-white shadow-xl">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-2 text-center md:text-left">
-              <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-3 py-1 text-xs font-bold text-dew-100">
-                <Sparkles size={12} /> Tự học thực hành mỗi ngày cùng DewSkill
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-bold text-dew-100">
+                <DewIcon name="Sparkle" weight="duotone" size={14} color="#FFFFFF" />
+                <span>Tự học thực hành mỗi ngày cùng DewSkill</span>
               </span>
               <h3 className="text-xl font-black sm:text-2xl">
                 Luyện tin học mỗi ngày để làm việc nhanh hơn
@@ -228,9 +234,9 @@ export default async function ArticlePage({ params }) {
           <section className="mt-12">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-xl font-bold text-[#0F172A]">Bài viết và hướng dẫn liên quan</h2>
-              <Link href="/bai-viet" className="inline-flex items-center gap-1 text-sm font-semibold text-[#15803D] hover:underline">
+              <Link href="/bai-viet" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#15803D] hover:underline">
                 <span>Xem tất cả bài viết</span>
-                <ArrowRight size={14} />
+                <DewIcon name="ArrowRight" weight="bold" size={16} />
               </Link>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

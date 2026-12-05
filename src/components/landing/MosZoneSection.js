@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { Award, Clock, Layers } from 'lucide-react';
+import { DewIcon } from '@/components/dewskill/DewIcon';
 import { DEWSKILL_EVENTS, LEAD_NEEDS, triggerLeadNeed } from '@/lib/programsData';
 import { MOS_ZONE_STAGES, MOS_ZONE_SUBJECTS } from '@/lib/mosZoneData';
 import { useAutoRotateTabs } from '@/lib/useAutoRotateTabs';
@@ -57,7 +57,7 @@ export default function MosZoneSection({ lmsUrl }) {
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/95 bg-emerald-50/85 px-4 py-1.5 text-[13px] font-semibold text-emerald-900 shadow-[0_6px_18px_-6px_rgba(15,23,42,0.12)] backdrop-blur-md">
-              <Award size={15} className="shrink-0 text-[#16A34A]" />
+              <DewIcon name="Certificate" weight="duotone" size={18} color="var(--dew-primary-600)" />
               <span>Chứng chỉ Microsoft Office Specialist</span>
             </div>
 
@@ -78,7 +78,7 @@ export default function MosZoneSection({ lmsUrl }) {
               boxShadow: '0 10px 22px -8px rgba(217, 119, 6, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.9)',
             }}
           >
-            <Award size={15} className="shrink-0 text-amber-600" />
+            <DewIcon name="SealCheck" weight="duotone" size={18} color="#D97706" />
             <span>Chuẩn đầu ra Certiport / IIG</span>
           </span>
         </div>
@@ -93,13 +93,13 @@ export default function MosZoneSection({ lmsUrl }) {
             />
 
             <div className="flex flex-wrap items-center gap-2.5 text-[13px] font-semibold text-slate-800">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/85 px-3.5 py-2 backdrop-blur-md shadow-xs tabular-nums">
-                <Layers size={14} className="shrink-0 text-orange-500" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/85 px-3.5 py-2 backdrop-blur-md shadow-xs tabular-nums">
+                <DewIcon name="Exam" weight="duotone" size={16} color="#EA580C" />
                 <span>{currentSubject.examFormat}</span>
               </span>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/95 bg-white/85 px-3.5 py-2 backdrop-blur-md shadow-xs tabular-nums">
-                <Clock size={14} className="shrink-0 text-[#16A34A]" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/95 bg-white/85 px-3.5 py-2 backdrop-blur-md shadow-xs tabular-nums">
+                <DewIcon name="Clock" weight="duotone" size={16} color="var(--dew-primary-600)" />
                 <span>Ôn dự kiến: {currentSubject.studyTime}</span>
               </span>
             </div>

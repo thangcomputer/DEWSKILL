@@ -1,42 +1,28 @@
 'use client';
 
-import {
-  Bot,
-  Check,
-  Cpu,
-  Database,
-  FileText,
-  GraduationCap,
-  Keyboard,
-  Laptop,
-  Layout,
-  Monitor,
-  Rocket,
-  Table2,
-  Trophy,
-} from 'lucide-react';
+import { DewIcon, DewIconBox } from '@/components/dewskill/DewIcon';
 import { lmsLink } from '@/lib/lms';
 
-const GRADE_ICONS = {
-  'monitor-3d': Monitor,
-  'keyboard-3d': Keyboard,
-  'office-scratch-3d': FileText,
-  'game-rocket-3d': Rocket,
-  'laptop-wifi': Laptop,
-  'excel-sheet': Table2,
-  'bot-algo': Bot,
-  trophy: Trophy,
-  'python-3d': Cpu,
-  'sql-algo-3d': Database,
-  'web-db-3d': Layout,
-  'grad-exam-3d': GraduationCap,
+const GRADE_EMOJI_ICONS = {
+  'monitor-3d': 'fluent-emoji:books',
+  'keyboard-3d': 'fluent-emoji:keyboard',
+  'office-scratch-3d': 'fluent-emoji:page-facing-up',
+  'game-rocket-3d': 'fluent-emoji:video-game',
+  'laptop-wifi': 'fluent-emoji:laptop',
+  'excel-sheet': 'fluent-emoji:bar-chart',
+  'bot-algo': 'fluent-emoji:direct-hit',
+  trophy: 'fluent-emoji:trophy',
+  'python-3d': 'fluent-emoji:desktop-computer',
+  'sql-algo-3d': 'fluent-emoji:laptop',
+  'web-db-3d': 'fluent-emoji:desktop-computer',
+  'grad-exam-3d': 'fluent-emoji:sports-medal',
 };
 
 /**
  * Thẻ lớp học theo phong cách Giọt Nước 3D (Dewdrop Glossy) trong lưới 4 cột K12.
  */
 export default function GradeCard({ item, lmsUrl, isFocused, onSelectLead }) {
-  const Icon = GRADE_ICONS[item.iconKey] || Laptop;
+  const emojiIcon = GRADE_EMOJI_ICONS[item.iconKey] || 'fluent-emoji:books';
 
   return (
     <article
@@ -53,18 +39,14 @@ export default function GradeCard({ item, lmsUrl, isFocused, onSelectLead }) {
       />
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        {/* Hàng trên: Hộp icon 3D bóng 48x48px bên trái + pill SGK KNTT bên phải */}
+        {/* Hàng trên: Hộp icon .dew-icon-box (w-14 h-14) bên trái + pill SGK KNTT bên phải */}
         <div className="flex items-start justify-between gap-3">
-          <div
-            aria-hidden="true"
-            className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/60 text-white transition-transform duration-200 group-hover:scale-[1.04]"
-            style={{
-              background: item.iconGradient,
-              boxShadow: `0 12px 22px -6px ${item.iconShadow || 'rgba(16, 185, 129, 0.36)'}, inset 0 2px 3px rgba(255, 255, 255, 0.65), inset 0 -3px 6px rgba(0, 0, 0, 0.18)`,
-            }}
+          <DewIconBox
+            size="lg"
+            className="transition-transform duration-200 group-hover:scale-[1.04]"
           >
-            <Icon size={22} strokeWidth={2.2} className="relative z-10 drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]" />
-          </div>
+            <DewIcon icon={emojiIcon} size={30} />
+          </DewIconBox>
 
           <span className="rounded-full border border-slate-200/90 bg-white/95 px-3 py-1 text-[11.5px] font-semibold text-slate-700 shadow-xs whitespace-nowrap">
             {item.badge}
@@ -80,16 +62,19 @@ export default function GradeCard({ item, lmsUrl, isFocused, onSelectLead }) {
           {item.mainTopic}
         </p>
 
-        {/* 2–3 ý tick tròn xanh mảnh */}
+        {/* 2–3 ý tick xanh ngọc chuẩn CheckCircle */}
         <ul className="mt-4 space-y-2.5 border-t border-slate-200/60 pt-4">
           {item.points.map((point) => (
             <li
               key={point}
-              className="flex items-start gap-2.5 text-[13.5px] font-medium text-slate-700"
+              className="flex items-start gap-2 text-[13.5px] font-medium text-slate-700"
             >
-              <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[#16A34A]">
-                <Check size={11} strokeWidth={2.75} />
-              </span>
+              <DewIcon
+                name="CheckCircle"
+                weight="fill"
+                size={18}
+                className="text-emerald-500 shrink-0 mt-0.5"
+              />
               <span className="leading-snug">{point}</span>
             </li>
           ))}
@@ -99,17 +84,18 @@ export default function GradeCard({ item, lmsUrl, isFocused, onSelectLead }) {
         <div className="mt-auto flex flex-col gap-2.5 pt-6">
           <a
             href={lmsLink(lmsUrl, 'start', { track: `k12-${item.id}` })}
-            className="dew-btn-primary inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 px-4 py-2.5 text-[13.5px] font-bold text-white"
+            className="dew-btn-primary inline-flex min-h-[42px] w-full items-center justify-center gap-2 px-4 py-2.5 text-[13.5px] font-bold text-white whitespace-nowrap"
           >
             <span>Học thử Chặng 1</span>
+            <DewIcon name="ArrowRight" weight="bold" size={16} />
           </a>
 
           <button
             type="button"
             onClick={() => onSelectLead(item)}
-            className="dew-btn-white inline-flex min-h-[40px] w-full items-center justify-center px-4 py-2 text-[13px] font-semibold text-slate-700 cursor-pointer"
+            className="dew-btn-white inline-flex min-h-[40px] w-full items-center justify-center gap-2 px-4 py-2 text-[13px] font-semibold text-slate-700 whitespace-nowrap cursor-pointer"
           >
-            Nhận lộ trình lớp này
+            <span>Nhận lộ trình lớp này</span>
           </button>
         </div>
       </div>

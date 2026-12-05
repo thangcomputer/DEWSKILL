@@ -1,29 +1,17 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { Code2, Monitor, ShieldCheck, Table2 } from 'lucide-react';
+import { DewIcon, DewIconBox } from '@/components/dewskill/DewIcon';
 import { DEWSKILL_EVENTS, triggerLeadNeed } from '@/lib/programsData';
 import { K12_ROADMAP_GRADES, K12_ROADMAP_STAGES } from '@/lib/k12RoadmapData';
 import { useAutoRotateTabs } from '@/lib/useAutoRotateTabs';
 import StageTabs from './StageTabs';
 import GradeCard from './GradeCard';
 
-const SUMMARY_ICONS = {
-  monitor: {
-    Icon: Monitor,
-    gradient: 'linear-gradient(145deg, #60A5FA 0%, #0EA5E9 60%, #0284C7 100%)',
-    shadow: 'rgba(14, 165, 233, 0.34)',
-  },
-  excel: {
-    Icon: Table2,
-    gradient: 'linear-gradient(145deg, #4ADE80 0%, #10B981 60%, #059669 100%)',
-    shadow: 'rgba(16, 185, 129, 0.34)',
-  },
-  code: {
-    Icon: Code2,
-    gradient: 'linear-gradient(145deg, #C084FC 0%, #8B5CF6 60%, #6D28D9 100%)',
-    shadow: 'rgba(139, 92, 246, 0.34)',
-  },
+const SUMMARY_EMOJIS = {
+  monitor: 'fluent-emoji:books',
+  excel: 'fluent-emoji:laptop',
+  code: 'fluent-emoji:desktop-computer',
 };
 
 function SoftCloudDecor({ className = '' }) {
@@ -83,8 +71,7 @@ export default function RoadmapSection({ lmsUrl }) {
   const currentStage =
     K12_ROADMAP_STAGES.find((stage) => stage.id === activeStage) || K12_ROADMAP_STAGES[1];
   const grades = K12_ROADMAP_GRADES[activeStage] || K12_ROADMAP_GRADES.middle;
-  const summaryMeta = SUMMARY_ICONS[currentStage.summaryIcon] || SUMMARY_ICONS.excel;
-  const SummaryIcon = summaryMeta.Icon;
+  const summaryEmoji = SUMMARY_EMOJIS[currentStage.summaryIcon] || 'fluent-emoji:laptop';
 
   return (
     <section
@@ -109,7 +96,7 @@ export default function RoadmapSection({ lmsUrl }) {
         {/* 1. Header căn giữa */}
         <div className="mx-auto max-w-4xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/95 bg-emerald-50/85 px-4 py-1.5 text-[13px] font-semibold text-emerald-900 shadow-[0_6px_18px_-6px_rgba(15,23,42,0.12)] backdrop-blur-md">
-            <ShieldCheck size={15} className="shrink-0 text-[#16A34A]" />
+            <DewIcon name="ShieldCheck" weight="duotone" size={18} color="var(--dew-primary-600)" />
             <span>Chương trình Tin học Phổ thông theo GDPT 2018</span>
           </div>
 
@@ -155,16 +142,9 @@ export default function RoadmapSection({ lmsUrl }) {
             className="roadmap-stage-enter mx-auto mt-5 flex max-w-5xl flex-wrap items-center justify-between gap-3 rounded-3xl sm:rounded-full border border-white/95 bg-white/85 px-5 py-3 backdrop-blur-md shadow-[0_10px_26px_-10px_rgba(15,23,42,0.1),inset_0_1px_0_rgba(255,255,255,0.95)] sm:px-6"
           >
             <div className="flex items-center gap-3 text-[13.5px] sm:text-[14.5px] font-semibold text-slate-800">
-              <span
-                aria-hidden="true"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/70 text-white"
-                style={{
-                  background: summaryMeta.gradient,
-                  boxShadow: `0 6px 14px -4px ${summaryMeta.shadow}, inset 0 1px 2px rgba(255, 255, 255, 0.65)`,
-                }}
-              >
-                <SummaryIcon size={16} strokeWidth={2.2} />
-              </span>
+              <DewIconBox size="md">
+                <DewIcon icon={summaryEmoji} size={28} />
+              </DewIconBox>
               <span>{currentStage.summary}</span>
             </div>
 

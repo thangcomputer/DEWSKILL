@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowRight, Camera, Check, MessageSquareQuote, UserCheck } from 'lucide-react';
+import { DewIcon } from '@/components/dewskill/DewIcon';
 import { INSTRUCTOR_PROFILE, STUDENT_REVIEW_SLOTS } from '@/lib/trustAndReviewsData';
 import { scrollToSection } from '@/lib/programsData';
 
@@ -22,7 +22,7 @@ export default function TrustAndReviewsSection() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-12 lg:grid-cols-1">
               <div className="flex aspect-[4/3] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-[#F8FAFC] p-6 text-center sm:col-span-7 lg:col-span-1">
                 <span className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500">
-                  <Camera size={22} />
+                  <DewIcon name="Camera" weight="duotone" size={22} color="var(--dew-primary-600)" />
                 </span>
                 <p className="font-display mt-3 text-[14px] font-bold text-[#0A0F1C]">
                   {INSTRUCTOR_PROFILE.name}
@@ -63,10 +63,13 @@ export default function TrustAndReviewsSection() {
 
             <ul className="mt-5 space-y-3">
               {INSTRUCTOR_PROFILE.credentials.map((line) => (
-                <li key={line} className="flex items-start gap-2.5 text-[14.5px] font-medium text-[#0A0F1C]">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#DCFCE7] text-[#15803D]">
-                    <Check size={12} strokeWidth={3} />
-                  </span>
+                <li key={line} className="flex items-start gap-2 text-[14.5px] font-medium text-[#0A0F1C]">
+                  <DewIcon
+                    name="CheckCircle"
+                    weight="fill"
+                    size={18}
+                    className="text-emerald-500 shrink-0 mt-0.5"
+                  />
                   <span className="leading-relaxed">{line}</span>
                 </li>
               ))}
@@ -76,11 +79,11 @@ export default function TrustAndReviewsSection() {
               <button
                 type="button"
                 onClick={() => scrollToSection('tu-van')}
-                className="dew-btn-white inline-flex items-center gap-2 px-5 py-2.5 text-[13.5px] font-semibold cursor-pointer"
+                className="dew-btn-white inline-flex items-center gap-2 px-5 py-2.5 text-[13.5px] font-semibold whitespace-nowrap cursor-pointer"
               >
-                <UserCheck size={15} className="text-[#15803D]" />
+                <DewIcon name="UsersThree" weight="duotone" size={18} color="var(--dew-primary-600)" />
                 <span>Nhận tư vấn lộ trình cùng giảng viên</span>
-                <ArrowRight size={14} />
+                <DewIcon name="ArrowRight" weight="bold" size={16} />
               </button>
             </div>
           </div>
@@ -116,7 +119,11 @@ export default function TrustAndReviewsSection() {
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-[12px] font-medium text-slate-700">
                     {slot.audience}
                   </span>
-                  <MessageSquareQuote size={18} className="shrink-0 text-slate-400" />
+                  <div className="inline-flex items-center gap-0.5 shrink-0" aria-label="Đánh giá 5 trên 5 sao">
+                    {[0, 1, 2, 3, 4].map((idx) => (
+                      <DewIcon key={idx} name="Star" weight="fill" size={16} className="text-amber-400" />
+                    ))}
+                  </div>
                 </div>
 
                 <p className="mt-4 flex-1 text-[14px] italic leading-[1.65] text-[#475569]">

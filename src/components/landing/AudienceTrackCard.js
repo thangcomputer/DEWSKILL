@@ -1,6 +1,6 @@
 'use client';
 
-import { Briefcase, GraduationCap } from 'lucide-react';
+import { DewIcon, DewIconBox } from '@/components/dewskill/DewIcon';
 import { lmsLink } from '@/lib/lms';
 import FeatureMiniTile from './FeatureMiniTile';
 
@@ -15,11 +15,10 @@ export default function AudienceTrackCard({
   onRequestConsult,
 }) {
   const isStudent = track.heroIconKey === 'grad-cap';
-  const HeaderIcon = isStudent ? GraduationCap : Briefcase;
   const primaryBtnClass =
     track.primaryVariant === 'indigo'
-      ? 'audience-btn-indigo inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-b from-[#6366F1] to-[#4338CA] px-4 py-2.5 text-[13.5px] font-bold text-white cursor-pointer'
-      : 'dew-btn-primary inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 px-4 py-2.5 text-[13.5px] font-bold text-white cursor-pointer';
+      ? 'audience-btn-indigo inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#6366F1] to-[#4338CA] px-4 py-2.5 text-[13.5px] font-bold text-white whitespace-nowrap cursor-pointer'
+      : 'dew-btn-primary inline-flex min-h-[44px] w-full items-center justify-center gap-2 px-4 py-2.5 text-[13.5px] font-bold text-white whitespace-nowrap cursor-pointer';
 
   return (
     <article
@@ -37,16 +36,14 @@ export default function AudienceTrackCard({
         {/* Hàng đầu: Icon 3D + Pill đối tượng bên trái, nhãn bên phải */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <span
-              aria-hidden="true"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/70 text-white"
-              style={{
-                background: track.heroIconGradient,
-                boxShadow: `0 10px 20px -6px ${track.heroIconShadow}, inset 0 2px 3px rgba(255, 255, 255, 0.6)`,
-              }}
-            >
-              <HeaderIcon size={18} strokeWidth={2.2} />
-            </span>
+            <DewIconBox size="md">
+              <DewIcon
+                name={isStudent ? 'Student' : 'Briefcase'}
+                weight="duotone"
+                size={24}
+                color="var(--dew-primary-600)"
+              />
+            </DewIconBox>
 
             <span
               className={`rounded-full border px-3.5 py-1 text-[12.5px] font-bold whitespace-nowrap ${track.pillClass}`}

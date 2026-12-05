@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { X, ExternalLink, Sparkles } from 'lucide-react';
+import { DewIcon } from '@/components/dewskill/DewIcon';
 
 const SESSION_KEY = 'dewskill_promo_popup_seen';
 
@@ -157,7 +157,7 @@ export default function PromoPopup({ popup, lmsUrl }) {
           aria-label="Đóng popup"
           className="absolute top-3 right-3 z-30 flex h-9 w-9 items-center justify-center rounded-full bg-slate-900/70 text-white backdrop-blur-md transition hover:bg-slate-900 hover:scale-110 active:scale-95 shadow-md"
         >
-          <X size={18} />
+          <DewIcon name="X" weight="bold" size={18} />
         </button>
 
         {/* Thanh đếm ngược tự đóng (nếu có cấu hình tự biến mất) */}
@@ -193,8 +193,9 @@ export default function PromoPopup({ popup, lmsUrl }) {
                     className="w-full h-auto max-h-[55vh] object-contain sm:object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors pointer-events-none flex items-end justify-end p-2 opacity-0 group-hover:opacity-100">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-slate-800 shadow-sm">
-                      Xem chi tiết <ExternalLink size={12} />
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-slate-800 shadow-sm">
+                      <span>Xem chi tiết</span>
+                      <DewIcon name="ArrowSquareOut" weight="duotone" size={14} color="var(--dew-primary-600)" />
                     </span>
                   </div>
                 </a>
@@ -213,8 +214,8 @@ export default function PromoPopup({ popup, lmsUrl }) {
           {(popup.title || popup.subtitle || showButton) && (
             <div className="p-5 sm:p-6 flex flex-col gap-3 text-center bg-white">
               {popup.title && (
-                <div className="flex items-center justify-center gap-1.5">
-                  <Sparkles size={18} className="text-amber-500 shrink-0" />
+                <div className="flex items-center justify-center gap-2">
+                  <DewIcon name="Sparkle" weight="duotone" size={20} color="#F59E0B" />
                   <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight leading-snug">
                     {popup.title}
                   </h3>

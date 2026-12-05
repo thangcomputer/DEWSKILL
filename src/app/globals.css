@@ -10,6 +10,18 @@
   --brand-subtle: #DCFCE7;
   --brand-border: #86EFAC;
 
+  /* DewSkill Single Source of Truth Tokens */
+  --dew-primary-400: #34D399;
+  --dew-primary-500: #10B981;
+  --dew-primary-600: #059669;
+  --dew-primary-700: #047857;
+  --dew-primary-soft: #ECFDF5;
+  --dew-blue-400: #38BDF8;
+  --dew-blue-500: #0EA5E9;
+  --dew-blue-600: #0284C7;
+  --dew-amber-400: #FBBF24;
+  --dew-amber-500: #F59E0B;
+
   --surface: #FFFFFF;
   --surface-muted: #F8FAFC;
   --surface-mint: #F0FDF4;
@@ -271,6 +283,7 @@ h3,
     background: linear-gradient(180deg, #22C55E 0%, #10B981 52%, #059669 100%);
     color: #FFFFFF;
     font-weight: 700;
+    white-space: nowrap;
     border: 1px solid rgba(255, 255, 255, 0.28);
     box-shadow:
       0 10px 22px -6px rgba(16, 185, 129, 0.42),
@@ -330,6 +343,7 @@ h3,
     border-radius: 9999px;
     background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
     color: #0F172A;
+    white-space: nowrap;
     border: 1px solid rgba(203, 213, 225, 0.9);
     box-shadow:
       0 6px 16px -6px rgba(15, 23, 42, 0.12),
@@ -491,13 +505,15 @@ h3,
     transform: scale(0.98);
   }
 
-  .cert-btn-sky {
+  .cert-btn-sky,
+  .dew-btn-blue {
     position: relative;
     overflow: hidden;
     border-radius: 9999px;
     background: linear-gradient(180deg, #60A5FA 0%, #38BDF8 24%, #0EA5E9 62%, #0284C7 100%);
     color: #FFFFFF;
     font-weight: 700;
+    white-space: nowrap;
     border: 1px solid rgba(255, 255, 255, 0.34);
     box-shadow:
       0 10px 22px -6px rgba(14, 165, 233, 0.44),
@@ -506,7 +522,8 @@ h3,
       inset 0 -3px 6px rgba(3, 105, 161, 0.4);
     transition: transform 180ms ease-out, box-shadow 180ms ease-out, filter 180ms ease-out;
   }
-  .cert-btn-sky:hover {
+  .cert-btn-sky:hover,
+  .dew-btn-blue:hover {
     transform: translateY(-1px);
     filter: brightness(1.04);
     box-shadow:
@@ -515,7 +532,8 @@ h3,
       inset 0 2px 3px rgba(255, 255, 255, 0.6),
       inset 0 -3px 6px rgba(3, 105, 161, 0.44);
   }
-  .cert-btn-sky:active {
+  .cert-btn-sky:active,
+  .dew-btn-blue:active {
     transform: scale(0.98);
   }
 
@@ -526,12 +544,9 @@ h3,
     box-shadow: var(--shadow-card);
   }
 
-  /* Hộp Icon sạch, bo 12px, viền 1px */
+  /* Khung chứa icon thống nhất DewSkill */
   .dew-icon-box {
-    position: relative;
-    border-radius: 0.75rem;
-    border: 1px solid #E2E8F0;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    @apply rounded-2xl bg-gradient-to-b from-[#F0F9FF] to-[#ECFDF5] border border-emerald-200/60 shadow-sm flex items-center justify-center shrink-0;
   }
 
   .dew-icon-emerald,

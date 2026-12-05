@@ -2,26 +2,25 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  Award,
-  BookOpen,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Flame,
-  Lightbulb,
-  Play,
-  Star,
-  UserPlus,
-} from 'lucide-react';
+import { DewIcon, DewIconBox } from '@/components/dewskill/DewIcon';
 import { JOURNEY_DEFAULT_STEPS } from '@/lib/journeyAndNewsData';
 import {
   buildNewsCarouselItems,
   resolveNewsCardMeta,
 } from '@/lib/newsCarouselData';
 
-const STEP_ICONS = [UserPlus, BookOpen, Flame, Award];
+function JourneyStepVisual({ idx }) {
+  if (idx === 0) {
+    return <DewIcon name="UserPlus" weight="duotone" size={22} color="var(--dew-primary-600)" />;
+  }
+  if (idx === 1) {
+    return <DewIcon icon="fluent-emoji:direct-hit" size={26} />;
+  }
+  if (idx === 2) {
+    return <DewIcon icon="fluent-emoji:fire" size={26} />;
+  }
+  return <DewIcon icon="fluent-emoji:trophy" size={26} />;
+}
 
 function SoftCloudDecor({ className = '' }) {
   return (
@@ -65,31 +64,28 @@ export function JourneyBlock({ site }) {
       </div>
 
       <ol className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {steps.map((step, idx) => {
-          const Icon = STEP_ICONS[idx % STEP_ICONS.length];
-          return (
-            <li
-              key={step.n || idx + 1}
-              className="dew-card flex flex-col p-6"
-            >
-              <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-100 bg-[#F0FDF4] text-[#15803D]">
-                  <Icon size={18} />
-                </span>
-                <span className="font-mono text-[12px] font-bold tabular-nums text-slate-400">
-                  0{step.n || idx + 1}
-                </span>
-              </div>
+        {steps.map((step, idx) => (
+          <li
+            key={step.n || idx + 1}
+            className="dew-card flex flex-col p-6"
+          >
+            <div className="flex items-center justify-between">
+              <DewIconBox size="md">
+                <JourneyStepVisual idx={idx} />
+              </DewIconBox>
+              <span className="font-mono text-[12px] font-bold tabular-nums text-slate-400">
+                0{step.n || idx + 1}
+              </span>
+            </div>
 
-              <h3 className="mt-4 text-[17.5px] font-bold leading-[1.35] tracking-tight text-[#0F172A]">
-                {step.title}
-              </h3>
-              <p className="mt-2 text-[14px] font-normal leading-[1.6] text-[#475569]">
-                {step.text}
-              </p>
-            </li>
-          );
-        })}
+            <h3 className="mt-4 text-[17.5px] font-bold leading-[1.35] tracking-tight text-[#0F172A]">
+              {step.title}
+            </h3>
+            <p className="mt-2 text-[14px] font-normal leading-[1.6] text-[#475569]">
+              {step.text}
+            </p>
+          </li>
+        ))}
       </ol>
     </section>
   );
@@ -126,8 +122,8 @@ function NewsThumbVisual({ themeKey, mascotSrc, title }) {
             aria-hidden="true"
             className="flex h-16 w-14 -translate-x-11 translate-y-1 -rotate-6 flex-col items-center justify-center gap-1 rounded-2xl border border-white/95 bg-white/95 p-2 shadow-lg"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500 text-white">
-              <Check size={16} strokeWidth={3} />
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50">
+              <DewIcon name="CheckCircle" weight="fill" size={20} className="text-emerald-500" />
             </span>
             <span className="h-1.5 w-8 rounded-full bg-slate-200" />
           </div>
@@ -139,7 +135,7 @@ function NewsThumbVisual({ themeKey, mascotSrc, title }) {
               boxShadow: '0 12px 24px -6px rgba(245, 158, 11, 0.48), inset 0 2px 4px rgba(255,255,255,0.75)',
             }}
           >
-            <Lightbulb size={24} className="fill-white/40" />
+            <DewIcon name="Lightbulb" weight="duotone" size={24} color="#FFFFFF" />
           </div>
         </>
       ) : (
@@ -152,7 +148,7 @@ function NewsThumbVisual({ themeKey, mascotSrc, title }) {
               boxShadow: '0 14px 24px -8px rgba(37, 99, 235, 0.45), inset 0 2px 4px rgba(255,255,255,0.65)',
             }}
           >
-            <Play size={24} className="ml-0.5 fill-white" />
+            <DewIcon name="PlayCircle" weight="duotone" size={24} color="#FFFFFF" />
           </div>
           <div
             aria-hidden="true"
@@ -216,7 +212,7 @@ function NewsCard({ poster, idx, lmsUrl }) {
           aria-hidden="true"
           className="absolute right-3.5 top-3.5 z-20 flex h-8 w-8 items-center justify-center rounded-full border border-white bg-white/95 shadow-xs"
         >
-          <Star size={14} className="fill-amber-400 text-amber-500" />
+          <DewIcon name="Star" weight="fill" size={16} className="text-amber-400" />
         </span>
 
         {/* Góc dưới trái: pill chủ đề */}
@@ -238,9 +234,12 @@ function NewsCard({ poster, idx, lmsUrl }) {
 
         <div className="mt-auto flex items-center justify-between pt-4 text-[13.5px] font-semibold text-[#16A34A]">
           <span>Xem hướng dẫn chi tiết</span>
-          <ArrowRight
-            size={15}
-            className="shrink-0 text-[#16A34A] transition-transform duration-200 group-hover:translate-x-0.5"
+          <DewIcon
+            name="ArrowRight"
+            weight="bold"
+            size={16}
+            color="var(--dew-primary-600)"
+            className="transition-transform duration-200 group-hover:translate-x-0.5"
           />
         </div>
       </div>
@@ -387,7 +386,7 @@ export function NewsCarouselBlock({ posters = [], lmsUrl }) {
                 onClick={prevSlide}
                 className="absolute -left-2 top-[44%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-white/95 text-slate-700 shadow-lg backdrop-blur-md transition-colors hover:bg-emerald-50 hover:text-[#16A34A] sm:inline-flex xl:-left-14 cursor-pointer"
               >
-                <ChevronLeft size={20} />
+                <DewIcon name="CaretLeft" weight="bold" size={20} />
               </button>
 
               <button
@@ -396,7 +395,7 @@ export function NewsCarouselBlock({ posters = [], lmsUrl }) {
                 onClick={nextSlide}
                 className="absolute -right-2 top-[44%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-white/95 text-slate-700 shadow-lg backdrop-blur-md transition-colors hover:bg-emerald-50 hover:text-[#16A34A] sm:inline-flex xl:-right-14 cursor-pointer"
               >
-                <ChevronRight size={20} />
+                <DewIcon name="CaretRight" weight="bold" size={20} />
               </button>
             </>
           ) : null}
@@ -445,9 +444,10 @@ export function NewsCarouselBlock({ posters = [], lmsUrl }) {
           <div className="mt-6 flex justify-center">
             <Link
               href="/bai-viet"
-              className="dew-btn-white inline-flex items-center justify-center gap-2 px-6 py-3 text-[14px] font-bold text-slate-800"
+              className="dew-btn-white inline-flex items-center justify-center gap-2 px-6 py-3 text-[14px] font-bold text-slate-800 whitespace-nowrap"
             >
               <span>Xem toàn bộ {totalArticles} bài viết &amp; hướng dẫn</span>
+              <DewIcon name="ArrowRight" weight="bold" size={16} />
             </Link>
           </div>
         </div>

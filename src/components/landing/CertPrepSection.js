@@ -1,6 +1,6 @@
 'use client';
 
-import { Award } from 'lucide-react';
+import { DewIcon } from '@/components/dewskill/DewIcon';
 import { lmsLink } from '@/lib/lms';
 import { triggerLeadNeed } from '@/lib/programsData';
 import { CERTIFICATIONS_DATA } from '@/lib/certificationsData';
@@ -44,7 +44,7 @@ export default function CertPrepSection({
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/95 bg-emerald-50/85 px-4 py-1.5 text-[13px] font-semibold text-emerald-900 shadow-[0_6px_18px_-6px_rgba(15,23,42,0.12)] backdrop-blur-md">
-              <Award size={15} className="shrink-0 text-[#16A34A]" />
+              <DewIcon name="Exam" weight="duotone" size={18} color="var(--dew-primary-600)" />
               <span>Trung tâm luyện thi &amp; Mô phỏng</span>
             </div>
 

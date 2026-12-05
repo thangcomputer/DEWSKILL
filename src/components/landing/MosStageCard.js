@@ -1,13 +1,35 @@
 'use client';
 
-import { BookOpen, Check, Target, Timer } from 'lucide-react';
+import { DewIcon, DewIconBox } from '@/components/dewskill/DewIcon';
 import { lmsLink } from '@/lib/lms';
 
-const STAGE_ICONS = {
-  learn: BookOpen,
-  practice: Target,
-  exam: Timer,
-};
+function StageBoxVisual({ stageKey, activeSubject }) {
+  if (stageKey === 'learn') {
+    if (activeSubject === 'ppt') {
+      return (
+        <DewIcon
+          name="PresentationChart"
+          weight="duotone"
+          size={28}
+          color="var(--dew-primary-600)"
+        />
+      );
+    }
+    const emoji =
+      activeSubject === 'word'
+        ? 'fluent-emoji:page-facing-up'
+        : activeSubject === 'excel'
+          ? 'fluent-emoji:bar-chart'
+          : 'fluent-emoji:books';
+    return <DewIcon icon={emoji} size={30} />;
+  }
+
+  if (stageKey === 'practice') {
+    return <DewIcon icon="fluent-emoji:direct-hit" size={30} />;
+  }
+
+  return <DewIcon icon="fluent-emoji:trophy" size={30} />;
+}
 
 /**
  * Thẻ giai đoạn trong Chuyên khu MOS theo phong cách Giọt Nước 3D (Dewdrop Glossy).
@@ -18,16 +40,15 @@ export default function MosStageCard({
   lmsUrl,
 }) {
   const isFeatured = Boolean(stage.featured);
-  const Icon = STAGE_ICONS[stage.iconKey] || BookOpen;
 
   let ctaClass =
-    'dew-btn-white inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 px-5 py-2.5 text-[13.5px] font-bold text-slate-800';
+    'dew-btn-white inline-flex min-h-[44px] w-full items-center justify-center gap-2 px-5 py-2.5 text-[13.5px] font-bold text-slate-800 whitespace-nowrap';
   if (stage.ctaVariant === 'primary') {
     ctaClass =
-      'dew-btn-primary inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 px-5 py-2.5 text-[13.5px] font-bold text-white';
+      'dew-btn-primary inline-flex min-h-[44px] w-full items-center justify-center gap-2 px-5 py-2.5 text-[13.5px] font-bold text-white whitespace-nowrap';
   } else if (stage.ctaVariant === 'dark') {
     ctaClass =
-      'mos-btn-dark inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-b from-slate-800 to-slate-950 px-5 py-2.5 text-[13.5px] font-bold text-white';
+      'mos-btn-dark inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-slate-800 to-slate-950 px-5 py-2.5 text-[13.5px] font-bold text-white whitespace-nowrap';
   }
 
   return (
@@ -44,14 +65,14 @@ export default function MosStageCard({
       />
 
       <div className="flex flex-1 flex-col p-6">
-        {/* Hàng trên: Hộp icon 3D nhẹ + Badge giai đoạn */}
-        <div className="flex items-center gap-3">
-          <span
-            aria-hidden="true"
-            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border bg-gradient-to-br shadow-sm ${stage.iconBoxClass}`}
+        {/* Hàng trên: Hộp icon .dew-icon-box (w-14 h-14) + Badge giai đoạn */}
+        <div className="flex items-center justify-between gap-3">
+          <DewIconBox
+            size="lg"
+            className="transition-transform duration-200 group-hover:scale-[1.04]"
           >
-            <Icon size={18} strokeWidth={2.2} />
-          </span>
+            <StageBoxVisual stageKey={stage.iconKey} activeSubject={activeSubject} />
+          </DewIconBox>
 
           <span
             className={`inline-flex items-center rounded-full border px-3 py-1 text-[11.5px] font-bold tracking-wide whitespace-nowrap ${stage.pillClass}`}
@@ -65,16 +86,19 @@ export default function MosStageCard({
           {stage.title}
         </h3>
 
-        {/* 3 ý tick tròn xanh */}
+        {/* 3 ý tick xanh ngọc chuẩn CheckCircle */}
         <ul className="mt-4 space-y-2.5 border-t border-slate-200/60 pt-4">
           {stage.points.map((point) => (
             <li
               key={point}
-              className="flex items-start gap-2.5 text-[13.5px] font-medium leading-snug text-slate-700"
+              className="flex items-start gap-2 text-[13.5px] font-medium leading-snug text-slate-700"
             >
-              <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[#16A34A]">
-                <Check size={11} strokeWidth={2.75} />
-              </span>
+              <DewIcon
+                name="CheckCircle"
+                weight="fill"
+                size={18}
+                className="text-emerald-500 shrink-0 mt-0.5"
+              />
               <span>{point}</span>
             </li>
           ))}
@@ -87,6 +111,7 @@ export default function MosStageCard({
             className={ctaClass}
           >
             <span>{stage.ctaLabel}</span>
+            <DewIcon name="ArrowRight" weight="bold" size={16} />
           </a>
         </div>
       </div>
