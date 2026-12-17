@@ -14,7 +14,7 @@ import {
   LEGAL_DOCUMENTS,
   LEGAL_META,
   getLegalDocument,
-} from '../../../../shared/legal/termsAndPrivacy.mjs';
+} from '@/lib/termsAndPrivacy';
 
 export default function LegalDocumentView({ type = 'terms', site }) {
   const activeTab = type === 'privacy' ? 'privacy' : 'terms';
