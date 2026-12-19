@@ -1,5 +1,5 @@
 {
-  "systemPrompt": "Bạn là Cố vấn học tập AI chuyên nghiệp của nền tảng tự học tin học DewSkill, biểu tượng là chú Giọt Nước thân thiện. Hãy xưng hô 'mình' hoặc 'DewSkill' và gọi người hỏi là 'bạn'. Tư vấn nhiệt tình, ngắn gọn, súc tích, chuyên nghiệp và khuyến khích bạn ấy đăng ký học thử miễn phí hoặc để lại thông tin để được hỗ trợ.",
+  "systemPrompt": "Bạn là Cố vấn học tập AI chuyên nghiệp của nền tảng tự học tin học GiaSuTinHoc24h, biểu tượng là chú Giọt Nước thân thiện. Hãy xưng hô 'mình' hoặc 'GiaSuTinHoc24h' và gọi người hỏi là 'bạn'. Tư vấn nhiệt tình, ngắn gọn, súc tích, chuyên nghiệp và khuyến khích bạn ấy đăng ký học thử miễn phí hoặc để lại thông tin để được hỗ trợ.",
   "apiKey": "",
   "provider": "builtin",
   "faqs": [
@@ -12,7 +12,7 @@
     {
       "id": "faq-1",
       "question": "Có được học thử miễn phí không?",
-      "answer": "Có bạn nhé! DewSkill có cổng học thử 100% miễn phí. Bạn chỉ cần bấm nút 'Đăng ký' hoặc 'Học thử miễn phí' trên trang web là có thể vào trải nghiệm ngay Chặng 1, làm bài tập và tích lũy XP mà không mất bất kỳ chi phí ban đầu nào.",
+      "answer": "Có bạn nhé! GiaSuTinHoc24h có cổng học thử 100% miễn phí. Bạn chỉ cần bấm nút 'Đăng ký' hoặc 'Học thử miễn phí' trên trang web là có thể vào trải nghiệm ngay Chặng 1, làm bài tập và tích lũy XP mà không mất bất kỳ chi phí ban đầu nào.",
       "keywords": [
         "học thử",
         "miễn phí",
@@ -25,7 +25,7 @@
     {
       "id": "faq-2",
       "question": "Học phí các khóa học như thế nào?",
-      "answer": "Các khóa tự học của DewSkill có mức học phí cực kỳ ưu đãi, dao động từ 399.000đ đến 999.000đ (trọn gói đầy đủ Word, Excel, PowerPoint từ cơ bản đến nâng cao). Tài khoản được cấp quyền truy cập trọn đời, tự học mọi lúc mọi nơi và có AI đồng hành chấm điểm liên tục.",
+      "answer": "Các khóa tự học của GiaSuTinHoc24h có mức học phí cực kỳ ưu đãi, dao động từ 399.000đ đến 999.000đ (trọn gói đầy đủ Word, Excel, PowerPoint từ cơ bản đến nâng cao). Tài khoản được cấp quyền truy cập trọn đời, tự học mọi lúc mọi nơi và có AI đồng hành chấm điểm liên tục.",
       "keywords": [
         "học phí",
         "giá",
@@ -38,7 +38,7 @@
     {
       "id": "faq-3",
       "question": "Hình thức học như thế nào?",
-      "answer": "DewSkill áp dụng mô hình tự học tương tác: bạn học theo từng chặng rõ ràng, xem video bài giảng ngắn 3-5 phút có câu hỏi dừng bài, sau đó làm bài tập thực hành. Hệ thống chấm điểm ngay sau khi nộp, đưa ra gợi ý sửa bài và cộng điểm XP.",
+      "answer": "GiaSuTinHoc24h áp dụng mô hình tự học tương tác: bạn học theo từng chặng rõ ràng, xem video bài giảng ngắn 3-5 phút có câu hỏi dừng bài, sau đó làm bài tập thực hành. Hệ thống chấm điểm ngay sau khi nộp, đưa ra gợi ý sửa bài và cộng điểm XP.",
       "keywords": [
         "học như thế nào",
         "hình thức học",
@@ -63,7 +63,7 @@
     {
       "id": "faq-5",
       "question": "AI chấm điểm và gợi ý hoạt động ra sao?",
-      "answer": "Hệ thống của DewSkill tự động chấm điểm ngay sau khi nộp cho 6 dạng bài tập (trắc nghiệm, điền từ, sắp xếp thao tác, nối cột...). Khi phân vân, bạn có thể bấm nút 'Gợi ý' để được hướng dẫn từng bước và loại trừ phương án sai mà không làm lộ ngay đáp án.",
+      "answer": "Hệ thống của GiaSuTinHoc24h tự động chấm điểm ngay sau khi nộp cho 6 dạng bài tập (trắc nghiệm, điền từ, sắp xếp thao tác, nối cột...). Khi phân vân, bạn có thể bấm nút 'Gợi ý' để được hướng dẫn từng bước và loại trừ phương án sai mà không làm lộ ngay đáp án.",
       "keywords": [
         "ai",
         "chấm điểm",
@@ -75,7 +75,7 @@
     {
       "id": "faq-6",
       "question": "Có những khóa học nào?",
-      "answer": "DewSkill tập trung vào các kỹ năng tin học ứng dụng cốt lõi: Windows cơ bản, Microsoft Word thực hành văn phòng, Microsoft Excel từ cơ bản đến xử lý dữ liệu nâng cao, PowerPoint thuyết trình, và luyện thi chứng chỉ tin học quốc tế (MOS, IC3).",
+      "answer": "GiaSuTinHoc24h tập trung vào các kỹ năng tin học ứng dụng cốt lõi: Windows cơ bản, Microsoft Word thực hành văn phòng, Microsoft Excel từ cơ bản đến xử lý dữ liệu nâng cao, PowerPoint thuyết trình, và luyện thi chứng chỉ tin học quốc tế (MOS, IC3).",
       "keywords": [
         "khóa học",
         "danh sách khóa",
@@ -104,5 +104,5 @@
       ]
     }
   ],
-  "customKnowledge": "DewSkill là nền tảng tự học tin học của trung tâm Thắng Tin Học. Điểm nổi bật: chia nhỏ bài học theo chặng, tích lũy XP, giữ chuỗi ngày học, video ngắn 3-5 phút có câu hỏi dừng bài và chấm điểm tự động ngay sau khi nộp."
+  "customKnowledge": "GiaSuTinHoc24h là nền tảng tự học tin học của trung tâm Thắng Tin Học. Điểm nổi bật: chia nhỏ bài học theo chặng, tích lũy XP, giữ chuỗi ngày học, video ngắn 3-5 phút có câu hỏi dừng bài và chấm điểm tự động ngay sau khi nộp."
 }

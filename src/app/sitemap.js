@@ -3,7 +3,7 @@ import { listPosters } from '@/lib/store';
 export const dynamic = 'force-dynamic';
 
 export default async function sitemap() {
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://dewskill.com').replace(/\/+$/, '');
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://giasutinhoc24h.com').replace(/\/+$/, '');
   const posters = await listPosters({ onlyPublished: true });
 
   const staticRoutes = [

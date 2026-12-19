@@ -30,11 +30,11 @@ export { DEFAULT_FEATURES_DATA, DEFAULT_JOURNEY_DATA, DEFAULT_SHOWCASE_DATA, DEF
 
 /* ---------- Cấu hình chung ---------- */
 const SITE_DEFAULTS = {
-  lmsUrl: process.env.NEXT_PUBLIC_DEFAULT_LMS_URL || 'http://localhost:5173',
-  brandName: 'DewSkill',
+  lmsUrl: process.env.NEXT_PUBLIC_DEFAULT_LMS_URL || 'https://dashboard.giasutinhoc24h.com',
+  brandName: 'GiaSuTinHoc24h',
   logoUrl: '/brand/logo.webp',
   faviconUrl: '/brand/favicon.png',
-  copyright: '© 2026 DewSkill. Bản quyền thuộc về DewSkill.',
+  copyright: '© 2026 GiaSuTinHoc24h. Bản quyền thuộc về Thắng Tin Học.',
   hotline: '',
   zaloUrl: '',
   facebookUrl: '',
@@ -42,7 +42,7 @@ const SITE_DEFAULTS = {
   tiktokUrl: '',
   appStoreUrl: '',
   googlePlayUrl: '',
-  heroTitle: 'Học tin học như chơi game cùng DewSkill',
+  heroTitle: 'Học tin học như chơi game cùng GiaSuTinHoc24h',
   heroSubtitle: '',
   heroBadge: 'Tự học tin học có lộ trình',
   heroCtaPrimary: 'Vào luyện tập ngay',

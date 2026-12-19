@@ -161,7 +161,7 @@ export default function LeadForm({ site, hotline }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/mascot/y-tuong.gif"
-                alt="Mascot DewSkill đồng hành tư vấn lộ trình học"
+                alt="Mascot GiaSuTinHoc24h đồng hành tư vấn lộ trình học"
                 width={128}
                 height={128}
                 className="h-28 w-28 shrink-0 object-contain drop-shadow-[0_14px_24px_rgba(21,128,61,0.22)] sm:h-32 sm:w-32"
@@ -250,7 +250,7 @@ export default function LeadForm({ site, hotline }) {
                     Đã nhận thông tin của bạn!
                   </p>
                   <p className="max-w-sm text-[14px] font-medium text-slate-600">
-                    Cố vấn DewSkill sẽ liên hệ qua điện thoại / Zalo trong thời gian sớm nhất.
+                    Cố vấn GiaSuTinHoc24h sẽ liên hệ qua điện thoại / Zalo trong thời gian sớm nhất.
                   </p>
                   <button
                     type="button"

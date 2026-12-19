@@ -42,7 +42,7 @@ export default function LoginForm() {
         </div>
 
         <h1 className="mt-2 text-2xl font-black text-center text-slate-900">
-          {require2FA ? 'Xác thực 2 bước' : 'Quản trị DewSkill'}
+          {require2FA ? 'Xác thực 2 bước' : 'Quản trị GiaSuTinHoc24h'}
         </h1>
         <p className="mt-1 text-xs text-center font-medium text-slate-500">
           {require2FA

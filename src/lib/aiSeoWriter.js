@@ -119,7 +119,7 @@ function generateFallbackArticle({ topic, category = 'Mẹo học', tone = 'Rõ 
 
 Trong học tập và công việc văn phòng, việc nắm chắc **${cleanTopic}** giúp bạn làm việc nhanh hơn và hạn chế sai sót khi xử lý dữ liệu hoặc văn bản.
 
-Bài viết này từ **DewSkill** hướng dẫn từng bước cách thực hiện để bạn dễ áp dụng ngay.
+Bài viết này từ **GiaSuTinHoc24h** hướng dẫn từng bước cách thực hiện để bạn dễ áp dụng ngay.
 
 ---
 
@@ -160,23 +160,23 @@ Trước khi bắt đầu, hãy sắp xếp vùng dữ liệu gọn gàng, khôn
 ## 4. Những câu hỏi thường gặp (FAQ)
 
 ### Có thể tự học ${cleanTopic} tại nhà được không?
-Có. Bạn có thể tự học qua các bài giảng ngắn 3–5 phút kết hợp làm bài tập thực hành có chấm điểm trên nền tảng **DewSkill**.
+Có. Bạn có thể tự học qua các bài giảng ngắn 3–5 phút kết hợp làm bài tập thực hành có chấm điểm trên nền tảng **GiaSuTinHoc24h**.
 
 ### Người mới bắt đầu mất bao lâu để làm quen?
 Chỉ cần dành 15–20 phút mỗi ngày trong khoảng 3–5 ngày, bạn có thể áp dụng thành thạo vào bài tập và công việc.
 
 ---
 
-## Luyện tập thực hành ngay trên DewSkill
+## Luyện tập thực hành ngay trên GiaSuTinHoc24h
 
 Xem lý thuyết cần đi đôi với tự tay làm bài tập để nhớ lâu hơn.
 
-Bạn có thể truy cập **DewSkill** để:
+Bạn có thể truy cập **GiaSuTinHoc24h** để:
 * Học qua video ngắn 3–5 phút có câu hỏi dừng ngay trong bài.
 * Làm bài tập thực hành và xem chấm điểm, gợi ý sửa lỗi.
 * Tích lũy điểm XP và theo dõi tiến độ từng ngày.
 
-**[Bắt đầu học thử miễn phí trên DewSkill](/DANGNHAPMIENPHI)**
+**[Bắt đầu học thử miễn phí trên GiaSuTinHoc24h](/DANGNHAPMIENPHI)**
 `;
 
   const audit = auditSeo({ title, summary, content, keywords });
@@ -216,7 +216,7 @@ export async function generateSeoArticle({
 
   const prompt = `
 Bạn là Chuyên gia Chiến lược Nội dung SEO & Kỹ sư Tin học Văn phòng hàng đầu tại Việt Nam.
-Nhiệm vụ của bạn là viết một bài viết toàn diện, chuyên sâu, chuẩn SEO Google đạt điểm 100/100 để leo Top 1 Google cho nền tảng tự học tin học DewSkill (hệ thống tự học Word, Excel, PowerPoint, MOS, IC3 với bài tập thực hành tương tác, video 3 phút, AI chấm điểm, XP game hóa).
+Nhiệm vụ của bạn là viết một bài viết toàn diện, chuyên sâu, chuẩn SEO Google đạt điểm 100/100 để leo Top 1 Google cho nền tảng tự học tin học GiaSuTinHoc24h (hệ thống tự học Word, Excel, PowerPoint, MOS, IC3 với bài tập thực hành tương tác, video 3 phút, AI chấm điểm, XP game hóa).
 
 THÔNG TIN ĐẦU VÀO:
 - Chủ đề / Từ khóa chính: "${cleanTopic}"
@@ -238,7 +238,7 @@ TIÊU CHUẨN SEO BẮT BUỘC ĐỂ LÊN TOP GOOGLE:
    - Bảng tổng hợp so sánh hoặc bảng lỗi thường gặp và cách khắc phục nhanh.
    - Hộp lưu ý / mẹo hay (dùng blockquote > **Lưu ý:**, không dùng emoji).
    - Phần Câu hỏi thường gặp (FAQ) 2-3 câu hỏi để kích hoạt Google Featured Snippet (vị trí Top 0 Google).
-   - Lời kết và Kêu gọi hành động (Call To Action) tự nhiên, dẫn dắt độc giả trải nghiệm tự học và làm bài tập thực hành trên nền tảng DewSkill với đường dẫn /DANGNHAPMIENPHI.
+   - Lời kết và Kêu gọi hành động (Call To Action) tự nhiên, dẫn dắt độc giả trải nghiệm tự học và làm bài tập thực hành trên nền tảng GiaSuTinHoc24h với đường dẫn /DANGNHAPMIENPHI.
 
 ĐỊNH DẠNG TRẢ VỀ:
 Bắt buộc trả về đúng định dạng JSON hợp lệ (không chứa markdown backtick bọc quanh JSON) với các khóa sau:
@@ -256,7 +256,7 @@ Bắt buộc trả về đúng định dạng JSON hợp lệ (không chứa mar
     { "rule": "Cấu trúc H2, H3 mạch lạc chuẩn SEO", "status": "pass" },
     { "rule": "Phủ từ khóa LSI tự nhiên", "status": "pass" },
     { "rule": "Tích hợp bảng lỗi và FAQ Featured Snippet", "status": "pass" },
-    { "rule": "CTA chuyển đổi học thử miễn phí DewSkill", "status": "pass" }
+    { "rule": "CTA chuyển đổi học thử miễn phí GiaSuTinHoc24h", "status": "pass" }
   ]
 }
 `.trim();

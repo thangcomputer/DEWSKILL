@@ -300,7 +300,7 @@ export default function AiSeoWriterModal({ isOpen, onClose, onApply, onSaveDirec
               <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm space-y-1.5">
                 <div className="flex items-center gap-2 text-xs text-slate-500">
                   <Globe size={13} className="text-dew-600" />
-                  <span>dewskill.vn &gt; bai-viet &gt; {result.slug || 'bai-viet'}</span>
+                  <span>giasutinhoc24h.com &gt; bai-viet &gt; {result.slug || 'bai-viet'}</span>
                 </div>
                 <h5 className="text-base font-bold text-blue-700 hover:underline cursor-pointer">
                   {result.title}

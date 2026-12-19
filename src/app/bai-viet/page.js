@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata() {
   const site = await getSite();
-  const brand = site.brandName || 'DewSkill';
+  const brand = site.brandName || 'GiaSuTinHoc24h';
   return {
     title: `Thư viện Hướng dẫn Tin học Lớp 1–12, MOS, Văn phòng | ${brand}`,
     description:
@@ -50,7 +50,7 @@ export default async function ArticlesIndexPage({ searchParams }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={site.logoUrl || '/brand/logo.webp'}
-                alt={site.brandName || 'DewSkill'}
+                alt={site.brandName || 'GiaSuTinHoc24h'}
                 className="h-8 object-contain"
               />
             </Link>
@@ -71,7 +71,7 @@ export default async function ArticlesIndexPage({ searchParams }) {
         <div className="mx-auto mb-10 max-w-3xl text-center">
           <span className="dew-pill inline-flex items-center gap-2 px-3.5 py-1.5 text-[12.5px] font-semibold text-[#15803D]">
             <DewIcon name="BookOpen" weight="duotone" size={16} color="var(--dew-primary-600)" />
-            <span>Thư viện hướng dẫn &amp; lộ trình tự học DewSkill</span>
+            <span>Thư viện hướng dẫn &amp; lộ trình tự học GiaSuTinHoc24h</span>
           </span>
 
           <h1 className="mt-4 text-[30px] font-extrabold leading-[1.2] tracking-tight text-[#0F172A] sm:text-[38px]">
@@ -94,7 +94,7 @@ export default async function ArticlesIndexPage({ searchParams }) {
           <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
             <div className="text-center md:text-left">
               <h2 className="text-[22px] font-bold sm:text-[26px]">
-                Thực hành ngay bài học tương tác trên DewSkill
+                Thực hành ngay bài học tương tác trên GiaSuTinHoc24h
               </h2>
               <p className="mt-2 max-w-2xl text-[14.5px] text-emerald-50/95">
                 Kết hợp đọc hướng dẫn với xem video ngắn 3–5 phút và làm bài tập chấm điểm tự động để nhớ thao tác nhanh gấp đôi.

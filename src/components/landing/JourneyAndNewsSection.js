@@ -55,7 +55,7 @@ export function JourneyBlock({ site }) {
           QUY TRÌNH BẮT ĐẦU
         </p>
         <h2 className="heading-balance mt-2 text-[28px] font-bold leading-[1.22] tracking-[-0.015em] text-[#0F172A] sm:text-[32px] lg:text-[36px]">
-          {site?.journeyTitle || `Hành trình của bạn cùng ${site?.brandName || 'DewSkill'}`}
+          {site?.journeyTitle || `Hành trình của bạn cùng ${site?.brandName || 'GiaSuTinHoc24h'}`}
         </h2>
         <p className="mt-3 text-[15px] font-normal leading-[1.6] text-[#475569] sm:text-[16px]">
           {site?.journeySubtitle ||

@@ -12,10 +12,10 @@ export async function generateMetadata({ params }) {
   const site = await getSite();
 
   if (!poster) {
-    return { title: 'Không tìm thấy bài viết | DewSkill' };
+    return { title: 'Không tìm thấy bài viết | GiaSuTinHoc24h' };
   }
 
-  const title = `${poster.title} | ${site.brandName || 'DewSkill'}`;
+  const title = `${poster.title} | ${site.brandName || 'GiaSuTinHoc24h'}`;
   const description = poster.summary || `Bài viết hướng dẫn chuẩn SEO: ${poster.title}`;
   const image = poster.image || site.logoUrl || '/brand/logo.webp';
   const canonicalPath = `/bai-viet/${poster.slug || poster.id}`;
@@ -78,11 +78,11 @@ export default async function ArticlePage({ params }) {
     dateModified: poster.updatedAt || poster.createdAt,
     author: {
       '@type': 'Organization',
-      name: `${site.brandName || 'DewSkill'} - Nền tảng tự học tin học`,
+      name: `${site.brandName || 'GiaSuTinHoc24h'} - Nền tảng tự học tin học`,
     },
     publisher: {
       '@type': 'Organization',
-      name: site.brandName || 'DewSkill',
+      name: site.brandName || 'GiaSuTinHoc24h',
       logo: {
         '@type': 'ImageObject',
         url: site.logoUrl || '/brand/logo.webp',
@@ -211,7 +211,7 @@ export default async function ArticlePage({ params }) {
             <div className="space-y-2 text-center md:text-left">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-bold text-dew-100">
                 <DewIcon name="Sparkle" weight="duotone" size={14} color="#FFFFFF" />
-                <span>Tự học thực hành mỗi ngày cùng DewSkill</span>
+                <span>Tự học thực hành mỗi ngày cùng GiaSuTinHoc24h</span>
               </span>
               <h3 className="text-xl font-black sm:text-2xl">
                 Luyện tin học mỗi ngày để làm việc nhanh hơn

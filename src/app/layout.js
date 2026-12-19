@@ -28,10 +28,10 @@ export async function generateMetadata() {
   const favicon = site.faviconUrl || '/brand/favicon.png';
   const v = site.updatedAt || '1';
   const faviconWithVersion = `${favicon}?v=${v}`;
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://dewskill.com').replace(/\/+$/, '');
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://giasutinhoc24h.com').replace(/\/+$/, '');
   return {
     metadataBase: new URL(siteUrl),
-    title: `${site.brandName || 'DewSkill'} | Học & Luyện thi Tin học cho Học sinh, Người đi làm & Học Online`,
+    title: `${site.brandName || 'GiaSuTinHoc24h'} | Học & Luyện thi Tin học cho Học sinh, Người đi làm & Học Online`,
     description:
       site.heroSubtitle ||
       'Nền tảng học và luyện thi Tin học trực tuyến: Lớp 1–12 chuẩn SGK Kết nối tri thức, Tin học văn phòng cho Người đi làm, luyện thi MOS, IC3 và chứng chỉ Quốc tế.',

@@ -16,7 +16,7 @@ const CLOSE_SESSION_TIMEOUT_MS = 1 * 60 * 1000; // 1 phút sau khi hỏi nếu v
 const INITIAL_MESSAGE = {
   id: 'init-1',
   sender: 'bot',
-  text: 'Chào bạn! Mình là Cố vấn học tập DewSkill. Bạn đang muốn tìm hiểu về học phí, cách học thử miễn phí hay lộ trình khóa học nào ạ?',
+  text: 'Chào bạn! Mình là Cố vấn học tập GiaSuTinHoc24h. Bạn đang muốn tìm hiểu về học phí, cách học thử miễn phí hay lộ trình khóa học nào ạ?',
   actionLink: null,
   actionLabel: null,
 };
@@ -181,7 +181,7 @@ export default function AiChatWidget({ lmsUrl }) {
   }
 
   return (
-    <aside aria-label="Cố vấn học tập AI DewSkill" className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50">
+    <aside aria-label="Cố vấn học tập AI GiaSuTinHoc24h" className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50">
       {/* Floating Launcher Button */}
       {!isOpen && (
         <button
@@ -217,7 +217,7 @@ export default function AiChatWidget({ lmsUrl }) {
                 <Mascot name="cam-xuc-hoc-bai" size={32} />
               </div>
               <div>
-                <p className="text-sm font-black leading-tight">Cố vấn học tập DewSkill</p>
+                <p className="text-sm font-black leading-tight">Cố vấn học tập GiaSuTinHoc24h</p>
                 <p className="flex items-center gap-1.5 text-[11px] font-bold text-dew-200">
                   <span className="h-2 w-2 rounded-full bg-emerald-400" /> Sẵn sàng giải đáp 24/7
                 </p>

@@ -83,7 +83,7 @@ export const FOOTER_PLATFORM_LINKS = [
     badge: 'Free',
   },
   {
-    label: 'Đăng nhập DewSkill',
+    label: 'Đăng nhập GiaSuTinHoc24h',
     kind: 'lms',
     key: 'login',
   },

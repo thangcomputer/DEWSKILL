@@ -67,7 +67,7 @@ export function verifyTotpToken(secret, token, window = 1) {
 }
 
 /** Tạo URI định dạng otpauth chuẩn để quét QR code */
-export function getTotpUri(secret, accountName = 'admin', issuer = 'DewSkill') {
-  const cleanIssuer = String(issuer || 'DewSkill').replace(/:/g, ' ').trim() || 'DewSkill';
+export function getTotpUri(secret, accountName = 'admin', issuer = 'GiaSuTinHoc24h') {
+  const cleanIssuer = String(issuer || 'GiaSuTinHoc24h').replace(/:/g, ' ').trim() || 'GiaSuTinHoc24h';
   return `otpauth://totp/${encodeURIComponent(cleanIssuer)}:${encodeURIComponent(accountName)}?secret=${secret}&issuer=${encodeURIComponent(cleanIssuer)}&algorithm=SHA1&digits=6&period=30`;
 }

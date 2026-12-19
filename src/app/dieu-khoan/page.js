@@ -5,11 +5,11 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata() {
   const site = await getSite();
-  const brand = site.brandName || 'DewSkill';
+  const brand = site.brandName || 'GiaSuTinHoc24h';
   return {
     title: `Điều khoản sử dụng | ${brand} · Thắng Tin Học`,
     description:
-      'Điều khoản sử dụng nền tảng học & luyện thi Tin học DewSkill trên Web App LMS và Ứng dụng di động Thắng Tin Học (iOS & Android).',
+      'Điều khoản sử dụng nền tảng học & luyện thi Tin học GiaSuTinHoc24h trên Web App LMS và Ứng dụng di động Thắng Tin Học (iOS & Android).',
     alternates: {
       canonical: '/dieu-khoan',
     },

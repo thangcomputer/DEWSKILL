@@ -9,7 +9,7 @@ export const GET = adminRoute(async (request) => {
 
   if (action === 'setup') {
     const secret = generateTotpSecret();
-    const uri = getTotpUri(secret, 'admin', site.brandName || 'DewSkill');
+    const uri = getTotpUri(secret, 'admin', site.brandName || 'GiaSuTinHoc24h');
     const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(uri)}`;
     return ok({
       data: {

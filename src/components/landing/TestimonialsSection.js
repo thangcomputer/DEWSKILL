@@ -55,7 +55,7 @@ export default function TestimonialsSection() {
             <h2 className="mt-4 font-display heading-balance text-3xl font-extrabold leading-[1.2] tracking-[-0.025em] text-slate-900 md:text-4xl">
               Học viên và phụ huynh nói gì về{' '}
               <span className="relative inline-block text-[#16A34A]">
-                DewSkill
+                GiaSuTinHoc24h
                 <svg
                   viewBox="0 0 180 14"
                   fill="none"

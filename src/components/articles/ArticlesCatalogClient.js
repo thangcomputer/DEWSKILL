@@ -77,7 +77,7 @@ export default function ArticlesCatalogClient({ articles = [], initialCategory =
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Tìm hướng dẫn Lớp 1–12, MOS Excel, XLOOKUP, IC3..."
-              aria-label="Tìm kiếm bài viết hướng dẫn DewSkill"
+              aria-label="Tìm kiếm bài viết hướng dẫn GiaSuTinHoc24h"
               className="dew-input w-full py-3 pl-11 pr-4 text-[14px] text-[#0F172A] placeholder:text-[#64748B] outline-none"
             />
           </div>

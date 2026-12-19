@@ -104,7 +104,7 @@ export default function FreeTrialCtaSection({ site, lmsUrl }) {
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img
                   src={site.ctaMascotImage}
-                  alt="Linh vật DewSkill học thử miễn phí"
+                  alt="Linh vật GiaSuTinHoc24h học thử miễn phí"
                   className="h-36 w-36 object-contain"
                 />
               ) : (
@@ -126,7 +126,7 @@ export default function FreeTrialCtaSection({ site, lmsUrl }) {
                 QUY TRÌNH BẮT ĐẦU
               </p>
               <h3 className="font-display heading-balance mt-1 text-[20px] font-bold tracking-tight text-white sm:text-[22px]">
-                {site?.journeyTitle || 'Hành trình 4 bước cùng DewSkill'}
+                {site?.journeyTitle || 'Hành trình 4 bước cùng GiaSuTinHoc24h'}
               </h3>
             </div>
             <p className="max-w-md text-[13.5px] text-slate-400">

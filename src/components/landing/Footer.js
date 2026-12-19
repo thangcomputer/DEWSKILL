@@ -76,21 +76,21 @@ export default function Footer({ site }) {
             <Link
               href="/"
               onClick={scrollToTop}
-              aria-label={`Về đầu trang ${site?.brandName || 'DewSkill'}`}
+              aria-label={`Về đầu trang ${site?.brandName || 'GiaSuTinHoc24h'}`}
               title="Bấm để cuộn mượt về đầu trang"
               className="group inline-flex self-start items-center transition-transform duration-200 active:scale-95 cursor-pointer"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={site?.logoUrl || '/brand/logo.webp'}
-                alt={site?.brandName || 'DewSkill'}
+                alt={site?.brandName || 'GiaSuTinHoc24h'}
                 className="h-11 max-h-12 w-auto object-contain sm:h-12"
               />
             </Link>
 
             <p className="max-w-sm text-[14px] font-normal leading-[1.6] text-slate-600">
               {site?.footerNote ||
-                'DewSkill là nền tảng tự học tin học qua bài giảng ngắn, bài tập thực hành và chấm điểm trực tiếp.'}
+                'GiaSuTinHoc24h là nền tảng tự học tin học qua bài giảng ngắn, bài tập thực hành và chấm điểm trực tiếp.'}
             </p>
 
             <div className="flex flex-col gap-2">
@@ -210,7 +210,7 @@ export default function Footer({ site }) {
                 href={site?.googlePlayUrl || 'https://play.google.com'}
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Tải ứng dụng DewSkill trên Google Play (Android)"
+                title="Tải ứng dụng GiaSuTinHoc24h trên Google Play (Android)"
                 className="inline-flex items-center justify-center gap-3 rounded-full bg-gradient-to-b from-slate-800 to-slate-950 px-5 py-3 text-sm font-bold text-white shadow-[0_10px_22px_-8px_rgba(15,23,42,0.45),inset_0_1px_1px_rgba(255,255,255,0.2)] transition-transform duration-150 hover:-translate-y-0.5"
               >
                 <GooglePlayIcon className="h-5 w-5 shrink-0" />
@@ -221,7 +221,7 @@ export default function Footer({ site }) {
                 href={site?.appStoreUrl || 'https://apps.apple.com'}
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Tải ứng dụng DewSkill trên App Store (iOS)"
+                title="Tải ứng dụng GiaSuTinHoc24h trên App Store (iOS)"
                 className="inline-flex items-center justify-center gap-3 rounded-full bg-gradient-to-b from-slate-800 to-slate-950 px-5 py-3 text-sm font-bold text-white shadow-[0_10px_22px_-8px_rgba(15,23,42,0.45),inset_0_1px_1px_rgba(255,255,255,0.2)] transition-transform duration-150 hover:-translate-y-0.5"
               >
                 <AppleIcon className="h-5 w-5 shrink-0 text-white" />
@@ -234,7 +234,7 @@ export default function Footer({ site }) {
         {/* Bottom Copyright & Legal Bar */}
         <div className="mx-auto mt-10 flex max-w-6xl flex-col items-center justify-between gap-3 border-t border-emerald-200/70 px-4 pt-6 pb-14 text-[13px] text-slate-500 sm:flex-row sm:px-6 sm:pb-0 lg:px-8">
           <span>
-            {site?.copyright || '© 2026 DewSkill. Bản quyền thuộc về Thắng Tin Học.'}
+            {site?.copyright || '© 2026 GiaSuTinHoc24h. Bản quyền thuộc về Thắng Tin Học.'}
           </span>
 
           <div className="flex flex-wrap items-center justify-center gap-4">

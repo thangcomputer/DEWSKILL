@@ -5,8 +5,8 @@ import { lmsLink } from '@/lib/lms';
 import { scrollToSection } from '@/lib/programsData';
 
 const LEGACY_HERO_TITLES = [
-  'Học tin học như chơi game, tự tin thành thạo cùng DewSkill',
-  'Thành thạo Tin học từ nền tảng đến chứng chỉ cùng DewSkill',
+  'Học tin học như chơi game, tự tin thành thạo cùng GiaSuTinHoc24h',
+  'Thành thạo Tin học từ nền tảng đến chứng chỉ cùng GiaSuTinHoc24h',
 ];
 
 const LEGACY_HERO_SUBTITLES = [
@@ -197,7 +197,7 @@ export default function Hero({ site }) {
               <button
                 type="button"
                 onClick={() => scrollToSection('trai-nghiem')}
-                aria-label="Khám phá lộ trình 4 chặng tương tác trên DewSkill"
+                aria-label="Khám phá lộ trình 4 chặng tương tác trên GiaSuTinHoc24h"
                 className="group absolute right-[5%] sm:right-[14%] top-[64px] sm:top-[68px] z-10 w-[235px] sm:w-[275px] rotate-[6deg] rounded-[28px] bg-gradient-to-br from-slate-600 via-slate-700 to-slate-800 p-[7px] text-left shadow-[0_28px_56px_-14px_rgba(15,23,42,0.34)] transition-transform duration-300 hover:rotate-[4deg] hover:-translate-y-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
               >
                 <div className="relative overflow-hidden rounded-[22px] bg-gradient-to-b from-[#FFFFFF] via-[#F8FBFF] to-[#EEF5FF] px-4 py-4 sm:px-5 sm:py-5">
@@ -281,7 +281,7 @@ export default function Hero({ site }) {
               <div className="pointer-events-none absolute -left-2 sm:left-2 bottom-2 sm:bottom-0 z-20 w-[160px] sm:w-[215px]">
                 <img
                   src="/mascot/cam-xuc-vui.gif"
-                  alt="Mascot DewSkill vui vẻ đồng hành học tin học"
+                  alt="Mascot GiaSuTinHoc24h vui vẻ đồng hành học tin học"
                   width={240}
                   height={240}
                   className="h-auto w-full object-contain drop-shadow-[0_18px_28px_rgba(21,128,61,0.24)]"

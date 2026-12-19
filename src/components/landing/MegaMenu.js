@@ -64,7 +64,7 @@ export default function MegaMenu({
     <div
       id="dewskill-mega-menu"
       role="region"
-      aria-label={data.eyebrow || 'Danh mục chương trình DewSkill'}
+      aria-label={data.eyebrow || 'Danh mục chương trình GiaSuTinHoc24h'}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       className="hidden lg:block absolute left-1/2 -translate-x-1/2 top-[calc(100%+10px)] z-50 w-[calc(100vw-2rem)] max-w-6xl before:content-[''] before:absolute before:-top-3.5 before:inset-x-0 before:h-3.5"
@@ -244,7 +244,7 @@ export default function MegaMenu({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={mascotSrc}
-                    alt={data.featuredTitle || 'DewSkill Mascot'}
+                    alt={data.featuredTitle || 'GiaSuTinHoc24h Mascot'}
                     width={44}
                     height={44}
                     className="h-11 w-11 shrink-0 object-contain drop-shadow-sm"
@@ -285,7 +285,7 @@ export default function MegaMenu({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={mascotSrc}
-                  alt={data.featuredTitle || 'DewSkill Mascot'}
+                  alt={data.featuredTitle || 'GiaSuTinHoc24h Mascot'}
                   width={112}
                   height={112}
                   className="mx-auto h-28 w-28 object-contain drop-shadow-md"

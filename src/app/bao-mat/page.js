@@ -5,11 +5,11 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata() {
   const site = await getSite();
-  const brand = site.brandName || 'DewSkill';
+  const brand = site.brandName || 'GiaSuTinHoc24h';
   return {
     title: `Chính sách bảo mật | ${brand} · Thắng Tin Học`,
     description:
-      'Chính sách bảo mật và quyền riêng tư dữ liệu học viên, quyền truy cập ứng dụng di động (Micro, Camera, Face ID, Thông báo) của DewSkill / Thắng Tin Học.',
+      'Chính sách bảo mật và quyền riêng tư dữ liệu học viên, quyền truy cập ứng dụng di động (Micro, Camera, Face ID, Thông báo) của GiaSuTinHoc24h / Thắng Tin Học.',
     alternates: {
       canonical: '/bao-mat',
     },

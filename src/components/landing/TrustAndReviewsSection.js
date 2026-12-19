@@ -100,7 +100,7 @@ export default function TrustAndReviewsSection() {
                 PHẢN HỒI THỰC TẾ
               </p>
               <h2 className="font-display heading-balance mt-2 text-[26px] font-bold leading-[1.22] tracking-[-0.02em] text-[#0A0F1C] sm:text-[32px]">
-                Học viên và phụ huynh nói gì về DewSkill
+                Học viên và phụ huynh nói gì về GiaSuTinHoc24h
               </h2>
             </div>
 

@@ -31,7 +31,7 @@ const MENU_ICONS = {
   cert: 'Exam',
 };
 
-export function BrandMark({ name = 'DewSkill', logoUrl }) {
+export function BrandMark({ name = 'GiaSuTinHoc24h', logoUrl }) {
   const logo = logoUrl || '/brand/logo.webp';
   return (
     <span className="inline-flex items-center py-0.5">
@@ -259,16 +259,16 @@ export default function Header({ site }) {
             <Link
               href="/"
               onClick={handleLogoClick}
-              aria-label={site?.brandName || 'DewSkill'}
-              title="Về đầu trang DewSkill"
+              aria-label={site?.brandName || 'GiaSuTinHoc24h'}
+              title="Về đầu trang GiaSuTinHoc24h"
               className="group inline-flex items-center pl-0.5 sm:pl-1 transition-transform duration-200 active:scale-95 cursor-pointer"
             >
-              <BrandMark name={site?.brandName || 'DewSkill'} logoUrl={site?.logoUrl} />
+              <BrandMark name={site?.brandName || 'GiaSuTinHoc24h'} logoUrl={site?.logoUrl} />
             </Link>
           </div>
 
           {/* Center Desktop Navigation matching floating pill header reference */}
-          <nav className="hidden min-w-0 items-center gap-0.5 lg:flex xl:gap-1" aria-label="Menu chương trình đào tạo DewSkill">
+          <nav className="hidden min-w-0 items-center gap-0.5 lg:flex xl:gap-1" aria-label="Menu chương trình đào tạo GiaSuTinHoc24h">
             {NAV_MENUS.map((item) => {
               const isOpen = openMega === item.key;
               const isCurrent = activeSection === item.sectionId;
@@ -379,7 +379,7 @@ export default function Header({ site }) {
       >
         <div className="flex items-center justify-between border-b border-dew-100 px-4 py-3">
           <Link href="/" onClick={handleLogoClick} className="flex items-center">
-            <BrandMark name={site?.brandName || 'DewSkill'} logoUrl={site?.logoUrl} />
+            <BrandMark name={site?.brandName || 'GiaSuTinHoc24h'} logoUrl={site?.logoUrl} />
           </Link>
           <button
             type="button"
@@ -590,7 +590,7 @@ export default function Header({ site }) {
             onClick={() => setDrawerOpen(false)}
             className="btn-ghost w-full !py-2.5 text-sm text-center inline-flex items-center justify-center gap-2 whitespace-nowrap"
           >
-            Đăng nhập tự học DewSkill
+            Đăng nhập tự học GiaSuTinHoc24h
           </a>
           <a
             href={lmsLink(site?.lmsUrl, 'courseLogin')}

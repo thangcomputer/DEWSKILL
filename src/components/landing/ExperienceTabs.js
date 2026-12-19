@@ -26,7 +26,7 @@ export default function ExperienceTabs({ tabs, activeTab, onChange }) {
   return (
     <div
       role="tablist"
-      aria-label="Chọn trải nghiệm học tập trên DewSkill"
+      aria-label="Chọn trải nghiệm học tập trên GiaSuTinHoc24h"
       className="mt-6 inline-flex max-w-full flex-wrap sm:flex-nowrap items-center justify-center gap-1 rounded-3xl sm:rounded-full border border-white/95 bg-white/80 p-1.5 backdrop-blur-md shadow-[0_10px_28px_-8px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.95)]"
     >
       {tabs.map((tab) => {

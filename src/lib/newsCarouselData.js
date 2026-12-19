@@ -23,7 +23,7 @@ export const DEFAULT_NEWS_ARTICLES = [
     topicPill: 'Kỹ năng & Thông tin',
     title: 'Chấm điểm tự động và gợi ý sửa bài ngay sau khi nộp',
     summary:
-      'Hệ thống chấm điểm tự động và gợi ý từng bước tại DewSkill. Xem kết quả ngay sau khi nộp.',
+      'Hệ thống chấm điểm tự động và gợi ý từng bước tại GiaSuTinHoc24h. Xem kết quả ngay sau khi nộp.',
     themeKey: 'grading-bulb',
     mascotSrc: '/mascot/hoan-thanh-checklish.gif',
     image: '',
@@ -35,7 +35,7 @@ export const DEFAULT_NEWS_ARTICLES = [
     topicPill: 'Kỹ năng & Thông tin',
     title: 'Video ngắn có câu hỏi trong bài: Học 5 phút, nhớ bài ngay',
     summary:
-      'Thay cho bài giảng dài khó tập trung, bài học tại DewSkill là video ngắn 3–5 phút.',
+      'Thay cho bài giảng dài khó tập trung, bài học tại GiaSuTinHoc24h là video ngắn 3–5 phút.',
     themeKey: 'video-timer',
     mascotSrc: '/mascot/nang-dong.gif',
     image: '',

@@ -57,7 +57,7 @@ export const FALLBACK_POSTERS = [
     slug: '',
     link: '/DANGNHAPMIENPHI',
     category: 'Ưu đãi',
-    title: 'Bắt đầu tự học tin học miễn phí cùng DewSkill',
+    title: 'Bắt đầu tự học tin học miễn phí cùng GiaSuTinHoc24h',
     summary:
       'Tạo tài khoản nhanh, mở khóa chặng đầu tiên và luyện tập mỗi ngày.',
     pinned: true,

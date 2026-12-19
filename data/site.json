@@ -1,9 +1,9 @@
 {
-  "lmsUrl": "http://localhost:5173",
-  "brandName": "DewSkill",
+  "lmsUrl": "https://dashboard.giasutinhoc24h.com",
+  "brandName": "GiaSuTinHoc24h",
   "logoUrl": "/api/uploads/1794203736795-795566a1.webp",
   "faviconUrl": "/api/uploads/1794208116957-0163f0e6.webp",
-  "copyright": "© 2026 DewSkill. Bản quyền thuộc về Thắng Tin Học.",
+  "copyright": "© 2026 GiaSuTinHoc24h. Bản quyền thuộc về Thắng Tin Học.",
   "hotline": "0984 623 486",
   "zaloUrl": "https://zalo.me/0984623486",
   "facebookUrl": "https://facebook.com/thaythangdaytinhoc",
@@ -11,13 +11,13 @@
   "tiktokUrl": "https://tiktok.com/@thaythangdaytinhoc",
   "appStoreUrl": "https://apps.apple.com",
   "googlePlayUrl": "https://play.google.com",
-  "heroTitle": "Học tin học như chơi game, tự tin thành thạo cùng DewSkill",
+  "heroTitle": "Học tin học như chơi game, tự tin thành thạo cùng GiaSuTinHoc24h",
   "heroSubtitle": "Lộ trình rõ ràng theo từng lớp, video ngắn dễ hiểu và bài tập chấm điểm trực tiếp trên máy tính hoặc điện thoại.",
   "heroBadge": "Tự học tin học có lộ trình",
   "heroCtaPrimary": "Vào luyện tập ngay",
   "heroCtaSecondary": "Xem giao diện thực tế",
   "heroMascotImage": "",
-  "footerNote": "DewSkill là nền tảng tự học tin học qua bài giảng ngắn, bài tập thực hành và chấm điểm trực tiếp.",
+  "footerNote": "GiaSuTinHoc24h là nền tảng tự học tin học qua bài giảng ngắn, bài tập thực hành và chấm điểm trực tiếp.",
   "showcaseTitle": "Học tin học như chơi game, tiến bộ thấy rõ từng ngày",
   "showcaseSubtitle": "Giao diện thực tế trên nền tảng: chặng học rõ ràng, bài giảng video ngắn và chấm điểm tự động.",
   "showcaseTabs": [
@@ -136,7 +136,7 @@
       "iconUrl": ""
     }
   ],
-  "journeyTitle": "Hành trình của bạn cùng Dewskill",
+  "journeyTitle": "Hành trình của bạn cùng GiaSuTinHoc24h",
   "journeySubtitle": "Lộ trình 4 bước đơn giản từ người mới bắt đầu đến thành thạo tin học văn phòng.",
   "journeySteps": [
     {
@@ -195,5 +195,5 @@
   "facebookAppSecret": "",
   "adminTotpSecret": "",
   "adminTotpEnabled": false,
-  "updatedAt": 1794299278513
+  "updatedAt": 1797680969538
 }

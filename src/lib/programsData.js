@@ -95,9 +95,9 @@ export const MEGA_MENUS = {
         accent: 'emerald',
         items: [
           {
-            label: 'Lớp 1 – 2: Khởi động DewSkill',
+            label: 'Lớp 1 – 2: Khởi động GiaSuTinHoc24h',
             grade: 'Lớp 1 – 2',
-            program: 'Khởi động DewSkill',
+            program: 'Khởi động GiaSuTinHoc24h',
             pill: 'Làm quen',
             tags: [{ text: 'Làm quen', tone: 'mint' }],
             iconKey: 'monitor-smile',
@@ -674,11 +674,11 @@ export const MEGA_MENUS = {
             action: { type: 'lead', need: LEAD_NEEDS[6], note: 'Kèm 1-1 Người đi làm ca tối' },
           },
           {
-            label: 'Học tự chủ qua video + DewSkill AI 24/7',
+            label: 'Học tự chủ qua video + GiaSuTinHoc24h AI 24/7',
             grade: 'Tự học + AI 24/7',
             program: 'Sửa lỗi hàm và gợi ý công thức nhanh chóng',
-            pill: 'DewSkill AI',
-            tags: [{ text: 'DewSkill AI', tone: 'purple' }],
+            pill: 'GiaSuTinHoc24h AI',
+            tags: [{ text: 'GiaSuTinHoc24h AI', tone: 'purple' }],
             iconKey: 'monitor-smile',
             guideSlug: 'hoc-tin-hoc-van-phong-kem-1-1-ca-toi-ai-24-7',
             action: { type: 'lms', key: 'start', params: { track: 'office-worker' } },
@@ -856,7 +856,7 @@ export const HERO_AUDIENCES = [
     highlights: [
       'Đủ 12 khối lớp (Lớp 1–2 Khởi động, Lớp 3–12 chuẩn KNTT)',
       'Lớp 11–12 tách rõ Khoa học máy tính (CS) & Tin học ứng dụng (ICT)',
-      'Trợ giảng DewSkill AI giải thích phù hợp từng độ tuổi',
+      'Trợ giảng GiaSuTinHoc24h AI giải thích phù hợp từng độ tuổi',
     ],
     ctaLabel: 'Chọn khối lớp 1–12',
     sectionId: 'lop-1-12',
@@ -901,7 +901,7 @@ export const HERO_AUDIENCES = [
     highlights: [
       'Thực hành XLOOKUP, SUMIFS, PivotTable và Dashboard trên file thật',
       'Linh hoạt tự học video hoặc Kèm 1-1 ca tối / cuối tuần',
-      'DewSkill AI hỗ trợ sửa lỗi công thức & gợi ý hàm 24/7',
+      'GiaSuTinHoc24h AI hỗ trợ sửa lỗi công thức & gợi ý hàm 24/7',
     ],
     ctaLabel: 'Xem khóa Người đi làm',
     sectionId: 'nguoi-di-lam',
@@ -920,7 +920,7 @@ export const K12_GRADES = {
     {
       id: 'lop-1-2',
       grade: 'Lớp 1 – 2',
-      badge: 'Khởi động DewSkill',
+      badge: 'Khởi động GiaSuTinHoc24h',
       badgeTone: 'emerald',
       duration: '10 phút/bài',
       desc: 'Làm quen máy tính an toàn, thao tác chuột, bàn phím, vẽ Paint & tư duy khối Scratch Jr.',
@@ -1086,7 +1086,7 @@ export const MOS_PILLARS = [
     tone: 'sky',
     featured: false,
     title: 'Khóa học MOS bài bản từ mất gốc',
-    desc: 'Video bài giảng ngắn 3–5 phút từng thao tác, bài tập tải về thực hành song song và trợ giảng DewSkill AI giải đáp 24/7.',
+    desc: 'Video bài giảng ngắn 3–5 phút từng thao tác, bài tập tải về thực hành song song và trợ giảng GiaSuTinHoc24h AI giải đáp 24/7.',
     points: [
       'Hướng dẫn chi tiết chuẩn giao diện Microsoft Office 2019 / 365',
       'Video có câu hỏi dừng bài, nắm chắc từng kỹ năng trước khi sang bài mới',
@@ -1160,7 +1160,7 @@ export const AUDIENCE_TRACKS = [
       { title: 'Excel Báo cáo & Kế toán', detail: 'XLOOKUP, VLOOKUP, SUMIFS, PivotTable & Dashboard báo cáo tự động.' },
       { title: 'Word Chuẩn Nghị định 30', detail: 'Soạn công văn, hợp đồng, quyết định & trộn thư Mail Merge hàng loạt.' },
       { title: 'Kèm 1-1 Ca tối linh hoạt', detail: 'Giảng viên hướng dẫn trực tiếp trên chính file công việc của bạn.' },
-      { title: 'AI Văn phòng 24/7', detail: 'DewSkill AI hỗ trợ sửa lỗi công thức, tối ưu bảng tính và viết hàm nhanh chóng.' },
+      { title: 'AI Văn phòng 24/7', detail: 'GiaSuTinHoc24h AI hỗ trợ sửa lỗi công thức, tối ưu bảng tính và viết hàm nhanh chóng.' },
     ],
     lmsTrack: 'office-worker',
     leadNeed: LEAD_NEEDS[4],

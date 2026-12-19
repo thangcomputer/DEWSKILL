@@ -9,7 +9,7 @@ export async function generateMetadata() {
   const v = site.updatedAt || '1';
   const faviconWithVersion = `${favicon}?v=${v}`;
   return {
-    title: `Quản trị ${site.brandName || 'DewSkill'}`,
+    title: `Quản trị ${site.brandName || 'GiaSuTinHoc24h'}`,
     robots: { index: false, follow: false },
     icons: {
       icon: [

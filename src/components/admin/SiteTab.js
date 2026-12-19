@@ -325,7 +325,7 @@ export default function SiteTab() {
                   className="h-6 w-6 object-contain"
                 />
                 <span className="text-xs font-bold text-slate-100 max-w-[150px] truncate">
-                  {form.brandName || 'DewSkill'} | Tự học tin ho...
+                  {form.brandName || 'GiaSuTinHoc24h'} | Tự học tin ho...
                 </span>
                 <X size={12} className="text-slate-400" />
               </div>
@@ -364,7 +364,7 @@ export default function SiteTab() {
             <input
               className="field"
               value={form.brandName || ''}
-              placeholder="DewSkill"
+              placeholder="GiaSuTinHoc24h"
               onChange={(e) => setForm({ ...form, brandName: e.target.value })}
             />
           </label>
@@ -374,7 +374,7 @@ export default function SiteTab() {
             <input
               className="field"
               value={form.copyright || ''}
-              placeholder="© 2026 DewSkill. Bản quyền thuộc về DewSkill."
+              placeholder="© 2026 GiaSuTinHoc24h. Bản quyền thuộc về GiaSuTinHoc24h."
               onChange={(e) => setForm({ ...form, copyright: e.target.value })}
             />
           </label>
@@ -992,7 +992,7 @@ export default function SiteTab() {
               <input
                 className="field text-xs py-1.5"
                 value={form.journeyTitle || ''}
-                placeholder="Hành trình của bạn cùng DewSkill"
+                placeholder="Hành trình của bạn cùng GiaSuTinHoc24h"
                 onChange={(e) => setForm({ ...form, journeyTitle: e.target.value })}
               />
             </label>
@@ -1297,7 +1297,7 @@ export default function SiteTab() {
           <input
             className="field"
             value={form.lmsUrl || ''}
-            placeholder="http://localhost:5173 hoặc https://lms.dewskill.vn"
+            placeholder="http://localhost:5173 hoặc https://lms.giasutinhoc24h.com"
             onChange={(e) => setForm({ ...form, lmsUrl: e.target.value })}
           />
         </label>
@@ -1329,7 +1329,7 @@ export default function SiteTab() {
               <input
                 className="field"
                 value={form.heroTitle || ''}
-                placeholder="Học tin học như chơi game cùng DewSkill"
+                placeholder="Học tin học như chơi game cùng GiaSuTinHoc24h"
                 onChange={(e) => setForm({ ...form, heroTitle: e.target.value })}
               />
             </label>
@@ -1438,7 +1438,7 @@ export default function SiteTab() {
             <textarea
               className="field min-h-[70px]"
               value={form.footerNote || ''}
-              placeholder="DewSkill là nền tảng tự học tin học thế hệ mới..."
+              placeholder="GiaSuTinHoc24h là nền tảng tự học tin học thế hệ mới..."
               onChange={(e) => setForm({ ...form, footerNote: e.target.value })}
             />
           </label>

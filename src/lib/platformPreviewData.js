@@ -57,7 +57,7 @@ export const PLATFORM_PREVIEW_TABS = [
     ],
     ctaNote: 'Học thử 100% miễn phí không cần thẻ tín dụng',
     browserLabel: 'Bài thực hành: Sửa công thức Excel',
-    lessonTag: 'DewSkill AI:',
+    lessonTag: 'GiaSuTinHoc24h AI:',
     lessonTitle: 'Chấm điểm và gợi ý sửa bài',
     statusBadge: 'Chấm tự động',
     promptText:

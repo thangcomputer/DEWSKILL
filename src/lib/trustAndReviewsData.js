@@ -6,7 +6,7 @@ export const INSTRUCTOR_PROFILE = {
   name: 'Thầy Thắng — Sáng lập & Giảng viên chính',
   role: 'Giảng viên Tin học Văn phòng & Luyện thi MOS / IC3 / Phổ thông',
   summary:
-    'Hệ thống bài giảng và kho đề thực hành trên DewSkill được xây dựng trực tiếp từ kinh nghiệm giảng dạy thực tế cho học sinh, sinh viên và nhân sự văn phòng.',
+    'Hệ thống bài giảng và kho đề thực hành trên GiaSuTinHoc24h được xây dựng trực tiếp từ kinh nghiệm giảng dạy thực tế cho học sinh, sinh viên và nhân sự văn phòng.',
   credentials: [
     'Giáo trình bám sát SGK Kết nối tri thức (Lớp 1–12) và đề thi thực tế Certiport / IIG.',
     'Phương pháp chia nhỏ thao tác 3–5 phút: học xong áp dụng được ngay vào Word, Excel, PowerPoint.',

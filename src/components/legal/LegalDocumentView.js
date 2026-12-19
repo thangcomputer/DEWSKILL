@@ -41,7 +41,7 @@ export default function LegalDocumentView({ type = 'terms', site }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={site?.logoUrl || '/brand/logo.webp'}
-                alt={site?.brandName || 'DewSkill'}
+                alt={site?.brandName || 'GiaSuTinHoc24h'}
                 className="h-8 object-contain"
               />
             </Link>

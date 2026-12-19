@@ -11,7 +11,7 @@ export async function getAiKnowledge() {
     return JSON.parse(raw);
   } catch {
     return {
-      systemPrompt: 'Bạn là Cố vấn học tập AI chuyên nghiệp của nền tảng tự học tin học DewSkill...',
+      systemPrompt: 'Bạn là Cố vấn học tập AI chuyên nghiệp của nền tảng tự học tin học GiaSuTinHoc24h...',
       apiKey: '',
       provider: 'builtin',
       faqs: [],
@@ -256,7 +256,7 @@ YÊU CẦU:
 
   const contents = [
     { role: 'user', parts: [{ text: promptText }] },
-    { role: 'model', parts: [{ text: 'Chào bạn, mình là Cố vấn học tập DewSkill! Mình đã sẵn sàng hỗ trợ bạn.' }] },
+    { role: 'model', parts: [{ text: 'Chào bạn, mình là Cố vấn học tập GiaSuTinHoc24h! Mình đã sẵn sàng hỗ trợ bạn.' }] },
   ];
 
   // Thêm lịch sử hội thoại gần nhất
@@ -298,7 +298,7 @@ export async function askAiConsultant(userMessage, history = []) {
   const query = String(userMessage || '').trim();
   if (!query) {
     return {
-      text: 'Chào bạn! Mình có thể giúp gì cho bạn về các khóa tự học tin học tại DewSkill ạ?',
+      text: 'Chào bạn! Mình có thể giúp gì cho bạn về các khóa tự học tin học tại GiaSuTinHoc24h ạ?',
       suggestions: ['Học phí bao nhiêu?', 'Có được học thử không?', 'Cách đăng ký tài khoản?'],
     };
   }
@@ -358,7 +358,7 @@ ${aiData.customKnowledge || ''}
   if (/^(chào|hello|hi|alo|chao ban|ad ơi|cho mình hỏi)/i.test(query)) {
     const dynamicSuggestions = getRelevantSuggestions(null, aiData.faqs || [], history);
     return {
-      text: `Chào bạn! Mình là Cố vấn học tập DewSkill. Bạn đang quan tâm đến khóa tự học nào (Word, Excel, PowerPoint...), hay muốn biết về học phí và cách học thử miễn phí ạ?`,
+      text: `Chào bạn! Mình là Cố vấn học tập GiaSuTinHoc24h. Bạn đang quan tâm đến khóa tự học nào (Word, Excel, PowerPoint...), hay muốn biết về học phí và cách học thử miễn phí ạ?`,
       suggestions: dynamicSuggestions.length > 0 ? dynamicSuggestions : ['Có được học thử miễn phí không?', 'Học phí các khóa học như thế nào?'],
     };
   }
@@ -366,7 +366,7 @@ ${aiData.customKnowledge || ''}
   // Phản hồi mặc định khi câu hỏi chưa có trong tri thức
   const dynamicSuggestions = getRelevantSuggestions(null, aiData.faqs || [], history);
   return {
-    text: `Cảm ơn bạn đã hỏi! Về "${query}", bạn có thể trải nghiệm trực tiếp qua cổng học thử miễn phí của DewSkill hoặc để lại số điện thoại ở cuối trang để chuyên viên hỗ trợ chi tiết nhé!`,
+    text: `Cảm ơn bạn đã hỏi! Về "${query}", bạn có thể trải nghiệm trực tiếp qua cổng học thử miễn phí của GiaSuTinHoc24h hoặc để lại số điện thoại ở cuối trang để chuyên viên hỗ trợ chi tiết nhé!`,
     actionLink: lmsRegisterUrl,
     actionLabel: 'Vào học thử miễn phí',
     suggestions: dynamicSuggestions,

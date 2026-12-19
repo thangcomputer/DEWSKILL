@@ -1,4 +1,4 @@
-# DewSkill Landing Page
+# GiaSuTinHoc24h Landing Page
 
 Trang quảng bá **tự học tin học** (luyện tập hằng ngày, XP, chuỗi ngày, video có câu hỏi, chấm điểm tức thì).
 Đây là **project độc lập**, chạy tên miền riêng, không dùng chung mã nguồn hay database với LMS.

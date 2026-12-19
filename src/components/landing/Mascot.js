@@ -26,7 +26,7 @@ export default function Mascot({ name = 'cam-xuc-hoc-bai', size = 160, className
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={src}
-      alt={LABELS[name] || 'Linh vật giọt nước DewSkill'}
+      alt={LABELS[name] || 'Linh vật giọt nước GiaSuTinHoc24h'}
       width={size}
       height={size}
       className={className}

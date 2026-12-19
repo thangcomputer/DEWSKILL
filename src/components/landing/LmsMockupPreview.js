@@ -482,7 +482,7 @@ function AiTutorPreview({ completed, onEarnXp }) {
           <div className="flex flex-wrap items-center justify-between gap-1.5">
             <span className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#15803D]">
               <DewIcon name="Sparkle" weight="fill" size={14} className="text-amber-400" />
-              <span>Phản hồi từ DewSkill AI</span>
+              <span>Phản hồi từ GiaSuTinHoc24h AI</span>
             </span>
           </div>
           <p className="mt-1 text-[12px] font-medium leading-relaxed text-[#475569]">
@@ -553,7 +553,7 @@ export default function LmsMockupPreview({ tab, completed = false, onEarnXp }) {
         <div className="inline-flex items-center gap-2.5 rounded-2xl border border-white/95 bg-white/95 px-4 py-2.5 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.16),inset_0_1px_0_rgba(255,255,255,1)] backdrop-blur-md">
           <img
             src="/mascot/cam-xuc-vui.gif"
-            alt="Mascot DewSkill 3D"
+            alt="Mascot GiaSuTinHoc24h 3D"
             width={38}
             height={38}
             className="h-9 w-9 shrink-0 object-contain"
