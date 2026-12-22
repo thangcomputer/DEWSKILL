@@ -48,7 +48,7 @@ export default function MosStageCard({
       'dew-btn-primary inline-flex min-h-[44px] w-full items-center justify-center gap-2 px-5 py-2.5 text-[13.5px] font-bold text-white whitespace-nowrap';
   } else if (stage.ctaVariant === 'dark') {
     ctaClass =
-      'mos-btn-dark inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-slate-800 to-slate-950 px-5 py-2.5 text-[13.5px] font-bold text-white whitespace-nowrap';
+      'mos-btn-dark inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[13.5px] font-bold text-white whitespace-nowrap';
   }
 
   return (
@@ -61,7 +61,7 @@ export default function MosStageCard({
       <div
         aria-hidden="true"
         className="h-[4px] w-full shrink-0"
-        style={{ background: stage.accentGradient || stage.accentColor || '#10B981' }}
+        style={{ background: stage.accentGradient || stage.accentColor || '#ef4444' }}
       />
 
       <div className="flex flex-1 flex-col p-6">
@@ -82,7 +82,7 @@ export default function MosStageCard({
         </div>
 
         {/* Tiêu đề giai đoạn */}
-        <h3 className="mt-4 font-display text-[19.5px] font-extrabold leading-[1.3] tracking-tight text-slate-900">
+        <h3 className="mt-4 font-display text-[19.5px] font-extrabold leading-[1.3] tracking-tight text-[#374151]">
           {stage.title}
         </h3>
 

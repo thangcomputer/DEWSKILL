@@ -59,58 +59,29 @@ export default function PlatformExperienceSection({ lmsUrl }) {
   return (
     <section
       id="trai-nghiem"
-      className="preview-dewdrop-section preview-sky-bg relative scroll-mt-20 overflow-hidden py-10 lg:py-14"
+      className="warm-section-ivory relative scroll-mt-20 py-10 lg:py-12"
     >
       {/* Giữ anchor #tinh-nang cho điều hướng */}
       <span id="tinh-nang" className="sr-only scroll-mt-24" aria-hidden="true" />
 
-      {/* Trang trí mây & giọt sương trong suốt ở rìa */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <SoftCloudDecor className="absolute -right-10 top-14 w-64 sm:w-80 opacity-85" />
-        <SoftCloudDecor className="hidden lg:block absolute -left-16 bottom-12 w-56 opacity-65" />
-        <span className="hero-dew-bubble absolute left-6 top-16 h-6 w-6 opacity-80" />
-        <span className="hero-dew-bubble absolute right-[20%] top-6 h-10 w-10 sm:h-12 sm:w-12 opacity-65" />
-        <span className="hero-dew-bubble absolute -left-4 top-[36%] h-14 w-14 opacity-80" />
-        <span className="hero-dew-bubble hidden sm:block absolute -right-4 bottom-24 h-12 w-12 opacity-80" />
-        <span className="hero-dew-bubble absolute left-8 bottom-8 h-8 w-8 opacity-80" />
-        <span className="hero-dew-bubble hidden sm:block absolute right-10 bottom-10 h-10 w-10 opacity-85" />
-      </div>
-
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* 1. Header căn giữa */}
-        <div className="mx-auto max-w-4xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/95 bg-white/80 px-4 py-1.5 text-[13px] font-semibold text-slate-800 shadow-[0_6px_18px_-6px_rgba(15,23,42,0.12)] backdrop-blur-md">
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-4 py-1.5 text-[12.5px] font-bold text-stone-800 shadow-xs">
             <span
               aria-hidden="true"
-              className="h-2.5 w-2.5 rounded-full bg-gradient-to-br from-emerald-300 to-emerald-600 shadow-xs"
+              className="h-2 w-2 rounded-full bg-[#dc2626]"
             />
-            <span>Trải nghiệm học thực tế trên nền tảng</span>
+            <span>Trải nghiệm hệ thống học LMS song song</span>
           </div>
 
-          <h2 className="mt-4 font-display heading-balance text-3xl font-extrabold leading-[1.2] tracking-[-0.025em] text-slate-900 md:text-4xl">
-            Học tin học như chơi game,
-            <br className="hidden sm:block" />{' '}
-            <span className="relative inline-block text-[#16A34A]">
-              tiến bộ thấy rõ từng ngày
-              <svg
-                viewBox="0 0 280 14"
-                fill="none"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-1.5 left-0 h-3 w-full text-[#F59E0B]"
-              >
-                <path
-                  d="M3 10.5C86 3.2 192 2.2 277 8.5"
-                  stroke="currentColor"
-                  strokeWidth="4.5"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
+          <h2 className="mt-4 font-display heading-balance text-[28px] font-extrabold leading-[1.2] tracking-[-0.025em] text-[#374151] sm:text-4xl">
+            Dùng thử bài giảng tương tác,{' '}
+            <span className="text-[#dc2626]">chấm điểm ngay tại chỗ</span>
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-[15px] font-medium leading-[1.6] text-slate-700 sm:text-[16px]">
-            Giao diện thực tế trên nền tảng: chặng học rõ ràng, bài giảng video ngắn và chấm điểm tự động.
+          <p className="mx-auto mt-3 max-w-2xl text-[15px] font-medium leading-[1.6] text-stone-600 sm:text-[16px]">
+            Bấm trả lời thử câu hỏi dừng video hoặc sửa công thức Excel ngay bên dưới — không cần đăng nhập.
           </p>
         </div>
 
@@ -124,11 +95,11 @@ export default function PlatformExperienceSection({ lmsUrl }) {
             />
           </div>
 
-          {/* 3. Khung Showcase 2 cột */}
+          {/* 3. Khung Showcase 2 cá»™t */}
           <div
             id="platform-preview-panel"
             role="tabpanel"
-            className="dew-card mx-auto mt-8 grid max-w-6xl grid-cols-1 items-center gap-8 p-8 md:p-10 lg:grid-cols-12"
+            className="mx-auto mt-8 grid max-w-6xl grid-cols-1 items-center gap-8 rounded-[28px] border border-stone-200 bg-white p-6 shadow-[0_18px_44px_-20px_rgba(17,24,39,0.1)] md:p-10 lg:grid-cols-12"
           >
             {/* Cột Trái */}
             <div key={current.id} className="roadmap-stage-enter lg:col-span-5">
@@ -152,7 +123,7 @@ export default function PlatformExperienceSection({ lmsUrl }) {
                 </span>
               </div>
 
-              <h3 className="mt-4 font-display text-[24px] font-extrabold leading-[1.25] tracking-tight text-slate-900 sm:text-[26px]">
+              <h3 className="mt-4 font-display text-[24px] font-extrabold leading-[1.25] tracking-tight text-[#374151] sm:text-[26px]">
                 {current.title}
               </h3>
 

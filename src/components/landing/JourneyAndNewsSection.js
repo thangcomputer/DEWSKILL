@@ -51,10 +51,10 @@ export function JourneyBlock({ site }) {
       className="relative z-10 mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8"
     >
       <div className="reveal mx-auto max-w-3xl text-center">
-        <p className="text-[12px] font-semibold uppercase tracking-wider text-[#15803D]">
+        <p className="text-[12px] font-semibold uppercase tracking-wider text-[#b91c1c]">
           QUY TRÌNH BẮT ĐẦU
         </p>
-        <h2 className="heading-balance mt-2 text-[28px] font-bold leading-[1.22] tracking-[-0.015em] text-[#0F172A] sm:text-[32px] lg:text-[36px]">
+        <h2 className="heading-balance mt-2 text-[28px] font-bold leading-[1.22] tracking-[-0.015em] text-[#374151] sm:text-[32px] lg:text-[36px]">
           {site?.journeyTitle || `Hành trình của bạn cùng ${site?.brandName || 'GiaSuTinHoc24h'}`}
         </h2>
         <p className="mt-3 text-[15px] font-normal leading-[1.6] text-[#475569] sm:text-[16px]">
@@ -78,7 +78,7 @@ export function JourneyBlock({ site }) {
               </span>
             </div>
 
-            <h3 className="mt-4 text-[17.5px] font-bold leading-[1.35] tracking-tight text-[#0F172A]">
+            <h3 className="mt-4 text-[17.5px] font-bold leading-[1.35] tracking-tight text-[#374151]">
               {step.title}
             </h3>
             <p className="mt-2 text-[14px] font-normal leading-[1.6] text-[#475569]">
@@ -101,8 +101,8 @@ function NewsThumbVisual({ themeKey, mascotSrc, title }) {
             aria-hidden="true"
             className="flex h-16 w-16 -translate-x-10 translate-y-1 -rotate-6 items-center justify-center rounded-2xl border border-white/70 font-display text-3xl font-black text-white"
             style={{
-              background: 'linear-gradient(145deg, #4ADE80 0%, #16A34A 60%, #15803D 100%)',
-              boxShadow: '0 14px 24px -8px rgba(21, 128, 61, 0.45), inset 0 2px 4px rgba(255,255,255,0.6)',
+              background: 'linear-gradient(145deg, #f87171 0%, #dc2626 60%, #b91c1c 100%)',
+              boxShadow: '0 14px 24px -8px rgba(185, 28, 28, 0.45), inset 0 2px 4px rgba(255,255,255,0.6)',
             }}
           >
             X
@@ -152,7 +152,7 @@ function NewsThumbVisual({ themeKey, mascotSrc, title }) {
           </div>
           <div
             aria-hidden="true"
-            className="flex h-14 w-14 translate-x-12 -translate-y-2 rotate-6 flex-col items-center justify-center rounded-full border-[3px] border-indigo-400/75 bg-white/95 text-slate-900 shadow-lg"
+            className="flex h-14 w-14 translate-x-12 -translate-y-2 rotate-6 flex-col items-center justify-center rounded-full border-[3px] border-indigo-400/75 bg-white/95 text-[#374151] shadow-lg"
           >
             <span className="font-display text-[15px] font-black leading-none">5</span>
             <span className="text-[9.5px] font-bold text-slate-600">min</span>
@@ -167,6 +167,8 @@ function NewsThumbVisual({ themeKey, mascotSrc, title }) {
         alt={title}
         width={104}
         height={104}
+        loading="lazy"
+        decoding="async"
         className="relative z-10 h-24 w-24 sm:h-28 sm:w-28 object-contain drop-shadow-[0_14px_20px_rgba(15,23,42,0.18)] transition-transform duration-300 group-hover:scale-105"
       />
     </div>
@@ -192,6 +194,8 @@ function NewsCard({ poster, idx, lmsUrl }) {
           <img
             src={poster.image}
             alt={poster.title}
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
         ) : (
@@ -204,7 +208,7 @@ function NewsCard({ poster, idx, lmsUrl }) {
 
         {/* Góc trên trái: pill phân loại */}
         <span className="absolute left-3.5 top-3.5 z-20 rounded-full border border-white bg-white/95 px-3 py-1 text-[11.5px] font-bold text-slate-800 shadow-xs backdrop-blur-sm">
-          {poster.category || 'Tin mới'}
+          {poster.category || 'Tin má»›i'}
         </span>
 
         {/* Góc trên phải: badge sao tròn vàng */}
@@ -221,9 +225,9 @@ function NewsCard({ poster, idx, lmsUrl }) {
         </span>
       </div>
 
-      {/* Nội dung */}
+      {/* Ná»™i dung */}
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="line-clamp-2 font-display text-[17px] font-bold leading-[1.35] text-slate-900 transition-colors group-hover:text-[#16A34A]">
+        <h3 className="line-clamp-2 font-display text-[17px] font-bold leading-[1.35] text-[#374151] transition-colors group-hover:text-[#dc2626]">
           {poster.title}
         </h3>
         {poster.summary ? (
@@ -232,7 +236,7 @@ function NewsCard({ poster, idx, lmsUrl }) {
           </p>
         ) : null}
 
-        <div className="mt-auto flex items-center justify-between pt-4 text-[13.5px] font-semibold text-[#16A34A]">
+        <div className="mt-auto flex items-center justify-between pt-4 text-[13.5px] font-semibold text-[#dc2626]">
           <span>Xem hướng dẫn chi tiết</span>
           <DewIcon
             name="ArrowRight"
@@ -340,10 +344,10 @@ export function NewsCarouselBlock({ posters = [], lmsUrl }) {
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* 1. Header căn giữa */}
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="font-display heading-balance text-3xl font-extrabold leading-[1.2] tracking-[-0.025em] text-slate-900 md:text-4xl">
+          <h2 className="font-display heading-balance text-3xl font-extrabold leading-[1.2] tracking-[-0.025em] text-[#374151] md:text-4xl">
             Poster và{' '}
-            <span className="relative inline-block text-[#16A34A]">
-              tin mới
+            <span className="relative inline-block text-[#dc2626]">
+              tin má»›i
               <svg
                 viewBox="0 0 150 14"
                 fill="none"
@@ -384,7 +388,7 @@ export function NewsCarouselBlock({ posters = [], lmsUrl }) {
                 type="button"
                 aria-label="Bài viết trước"
                 onClick={prevSlide}
-                className="absolute -left-2 top-[44%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-white/95 text-slate-700 shadow-lg backdrop-blur-md transition-colors hover:bg-emerald-50 hover:text-[#16A34A] sm:inline-flex xl:-left-14 cursor-pointer"
+                className="absolute -left-2 top-[44%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-white/95 text-slate-700 shadow-lg backdrop-blur-md transition-colors hover:bg-emerald-50 hover:text-[#dc2626] sm:inline-flex xl:-left-14 cursor-pointer"
               >
                 <DewIcon name="CaretLeft" weight="bold" size={20} />
               </button>
@@ -393,7 +397,7 @@ export function NewsCarouselBlock({ posters = [], lmsUrl }) {
                 type="button"
                 aria-label="Bài viết tiếp theo"
                 onClick={nextSlide}
-                className="absolute -right-2 top-[44%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-white/95 text-slate-700 shadow-lg backdrop-blur-md transition-colors hover:bg-emerald-50 hover:text-[#16A34A] sm:inline-flex xl:-right-14 cursor-pointer"
+                className="absolute -right-2 top-[44%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-white/95 text-slate-700 shadow-lg backdrop-blur-md transition-colors hover:bg-emerald-50 hover:text-[#dc2626] sm:inline-flex xl:-right-14 cursor-pointer"
               >
                 <DewIcon name="CaretRight" weight="bold" size={20} />
               </button>
@@ -432,7 +436,7 @@ export function NewsCarouselBlock({ posters = [], lmsUrl }) {
                     onClick={() => setCurrentIndex(idx)}
                     className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
                       active
-                        ? 'w-7 bg-[#16A34A]'
+                        ? 'w-7 bg-[#dc2626]'
                         : 'w-2 bg-slate-300 hover:bg-slate-400'
                     }`}
                   />

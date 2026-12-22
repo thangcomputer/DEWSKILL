@@ -3,8 +3,12 @@ import Link from 'next/link';
 import { DewIcon } from '@/components/dewskill/DewIcon';
 import { getPoster, getSite, listPosters } from '@/lib/store';
 import { lmsLink } from '@/lib/lms';
+import { getArticleThumbnail } from '@/lib/articleThumbnail';
 import MarkdownView from '@/components/common/MarkdownView';
-import Mascot from '@/components/landing/Mascot';
+import WarmTutorHeader from '@/components/landing/WarmTutorHeader';
+import ConsultCtaBanner from '@/components/landing/ConsultCtaBanner';
+import Footer from '@/components/landing/Footer';
+import AiChatWidget from '@/components/landing/AiChatWidget';
 
 export async function generateMetadata({ params }) {
   const resolvedParams = await params;
@@ -67,13 +71,14 @@ export default async function ArticlePage({ params }) {
   // Ước tính thời gian đọc
   const words = ((poster.content || '') + ' ' + (poster.summary || '')).split(/\s+/).filter(Boolean).length;
   const readTime = Math.max(2, Math.ceil(words / 200));
+  const heroImg = getArticleThumbnail(poster);
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: poster.title,
     description: poster.summary,
-    image: poster.image || '/brand/logo.webp',
+    image: heroImg,
     datePublished: poster.createdAt,
     dateModified: poster.updatedAt || poster.createdAt,
     author: {
@@ -91,50 +96,24 @@ export default async function ArticlePage({ params }) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-dew-50/50 via-white to-dew-50/30 text-ink">
+    <div className="min-h-screen bg-gradient-to-b from-[#fef2f2]/60 via-white to-[#fef2f2]/40 text-ink">
       {/* JSON-LD Schema cho Google Bot cào dữ liệu */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Header điều hướng */}
-      <header className="sticky top-0 z-40 border-b border-white/80 bg-white/85 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5">
-          <div className="flex items-center gap-4">
-            <Link href="/" className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-[#15803D]">
-              <DewIcon name="ArrowLeft" weight="bold" size={16} />
-              <span>Trang chủ</span>
-            </Link>
-            <Link href="/bai-viet" className="hidden sm:inline-flex items-center text-sm font-semibold text-[#15803D] hover:underline">
-              Thư viện bài viết
-            </Link>
-          </div>
-          <div className="flex items-center gap-3">
-            <Link href="/" className="flex items-center gap-2">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={site.logoUrl || '/brand/logo.webp'} alt={site.brandName} className="h-8 object-contain" />
-            </Link>
-            <a
-              href={registerUrl}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-dew-600 px-4 py-1.5 text-xs font-black text-white shadow-sm hover:bg-dew-700 transition whitespace-nowrap"
-            >
-              <DewIcon name="Sparkle" weight="duotone" size={14} color="#FFFFFF" />
-              <span>Học thử miễn phí</span>
-            </a>
-          </div>
-        </div>
-      </header>
+      <WarmTutorHeader site={site} />
 
       {/* Thân bài viết */}
       <main className="mx-auto max-w-4xl px-4 py-10">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
-          <Link href="/" className="hover:text-[#15803D]">Trang chủ</Link>
+          <Link href="/" className="hover:text-[#b91c1c]">Trang chủ</Link>
           <span>/</span>
-          <Link href="/bai-viet" className="hover:text-[#15803D]">Bài viết</Link>
+          <Link href="/bai-viet" className="hover:text-[#b91c1c]">Bài viết</Link>
           <span>/</span>
-          <Link href={`/bai-viet?nhom=${encodeURIComponent(poster.category || '')}`} className="text-[#15803D] hover:underline">
+          <Link href={`/bai-viet?nhom=${encodeURIComponent(poster.category || '')}`} className="text-[#b91c1c] hover:underline">
             {poster.category || 'Hướng dẫn'}
           </Link>
           <span>/</span>
@@ -168,11 +147,11 @@ export default async function ArticlePage({ params }) {
           ) : null}
         </div>
 
-        {/* Ảnh bài viết nếu có */}
-        {poster.image ? (
-          <div className="my-8 overflow-hidden rounded-2xl border border-dew-100 bg-dew-50 shadow-md">
+        {/* Ảnh bìa bài viết theo chủ đề */}
+        {heroImg ? (
+          <div className="my-8 overflow-hidden rounded-2xl border border-dew-200 bg-[#fef2f2] shadow-md">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={poster.image} alt={poster.title} className="w-full max-h-[480px] object-cover" />
+            <img src={heroImg} alt={poster.title} className="aspect-[16/9] w-full max-h-[460px] object-cover object-top" />
           </div>
         ) : null}
 
@@ -206,7 +185,7 @@ export default async function ArticlePage({ params }) {
         </article>
 
         {/* Box kêu gọi hành động (Call To Action chuyển đổi SEO) */}
-        <section className="my-10 overflow-hidden rounded-drop bg-gradient-to-r from-dew-700 via-dew-600 to-cyan-600 p-8 text-white shadow-xl">
+        <section className="my-10 overflow-hidden rounded-drop bg-gradient-to-r from-dew-700 via-dew-600 to-dew-800 p-8 text-white shadow-xl">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-2 text-center md:text-left">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-bold text-dew-100">
@@ -222,7 +201,7 @@ export default async function ArticlePage({ params }) {
             </div>
             <a
               href={registerUrl}
-              className="shrink-0 inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-sm font-black text-slate-900 shadow-lg hover:bg-amber-300 hover:scale-105 transition"
+              className="shrink-0 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-black text-dew-800 shadow-lg hover:bg-dew-50 hover:scale-105 transition"
             >
               <span>Học thử miễn phí ngay</span>
             </a>
@@ -233,8 +212,8 @@ export default async function ArticlePage({ params }) {
         {related.length > 0 ? (
           <section className="mt-12">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-xl font-bold text-[#0F172A]">Bài viết và hướng dẫn liên quan</h2>
-              <Link href="/bai-viet" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#15803D] hover:underline">
+              <h2 className="text-xl font-bold text-[#374151]">Bài viết và hướng dẫn liên quan</h2>
+              <Link href="/bai-viet" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#b91c1c] hover:underline">
                 <span>Xem tất cả bài viết</span>
                 <DewIcon name="ArrowRight" weight="bold" size={16} />
               </Link>
@@ -246,8 +225,8 @@ export default async function ArticlePage({ params }) {
                   href={`/bai-viet/${item.slug || item.id}`}
                   className="dew-card group flex flex-col overflow-hidden !rounded-2xl p-5"
                 >
-                  <span className="mb-2 text-[11.5px] font-semibold text-[#15803D]">{item.category}</span>
-                  <h4 className="line-clamp-2 text-[15px] font-bold leading-snug text-[#0F172A] group-hover:text-[#15803D]">
+                  <span className="mb-2 text-[11.5px] font-semibold text-[#b91c1c]">{item.category}</span>
+                  <h4 className="line-clamp-2 text-[15px] font-bold leading-snug text-[#374151] group-hover:text-[#b91c1c]">
                     {item.title}
                   </h4>
                   {item.summary ? (
@@ -259,6 +238,10 @@ export default async function ArticlePage({ params }) {
           </section>
         ) : null}
       </main>
+
+      <ConsultCtaBanner site={site} />
+      <Footer site={site} />
+      <AiChatWidget lmsUrl={site.lmsUrl} />
     </div>
   );
 }

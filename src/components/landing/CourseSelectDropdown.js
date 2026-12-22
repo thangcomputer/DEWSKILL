@@ -137,9 +137,9 @@ export default function CourseSelectDropdown({
           }
           setIsOpen((prev) => !prev);
         }}
-        className={`w-full rounded-full px-5 py-3.5 flex items-center justify-between gap-3 text-[14px] font-medium text-[#0F172A] transition-all duration-200 cursor-pointer focus:outline-none backdrop-blur-md ${
+        className={`w-full rounded-full px-5 py-3.5 flex items-center justify-between gap-3 text-[14px] font-medium text-[#374151] transition-all duration-200 cursor-pointer focus:outline-none backdrop-blur-md ${
           isOpen
-            ? 'bg-white border border-emerald-400 ring-4 ring-emerald-100 shadow-[0_8px_20px_-4px_rgba(16,185,129,0.18)]'
+            ? 'bg-white border border-emerald-400 ring-4 ring-emerald-100 shadow-[0_8px_20px_-4px_rgba(185,28,28,0.16)]'
             : 'bg-white/75 border border-emerald-100/90 hover:bg-white/95 hover:border-emerald-300 shadow-[inset_0_2px_5px_rgba(14,165,233,0.06),0_1px_0_rgba(255,255,255,0.9)]'
         }`}
       >
@@ -150,7 +150,7 @@ export default function CourseSelectDropdown({
             size={18}
             color="var(--dew-primary-600)"
           />
-          <span className="truncate text-left font-medium text-[#0F172A]">
+          <span className="truncate text-left font-medium text-[#374151]">
             {selectedOption.value}
           </span>
         </span>
@@ -171,7 +171,7 @@ export default function CourseSelectDropdown({
           id="course-select-listbox"
           role="listbox"
           aria-label={ariaLabel}
-          className={`mega-enter absolute left-0 right-0 z-50 max-h-[340px] overflow-y-auto rounded-[22px] bg-white border border-emerald-100/90 shadow-[0_20px_44px_rgba(4,120,87,0.18),0_6px_16px_rgba(14,165,233,0.10),inset_0_1.5px_0_#FFFFFF] p-2 space-y-1 ${
+          className={`mega-enter absolute left-0 right-0 z-50 max-h-[340px] overflow-y-auto rounded-[22px] bg-white border border-emerald-100/90 shadow-[0_20px_44px_rgba(127,29,29,0.18),0_6px_16px_rgba(14,165,233,0.10),inset_0_1.5px_0_#FFFFFF] p-2 space-y-1 ${
             openUpward ? 'bottom-full mb-2' : 'top-full mt-2'
           }`}
         >
@@ -189,10 +189,10 @@ export default function CourseSelectDropdown({
                 onClick={() => selectByIndex(idx)}
                 className={`flex w-full items-center justify-between gap-3 px-4 py-2.5 rounded-xl text-left text-[14px] transition-colors cursor-pointer ${
                   isSelected
-                    ? 'bg-[#F0FDF4] text-[#15803D] font-semibold'
+                    ? 'bg-[#fef2f2] text-[#b91c1c] font-semibold'
                     : isHighlighted
-                      ? 'bg-slate-50 text-[#0F172A] font-medium'
-                      : 'text-[#475569] font-normal hover:bg-slate-50 hover:text-[#0F172A]'
+                      ? 'bg-slate-50 text-[#374151] font-medium'
+                      : 'text-[#475569] font-normal hover:bg-slate-50 hover:text-[#374151]'
                 }`}
               >
                 <span className="flex min-w-0 items-center gap-2.5">

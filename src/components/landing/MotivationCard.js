@@ -15,8 +15,8 @@ const CATEGORY_ICONS = {
 
 const TONE_THEMES = {
   emerald: {
-    badge: 'border-[#BBF7D0] bg-[#F0FDF4]/90 text-[#15803D]',
-    dot: 'bg-[#15803D]',
+    badge: 'border-[#fecaca] bg-[#fef2f2]/90 text-[#b91c1c]',
+    dot: 'bg-[#b91c1c]',
   },
   orange: {
     badge: 'border-amber-200/80 bg-amber-50/90 text-amber-800',
@@ -72,10 +72,10 @@ export default function MotivationCard({ item }) {
         </div>
 
         {/* Tiêu đề & mô tả ngắn */}
-        <h3 className="mt-4 text-[19px] font-bold leading-[1.35] tracking-tight text-[#0F172A]">
+        <h3 className="mt-4 text-[19px] font-bold leading-[1.35] tracking-tight text-[#374151]">
           <Link
             href={articleUrl}
-            className="transition-colors group-hover:text-[#15803D]"
+            className="transition-colors group-hover:text-[#b91c1c]"
           >
             {item.title}
           </Link>
@@ -89,7 +89,7 @@ export default function MotivationCard({ item }) {
           {item.points.map((pt) => (
             <li
               key={pt}
-              className="flex items-start gap-2 text-[13.5px] font-medium text-[#0F172A]"
+              className="flex items-start gap-2 text-[13.5px] font-medium text-[#374151]"
             >
               <DewIcon
                 name="CheckCircle"
@@ -113,7 +113,7 @@ export default function MotivationCard({ item }) {
             <Link
               href={articleUrl}
               title={`Đọc bài viết chi tiết về ${item.title}`}
-              className="inline-flex shrink-0 items-center gap-2 font-semibold text-[#15803D] transition-transform duration-200 group-hover:translate-x-0.5 hover:underline whitespace-nowrap"
+              className="inline-flex shrink-0 items-center gap-2 font-semibold text-[#b91c1c] transition-transform duration-200 group-hover:translate-x-0.5 hover:underline whitespace-nowrap"
             >
               <span>Tìm hiểu thêm</span>
               <DewIcon name="ArrowRight" weight="bold" size={16} />

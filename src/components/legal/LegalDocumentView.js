@@ -23,7 +23,7 @@ export default function LegalDocumentView({ type = 'terms', site }) {
   const loginUrl = lmsLink(site?.lmsUrl, 'login');
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-b from-[#F0F9FF] via-[#F7FCFA] to-[#ECFDF5] text-[#0F172A]">
+    <div className="relative min-h-screen overflow-hidden bg-gradient-to-b from-[#FFF1F2] via-[#FEF2F2] to-[#FEE2E2] text-[#374151]">
       <DewBubbles variant="a" />
 
       {/* Header gọn đồng bộ với /bai-viet */}
@@ -56,8 +56,8 @@ export default function LegalDocumentView({ type = 'terms', site }) {
                 href="/dieu-khoan"
                 className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold transition-all ${
                   activeTab === 'terms'
-                    ? 'bg-[#15803D] text-white shadow-sm'
-                    : 'text-slate-600 hover:text-[#15803D]'
+                    ? 'bg-[#991B1B] text-white shadow-sm'
+                    : 'text-slate-600 hover:text-[#991B1B]'
                 }`}
               >
                 <Scale size={13} />
@@ -67,8 +67,8 @@ export default function LegalDocumentView({ type = 'terms', site }) {
                 href="/bao-mat"
                 className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold transition-all ${
                   activeTab === 'privacy'
-                    ? 'bg-[#15803D] text-white shadow-sm'
-                    : 'text-slate-600 hover:text-[#15803D]'
+                    ? 'bg-[#991B1B] text-white shadow-sm'
+                    : 'text-slate-600 hover:text-[#991B1B]'
                 }`}
               >
                 <ShieldCheck size={13} />
@@ -101,7 +101,7 @@ export default function LegalDocumentView({ type = 'terms', site }) {
                     <li key={section.id}>
                       <a
                         href={`#${section.id}`}
-                        className="block rounded-xl px-3 py-2 text-[13px] font-medium text-slate-600 transition-colors hover:bg-emerald-50 hover:text-[#15803D]"
+                        className="block rounded-xl px-3 py-2 text-[13px] font-medium text-slate-600 transition-colors hover:bg-emerald-50 hover:text-[#991B1B]"
                       >
                         {section.title}
                       </a>
@@ -110,15 +110,15 @@ export default function LegalDocumentView({ type = 'terms', site }) {
                 </ul>
               </div>
 
-              <div className="rounded-[24px] border border-emerald-200/80 bg-[#F0FDF4]/90 p-5 backdrop-blur-md">
-                <div className="flex items-center gap-2 text-sm font-bold text-[#15803D]">
+              <div className="rounded-[24px] border border-emerald-200/80 bg-[#FEF2F2]/90 p-5 backdrop-blur-md">
+              <div className="flex items-center gap-2 text-sm font-bold text-[#991B1B]">
                   <Phone size={15} />
                   <span>Liên hệ &amp; Giải đáp</span>
                 </div>
                 <p className="mt-2 text-[13px] leading-relaxed text-slate-600">
                   Mọi thắc mắc về quyền lợi học viên, bảo mật dữ liệu hoặc yêu cầu xóa tài khoản được hỗ trợ trực tiếp:
                 </p>
-                <div className="mt-3 space-y-1.5 text-[13px] font-semibold text-[#0F172A]">
+                <div className="mt-3 space-y-1.5 text-[13px] font-semibold text-[#374151]">
                   <div>Hỗ trợ kỹ thuật LMS: {LEGAL_META.supportHotline}</div>
                   <div>Tư vấn lộ trình: {site?.hotline || LEGAL_META.consultHotline}</div>
                 </div>
@@ -130,14 +130,14 @@ export default function LegalDocumentView({ type = 'terms', site }) {
           <article className="lg:col-span-8">
             <div className="dew-card rounded-[28px] p-6 sm:p-10">
               <div className="border-b border-emerald-100/80 pb-6">
-                <span className="dew-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[12px] font-semibold text-[#15803D]">
+                <span className="dew-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[12px] font-semibold text-[#991B1B]">
                   {activeTab === 'privacy' ? <ShieldCheck size={14} /> : <FileText size={14} />}
                   <span>
                     Hiệu lực từ {doc.updatedAt} · Phiên bản {LEGAL_META.version}
                   </span>
                 </span>
 
-                <h1 className="mt-4 text-[26px] font-extrabold leading-[1.2] tracking-tight text-[#0F172A] sm:text-[34px]">
+                <h1 className="mt-4 text-[26px] font-extrabold leading-[1.2] tracking-tight text-[#374151] sm:text-[34px]">
                   {doc.title}
                 </h1>
                 <p className="mt-2.5 text-[15px] leading-[1.65] text-[#475569]">
@@ -152,9 +152,9 @@ export default function LegalDocumentView({ type = 'terms', site }) {
                     {doc.summaryBullets.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-[#0F172A]"
+                        className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-[#374151]"
                       >
-                        <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#15803D]" />
+                        <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#DC2626]" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -165,7 +165,7 @@ export default function LegalDocumentView({ type = 'terms', site }) {
               <div className="mt-8 space-y-8">
                 {doc.sections.map((section) => (
                   <section key={section.id} id={section.id} className="scroll-mt-24">
-                    <h2 className="text-[18px] font-bold tracking-tight text-[#0F172A] sm:text-[20px]">
+                    <h2 className="text-[18px] font-bold tracking-tight text-[#374151] sm:text-[20px]">
                       {section.title}
                     </h2>
                     <div className="mt-2.5 space-y-3 text-[15px] leading-[1.7] text-[#475569]">
@@ -180,7 +180,7 @@ export default function LegalDocumentView({ type = 'terms', site }) {
                             key={bullet}
                             className="flex items-start gap-2.5 text-[14px] leading-[1.65] text-slate-700"
                           >
-                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#15803D]" />
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#DC2626]" />
                             <span>{bullet}</span>
                           </li>
                         ))}
