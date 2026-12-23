@@ -1,13 +1,12 @@
-import Header from '@/components/landing/Header';
+import WarmTutorHeader from '@/components/landing/WarmTutorHeader';
 import Hero from '@/components/landing/Hero';
-import AudienceSplit from '@/components/landing/AudienceSplit';
-import K12Catalog from '@/components/landing/K12Catalog';
-import MosHub from '@/components/landing/MosHub';
-import CertHub from '@/components/landing/CertHub';
-import Showcase from '@/components/landing/Showcase';
+import FeaturedCoursesSection from '@/components/landing/FeaturedCoursesSection';
+import InstructorTrustSection from '@/components/landing/InstructorTrustSection';
+import HybridTimelineSection from '@/components/landing/HybridTimelineSection';
+import LatestArticlesSection from '@/components/landing/LatestArticlesSection';
 import TestimonialsSection from '@/components/landing/TestimonialsSection';
-import Posters from '@/components/landing/Posters';
-import LeadForm from '@/components/landing/LeadForm';
+import FaqSection from '@/components/landing/FaqSection';
+import ConsultCtaBanner from '@/components/landing/ConsultCtaBanner';
 import Footer from '@/components/landing/Footer';
 import AiChatWidget from '@/components/landing/AiChatWidget';
 import PromoPopup from '@/components/landing/PromoPopup';
@@ -23,17 +22,16 @@ export default async function HomePage() {
     <>
       <ScrollReveal />
       <PromoPopup popup={site.popup} lmsUrl={site.lmsUrl} />
-      <Header site={site} />
+      <WarmTutorHeader site={site} />
       <main>
         <Hero site={site} />
-        <AudienceSplit lmsUrl={site.lmsUrl} />
-        <K12Catalog lmsUrl={site.lmsUrl} />
-        <MosHub lmsUrl={site.lmsUrl} />
-        <CertHub lmsUrl={site.lmsUrl} />
-        <Showcase site={site} lmsUrl={site.lmsUrl} />
-        <TestimonialsSection />
-        <Posters site={site} posters={posters} lmsUrl={site.lmsUrl} />
-        <LeadForm site={site} hotline={site.hotline} />
+        <FeaturedCoursesSection courses={site.featuredCourses} />
+        <InstructorTrustSection site={site} team={site.instructors} compact />
+        <HybridTimelineSection />
+        <LatestArticlesSection posters={posters} />
+        <TestimonialsSection items={site.testimonials} />
+        <FaqSection />
+        <ConsultCtaBanner site={site} />
       </main>
       <Footer site={site} />
       <AiChatWidget lmsUrl={site.lmsUrl} />

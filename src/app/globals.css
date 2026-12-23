@@ -709,16 +709,27 @@ h3,
 .reveal-right,
 .reveal-scale,
 .reveal-fade {
-  opacity: 0;
-  will-change: transform, opacity;
-  transition: transform 280ms ease-out, opacity 280ms ease-out;
+  opacity: 0.55;
+  will-change: opacity, transform;
+  transition:
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.reveal,
-.reveal-left,
-.reveal-right,
+.reveal {
+  transform: translate3d(0, 6px, 0);
+}
+
+.reveal-left {
+  transform: translate3d(-10px, 4px, 0);
+}
+
+.reveal-right {
+  transform: translate3d(10px, 4px, 0);
+}
+
 .reveal-scale {
-  transform: translate3d(0, 12px, 0);
+  transform: scale(0.985) translate3d(0, 6px, 0);
 }
 
 .reveal-fade {
@@ -737,6 +748,47 @@ h3,
 .reveal-fade[data-revealed='true'] {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+}
+
+.reveal-scale.is-visible,
+.reveal-scale[data-revealed='true'] {
+  transform: scale(1) translate3d(0, 0, 0);
+}
+
+.reveal-stagger > :nth-child(1) { transition-delay: 60ms; }
+.reveal-stagger > :nth-child(2) { transition-delay: 150ms; }
+.reveal-stagger > :nth-child(3) { transition-delay: 240ms; }
+.reveal-stagger > :nth-child(4) { transition-delay: 330ms; }
+.reveal-stagger > :nth-child(5) { transition-delay: 420ms; }
+.reveal-stagger > :nth-child(6) { transition-delay: 510ms; }
+
+[data-scroll-motion] {
+  --scroll-offset: 0px;
+  --scroll-rotate: 0deg;
+  --scroll-scale: 1;
+  transform: translate3d(0, var(--scroll-offset), 0) rotate(var(--scroll-rotate)) scale(var(--scroll-scale));
+  transform-origin: center center;
+  backface-visibility: hidden;
+  will-change: transform;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale,
+  .reveal-fade,
+  .reveal-stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  [data-scroll-motion] {
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 .delay-75 { transition-delay: 50ms; }

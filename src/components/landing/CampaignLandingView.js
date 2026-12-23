@@ -3,8 +3,6 @@
 import Link from 'next/link';
 import { DewIcon } from '@/components/dewskill/DewIcon';
 import WarmTutorHeader from './WarmTutorHeader';
-import PricingAndModesSection from './PricingAndModesSection';
-import FaqSection from './FaqSection';
 import LeadForm from './LeadForm';
 import Footer from './Footer';
 import AiChatWidget from './AiChatWidget';
@@ -169,8 +167,6 @@ export default function CampaignLandingView({ site, config, children }) {
         {/* Slot for specialized sections (MOS Zone / K12 Roadmap / Experience) */}
         {children}
 
-        <PricingAndModesSection lmsUrl={site?.lmsUrl} />
-        <FaqSection />
         <LeadForm
           site={site}
           hotline={site?.hotline}

@@ -8,6 +8,7 @@ export default function HybridTimelineSection() {
   return (
     <section
       id="cach-hoc"
+      data-scroll-motion
       className="warm-section-white scroll-mt-20 py-16 lg:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -32,7 +33,7 @@ export default function HybridTimelineSection() {
           {HYBRID_PILLARS.map((pillar, idx) => (
             <div
               key={pillar.title}
-              className={`edu-card-pro reveal overflow-hidden rounded-[24px] ${
+              className={`edu-card-pro ${idx === 0 ? 'reveal-left' : 'reveal-right'} overflow-hidden rounded-[24px] ${
                 idx === 0
                   ? 'border border-emerald-200/90 bg-[#FEF2F2]'
                   : 'border border-emerald-100 bg-white'
